@@ -1,0 +1,2740 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>모두의 여행길, 장벽 없는 문화길 — 2026 무장애 문화활동 코스 3D 맵</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- MapLibre GL JS (Automatic 3D Map Fallback Engine) -->
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+
+  <!-- Pretendard Font -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brandBlue: '#52a5ff',
+            brandLime: '#d1fa0b',
+            brandCoral: '#ff6767',
+            brandPurple: '#d890ff',
+            brandOrange: '#F5471C',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0f172a;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Hide scrollbar utility for horizontal nav */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.04);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(82, 165, 255, 0.7);
+    }
+
+    /* 3D Custom Map Marker Styling */
+    .bf-marker-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .bf-marker-wrap:hover {
+      transform: translateY(-4px) scale(1.08);
+      z-index: 40 !important;
+    }
+    .bf-marker-wrap.is-active {
+      transform: translateY(-6px) scale(1.15);
+      z-index: 50 !important;
+    }
+    .bf-marker-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+      white-space: nowrap;
+      margin-bottom: 4px;
+      max-width: 145px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.2s ease;
+    }
+    .bf-marker-wrap.is-active .bf-marker-badge {
+      background: #0f172a;
+      color: #d1fa0b;
+      border-color: #d1fa0b;
+    }
+    .bf-marker-pin {
+      width: 34px;
+      height: 34px;
+      border-radius: 50% 50% 50% 4px;
+      transform: rotate(-45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.35);
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .bf-marker-pin span {
+      transform: rotate(45deg);
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .bf-marker-wrap.is-active .bf-marker-pin {
+      box-shadow: 0 0 0 6px rgba(245, 71, 28, 0.32), 0 10px 24px rgba(245, 71, 28, 0.55);
+      border-color: #d1fa0b;
+    }
+    .bf-marker-pulse {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: rgba(245, 71, 28, 0.35);
+      bottom: -5px;
+      pointer-events: none;
+      animation: pulseRing 1.8s infinite ease-out;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.75); opacity: 0.9; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+
+    /* MapLibre Controls Position Adjustment */
+    .maplibregl-ctrl-bottom-right {
+      right: 14px !important;
+      bottom: 14px !important;
+    }
+    .maplibregl-ctrl-group {
+      border-radius: 12px !important;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16) !important;
+      border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    }
+
+    /* Glassmorphism Panels */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+  </style>
+</head>
+<body class="text-slate-900 antialiased select-none sm:select-auto">
+
+  <!-- Main App Shell -->
+  <div id="app" class="relative w-full h-full flex flex-col overflow-hidden">
+
+    <!-- Top Header & Day Filter Bar -->
+    <header class="z-30 bg-slate-900 text-white border-b border-slate-800 px-3 py-2.5 sm:px-5 sm:py-3 shadow-lg shrink-0">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <!-- Brand Title -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#52a5ff] to-blue-600 flex items-center justify-center shadow-md shrink-0">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 text-[10px] font-extrabold rounded-md bg-[#d1fa0b] text-slate-950 tracking-tight">2026 국제여객선 무장애 코스</span>
+                <span class="text-[11px] text-slate-400 font-medium hidden sm:inline">전남대 내일팀 × 장애인재활협회</span>
+              </div>
+              <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white truncate mt-0.5">
+                모두의 여행길, 장벽 없는 문화길 <span class="text-[#52a5ff] font-bold">3D</span>
+              </h1>
+            </div>
+          </div>
+
+          <!-- Mobile Sidebar Toggle Button -->
+          <button id="mobileSidebarToggle" onclick="toggleMobileSidebar()" class="lg:hidden px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 flex items-center gap-1.5 shrink-0">
+            <svg class="w-4 h-4 text-[#52a5ff]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+            </svg>
+            <span id="mobileToggleText">일정표</span>
+          </button>
+        </div>
+
+        <!-- Day-of-the-Week Filter Tabs (요일별 대분류) -->
+        <nav aria-label="요일별 일정 필터" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 lg:pb-0 no-scrollbar">
+          <button onclick="selectDay('ALL')" data-day="ALL" class="day-tab px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border">
+            전체 (3박 4일)
+          </button>
+          <button onclick="selectDay('DAY1')" data-day="DAY1" class="day-tab px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border">
+            12/20 (일) · 광주→부산 승선
+          </button>
+          <button onclick="selectDay('DAY2')" data-day="DAY2" class="day-tab px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border">
+            12/21 (월) · 시모노세키·모지코·고쿠라
+          </button>
+          <button onclick="selectDay('DAY3')" data-day="DAY3" class="day-tab px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border">
+            12/22 (화) · 고쿠라성·리버워크·귀국선
+          </button>
+          <button onclick="selectDay('DAY4')" data-day="DAY4" class="day-tab px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border">
+            12/23 (수) · 부산 입국→광주 복귀
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Workspace -->
+    <div class="relative flex-1 flex overflow-hidden">
+
+      <!-- Left Sidebar: Day Summary & Customized Course Timeline -->
+      <aside id="leftSidebar" class="z-20 w-full sm:w-[370px] lg:w-[390px] h-full glass-panel border-r border-slate-200/90 flex flex-col shadow-xl transition-transform duration-300 ease-out shrink-0">
+
+        <!-- Day Summary Banner -->
+        <div id="daySummaryBox" class="p-3.5 bg-gradient-to-br from-slate-50 to-blue-50/70 border-b border-slate-200/80 shrink-0">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Accessibility Filter Pills -->
+        <div class="px-3.5 py-2 bg-white border-b border-slate-100 flex items-center justify-between gap-1.5 shrink-0">
+          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+            <button onclick="setTagFilter('ALL')" data-tag="ALL" class="tag-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white transition">
+              전체 거점
+            </button>
+            <button onclick="setTagFilter('WHEELCHAIR')" data-tag="WHEELCHAIR" class="tag-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 transition">
+              ♿ 휠체어 핵심
+            </button>
+            <button onclick="setTagFilter('VISUAL')" data-tag="VISUAL" class="tag-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-purple-50 text-purple-700 hover:bg-purple-100 transition">
+              👁️ 시각·점자
+            </button>
+            <button onclick="setTagFilter('CAUTION')" data-tag="CAUTION" class="tag-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-red-50 text-red-700 hover:bg-red-100 transition">
+              ⚠️ 사전확인
+            </button>
+          </div>
+          <span id="checklistCounter" class="text-[11px] font-bold text-slate-500 whitespace-nowrap">점검 0%</span>
+        </div>
+
+        <!-- Scrollable Course List -->
+        <div id="timelineContainer" class="flex-1 overflow-y-auto p-3 space-y-2.5">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Bottom Quick Guide Bar -->
+        <div class="p-2.5 bg-slate-900 text-slate-300 text-[11px] flex items-center justify-between shrink-0">
+          <span class="truncate">거점을 클릭하면 <strong class="text-[#d1fa0b]">편의시설 & Google 지도</strong>가 열립니다</span>
+          <button onclick="openBudgetAndNotesModal()" class="ml-2 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[#52a5ff] font-bold whitespace-nowrap transition">
+            기획안 핵심체크
+          </button>
+        </div>
+      </aside>
+
+      <!-- Center/Right Interactive 3D Map Viewport -->
+      <main class="relative flex-1 h-full overflow-hidden bg-slate-200">
+        <!-- MapLibre GL / 3D Canvas Fallback Container -->
+        <div id="map" class="w-full h-full"></div>
+
+        <!-- Google Maps 3D Primary Container -->
+        <div id="googleMapContainer" class="hidden w-full h-full"></div>
+
+        <!-- Top-Left Floating 3D Camera & Route Simulation HUD -->
+        <div class="absolute top-3 left-3 z-10 flex flex-wrap items-center gap-1.5 max-w-[calc(100%-24px)]">
+          <button id="btnToggle3D" onclick="toggle3DPitch()" class="px-3 py-2 rounded-xl glass-panel border border-slate-200/90 shadow-md text-xs font-extrabold text-slate-800 hover:bg-white flex items-center gap-1.5 transition">
+            <span class="w-2 h-2 rounded-full bg-[#52a5ff]"></span>
+            <span id="label3DMode">3D 입체뷰 (62°)</span>
+          </button>
+
+          <button id="btnOrbit" onclick="toggleOrbit()" class="px-3 py-2 rounded-xl glass-panel border border-slate-200/90 shadow-md text-xs font-bold text-slate-700 hover:bg-white flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span id="labelOrbit">360° 회전</span>
+          </button>
+
+          <button onclick="fitCurrentDayBounds()" class="px-3 py-2 rounded-xl glass-panel border border-slate-200/90 shadow-md text-xs font-bold text-slate-700 hover:bg-white flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+            </svg>
+            <span>전체 코스 맞춤</span>
+          </button>
+
+          <button id="btnSimulate" onclick="toggleRouteSimulation()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 shadow-md text-xs font-extrabold text-[#d1fa0b] flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+            </svg>
+            <span id="labelSimulate">코스 자동투어</span>
+          </button>
+
+          <!-- Google Maps MapType Toggle (Shown when Google Maps 3D is active) -->
+          <button
+            id="btnMapType"
+            onclick="toggleGoogleMapType()"
+            class="hidden px-3 py-2 rounded-xl glass-panel border border-emerald-300 shadow-md text-xs font-extrabold text-emerald-900 hover:bg-white flex items-center gap-1.5 transition"
+          >
+            <span id="labelMapType">🛰️ 위성 3D 전환</span>
+          </button>
+
+          <!-- Non-interactive Map Engine Status Badge -->
+          <div
+            id="engineIndicatorPill"
+            class="px-2.5 py-2 rounded-xl glass-panel border border-slate-200/90 shadow-md text-[11px] font-extrabold text-slate-700 flex items-center gap-1.5"
+            aria-live="polite"
+          >
+            <span id="engineDot" class="w-2 h-2 rounded-full bg-blue-500"></span>
+            <span id="engineText">3D 엔진 초기화</span>
+          </div>
+        </div>
+
+        <!-- Bottom-Left Map Legend Pill -->
+        <div class="hidden sm:flex absolute bottom-4 left-3 z-10 px-3 py-2 rounded-xl glass-panel border border-slate-200/90 shadow-md items-center gap-3 text-[11px] font-bold text-slate-700">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#52a5ff]"></span>1일차 (12/20)</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#10b981]"></span>2일차 (12/21)</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#a855f7]"></span>3일차 (12/22)</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#F5471C]"></span>4일차 (12/23)</span>
+        </div>
+
+        <!-- Right Floating Detail Drawer (Barrier-Free Specs + Live Google Maps / 360° Street View) -->
+        <section id="detailDrawer" class="hidden absolute top-3 right-3 bottom-3 z-30 w-[calc(100%-24px)] sm:w-[430px] lg:w-[460px] glass-panel rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden transition-all duration-300">
+          <!-- Drawer Header -->
+          <div id="drawerHeader" class="p-4 bg-slate-900 text-white shrink-0">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Drawer Sub-Navigation Tabs -->
+          <div class="grid grid-cols-2 bg-slate-100 p-1 border-b border-slate-200 shrink-0">
+            <button id="tabBtnSpecs" onclick="switchDrawerTab('SPECS')" class="py-2 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-white text-slate-900 shadow-sm">
+              <span>♿ 편의시설 & 조사포인트</span>
+            </button>
+            <button id="tabBtnGoogle" onclick="switchDrawerTab('GOOGLE')" class="py-2 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+              <span>🗺️ Google 지도 & 주변시설</span>
+            </button>
+          </div>
+
+          <!-- Drawer Body: Tab 1 (Barrier-Free Specs & Checklist) -->
+          <div id="drawerTabSpecs" class="flex-1 overflow-y-auto p-4 space-y-4">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Drawer Body: Tab 2 (Google Maps / 360° Street View & Quick Amenity Search) -->
+          <div id="drawerTabGoogle" class="hidden flex-1 flex flex-col overflow-y-auto p-3.5 space-y-3 bg-slate-50">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Drawer Footer: Prev / Next Waypoint Navigation -->
+          <div id="drawerFooter" class="p-3 bg-white border-t border-slate-200 flex items-center justify-between gap-2 shrink-0">
+            <!-- Dynamically populated -->
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal: Field Review & Risk Summary (기획안 핵심 점검 모달) -->
+    <div id="notesModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+        <div class="p-4 sm:p-5 bg-slate-900 text-white flex items-center justify-between">
+          <div>
+            <span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-[#d1fa0b] text-slate-950">내일팀 사전 검토 요약</span>
+            <h2 class="text-base sm:text-lg font-extrabold mt-1">2026 무장애 문화활동 기획안 현장 리스크 & 보완 포인트</h2>
+          </div>
+          <button onclick="closeBudgetAndNotesModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300" aria-label="닫기">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5 text-sm text-slate-700 leading-relaxed">
+          <div class="p-3.5 rounded-xl bg-red-50 border border-red-200">
+            <h3 class="font-extrabold text-red-800 flex items-center gap-1.5">⚠️ 1. 광주송정↔부산역 KTX 직통 노선 부재 (가장 시급)</h3>
+            <p class="mt-1 text-xs text-red-900">광주송정역에서 부산역으로 가는 직통 KTX가 없어 오송역 환승 시 4~5시간 이상 소요됩니다. KTX 조의 오전 10시 조기 출발 또는 <strong>협회 차량 2대 동시 이동(휴게소 무장애 조사 포함)</strong>으로 대안 조정이 필요합니다.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+            <h3 class="font-extrabold text-amber-900 flex items-center gap-1.5">🧳 2. 12/21(월) 오전 하선 후 캐리어 보관 및 전철 경사로 대기</h3>
+            <p class="mt-1 text-xs text-amber-950">08:30 시모노세키 하선 후 15:30 고쿠라 체크인 전까지 8명의 짐 보관(시모노세키역 코인락커 또는 택시 선배송) 동선이 필수이며, 일본 JR 전철 승하차 시 역무원 휴대용 경사로 설치에 10~15분 여유를 두어야 합니다.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200">
+            <h3 class="font-extrabold text-blue-900 flex items-center gap-1.5">🏨 3. 아파 호텔 유니버설 룸 & 가라토 연락선 플랜 B</h3>
+            <p class="mt-1 text-xs text-blue-950">아파 호텔 고쿠라 에키마에 일반 객실은 욕실 단차가 높으므로 <strong>배리어프리(유니버설) 객실</strong> 확보가 필수입니다. 또한 가라토→모지코 소형 연락선은 조수 간만 차에 따라 휠체어 승선이 제한될 수 있어 <strong>JR 전철 우회 루트</strong>를 플랜 B로 준비합니다.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+            <h3 class="font-extrabold text-emerald-900 flex items-center gap-1.5">📱 4. 내일팀 이원화 조사표 & QR 연동 웹 무장애 코스 맵</h3>
+            <p class="mt-1 text-xs text-emerald-950">휠체어(물리적 단차·경사로·화장실)와 시각장애(점자블록·음성안내·저조도 안전)로 조사표를 이원화하고, 본 3D 웹 가이드맵과 QR 코드를 결합해 보급 효과를 극대화합니다.</p>
+          </div>
+        </div>
+        <div class="p-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+          <button onclick="closeBudgetAndNotesModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold hover:bg-slate-800">확인 완료</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-2xl border border-slate-700 flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-[#d1fa0b]"></span>
+      <span id="toastMessage">안내 메시지</span>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 0. BUILD-TIME DEPLOYMENT CONFIGURATION & SECURITY HELPERS
+    // =========================================================================
+    const DEPLOY_CONFIG = {
+      GOOGLE_MAPS_API_KEY: '__GOOGLE_MAPS_API_KEY__',
+      GOOGLE_MAPS_MAP_ID: '__GOOGLE_MAPS_MAP_ID__',
+      DEFAULT_MAP_TYPE: '__DEFAULT_MAP_TYPE__'
+    };
+
+    const GOOGLE_API_KEY_REGEX = /^AIza[0-9A-Za-z\-_]{35}$/;
+    const CHECKLIST_STORAGE_KEY = 'bf_2026_checklist_v1';
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getConfiguredApiKey() {
+      const key = (DEPLOY_CONFIG.GOOGLE_MAPS_API_KEY || '').trim();
+      return GOOGLE_API_KEY_REGEX.test(key) ? key : null;
+    }
+
+    function hasWebGLSupport() {
+      try {
+        const probe = document.createElement('canvas');
+        return Boolean(
+          probe.getContext('webgl2') ||
+          probe.getContext('webgl') ||
+          probe.getContext('experimental-webgl')
+        );
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // 1. COMPLETE 4-DAY BARRIER-FREE ITINERARY & FACILITY DATASET (15 WAYPOINTS)
+    // =========================================================================
+    const DAY_METADATA = {
+      ALL: {
+        id: 'ALL',
+        label: '전체 일정 (3박 4일)',
+        dateRange: '2026.12.20(일) ~ 12.23(수)',
+        title: '광주 ↔ 부산 ↔ 시모노세키 · 기타큐슈 전 구간',
+        theme: '모두의 여행길, 장벽 없는 문화길 (총 15개 거점)',
+        transportSummary: 'KTX/협회차량 · 부관훼리 국제여객선 · JR전철 · 관문기선',
+        badgeColor: '#52a5ff',
+        caution: '휠체어(지체) 1명 + 시각장애 1명 + 내일팀 + 행정요원 (총 7~8명)'
+      },
+      DAY1: {
+        id: 'DAY1',
+        label: '12/20 (일) · 1일차',
+        dateRange: '2026년 12월 20일 (일)',
+        title: '광주 집결 → 부산 이동 → 부관훼리 승선',
+        theme: '출국 전 국내 이동경로 및 국제여객선 선내 접근성 실측',
+        transportSummary: '광주송정역 KTX / 협회차량 → 부산국제여객터미널 → 부관훼리',
+        badgeColor: '#52a5ff',
+        caution: '광주송정~부산 직통 KTX 부재(환승/차량 대안 점검) & 보딩브리지 경사 실측'
+      },
+      DAY2: {
+        id: 'DAY2',
+        label: '12/21 (월) · 2일차',
+        dateRange: '2026년 12월 21일 (월)',
+        title: '시모노세키 입국 → 모지코 레트로 → 고쿠라',
+        theme: '관문해협 양안 핵심 관광지 및 대중교통·숙박 배리어프리 검증',
+        transportSummary: '도보 · 관문기선(플랜B: JR전철) · JR 가고시마본선',
+        badgeColor: '#10b981',
+        caution: '08:30 하선~15:30 체크인 전 캐리어 보관 & 아파호텔 유니버설룸 확인'
+      },
+      DAY3: {
+        id: 'DAY3',
+        label: '12/22 (화) · 3일차',
+        dateRange: '2026년 12월 22일 (화)',
+        title: '고쿠라성 & 리버워크 조사 → 귀국선 승선',
+        theme: '역사문화유산·복합쇼핑몰 접근성 조사 및 귀국 수속 타임라인 검증',
+        transportSummary: '도보 · JR 재래선(고쿠라→시모노세키) · 부관훼리 귀국편',
+        badgeColor: '#a855f7',
+        caution: 'JR 역무원 경사로 대기(15분) 반영, 15:30 이전 고쿠라역 출발 권장'
+      },
+      DAY4: {
+        id: 'DAY4',
+        label: '12/23 (수) · 4일차',
+        dateRange: '2026년 12월 23일 (수)',
+        title: '부산국제여객터미널 입국 → 광주 복귀',
+        theme: '귀국 하선 동선 점검 및 무장애 가이드북·웹 맵 데이터 정리',
+        transportSummary: '부관훼리 하선 → 부산역 KTX / 협회차량 → 광주 복귀',
+        badgeColor: '#F5471C',
+        caution: '12월 4~5주 가이드북 및 모바일 웹 무장애 코스 맵 제작 착수'
+      }
+    };
+
+    const WAYPOINTS = [
+      // --- DAY 1: 12/20 (일) ---
+      {
+        id: 1,
+        day: 'DAY1',
+        dayColor: '#52a5ff',
+        time: '12:50 ~ 13:00',
+        name: '광주장애인재활협회',
+        jpName: '집결 및 사전 오리엔테이션',
+        category: '집결·안전교육',
+        lat: 35.1547,
+        lng: 126.8895,
+        nextTransport: '차량/지하철 이동 → 광주송정역 (약 25분)',
+        tags: ['WHEELCHAIR', 'VISUAL'],
+        summary: '참가자 전원 집결, 일정 공지 및 안전교육 실시. 내일팀 4인의 현장 역할(휠체어 실측/시각 안내/촬영/데이터) 최종 점검.',
+        wheelchairSpecs: [
+          '협회 건물 주출입구 완만한 경사로 및 자동문 설치',
+          '1층 및 층간 엘리베이터 탑승 가능, 장애인 전용 주차구역 인접',
+          '다목적 화장실 내 비상벨 및 손잡이 작동 상태 사전 점검'
+        ],
+        visualSpecs: [
+          '출입구부터 엘리베이터·사무실까지 점자블록 연속 부설',
+          '오리엔테이션 자료 큰글씨 및 음성 브리핑 병행 제공',
+          '이동 전 시각장애 청년과 전담 보행 안내자(내일팀) 1:1 매칭'
+        ],
+        cautions: [
+          '12월 겨울철 야외 대기 최소화를 위해 출발 10분 전 차량·이동조 최종 인원 체크 필수',
+          '보조배터리, 비상약, 휴대용 경사각 측정기(스마트폰 앱) 지참 확인'
+        ],
+        checklist: [
+          '참여자 7~8명 여행자보험 가입 증권 확인',
+          '휠체어 배터리 충전 상태 및 타이어 공기압 점검',
+          '모바일 접근성 조사표 입력 링크 전원 접속 테스트'
+        ]
+      },
+      {
+        id: 2,
+        day: 'DAY1',
+        dayColor: '#52a5ff',
+        time: '13:00 ~ 16:30',
+        name: '광주송정역',
+        jpName: 'KTX 이동조 출발 거점',
+        category: '철도역사·환승',
+        lat: 35.1375,
+        lng: 126.7910,
+        nextTransport: 'KTX 환승 또는 협회차량 고속도로 이동 → 부산',
+        tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
+        summary: '장애청년 2명 + 비장애청년 2명 KTX 이동 거점. 역사 내 엘리베이터·휠체어 승하차 리프트 지원 및 점자 안내체계 조사.',
+        wheelchairSpecs: [
+          '역사 대합실~승강장 대형 엘리베이터 2기 이상 완비 (단차 없음)',
+          'KTX 특실/일반실 휠체어 지정석 및 전동휠체어 고정 공간 확보',
+          '승강장↔열차 간 간격 해소를 위한 코레일 역무원 휴대용 경사로 지원'
+        ],
+        visualSpecs: [
+          '매표소·개찰구·승강장·화장실까지 연속 점자블록 및 음성유도기 설치',
+          '승강장 스크린도어 점자 표지판 및 열차 도착 음성 안내',
+          '역무원 동행 안내 서비스(코레일 1544-7788) 사전 예약 가능'
+        ],
+        cautions: [
+          '⚠️ [중요] 광주송정~부산역 직통 KTX 노선이 없으므로 오송역 환승 시 4시간 이상 소요됨',
+          '현실적 대안: KTX 조 오전 10시 조기 출발 또는 협회 차량 2대 동시 이동(휴게소 접근성 조사 포함) 권장'
+        ],
+        checklist: [
+          '코레일 휠체어·시각장애 승하차 도우미 사전 예약 완료',
+          '역사 내 다목적 화장실 출입문(자동/슬라이딩) 및 내부 회전반경 측정',
+          '환승 또는 휴게소 경유 시 소요시간 및 동선 기록'
+        ]
+      },
+      {
+        id: 3,
+        day: 'DAY1',
+        dayColor: '#52a5ff',
+        time: '16:00 ~ 16:30',
+        name: '부산역',
+        jpName: 'KTX 도착 및 터미널 보행데크 연결',
+        category: '철도역사·보행데크',
+        lat: 35.1152,
+        lng: 129.0422,
+        nextTransport: '공중보행데크 도보 이동 → 부산국제여객터미널 (약 12분)',
+        tags: ['WHEELCHAIR', 'VISUAL'],
+        summary: '부산역 도착 후 2층 북항 재개발 연결 공중보행데크를 통해 단차 없이 부산국제여객터미널까지 도보 접근성 조사.',
+        wheelchairSpecs: [
+          '부산역 2층 맞이방에서 부산국제여객터미널까지 100% 무단차 공중보행데크 직결',
+          '데크 구간 내 엘리베이터 및 완만한 슬로프 완비 (차도 횡단 불필요)',
+          '노면이 매끄러운 데크 재질로 수동·전동 휠체어 주행 안정성 우수'
+        ],
+        visualSpecs: [
+          '부산역 맞이방 및 연결 통로 구간 점자블록 부설',
+          '데크 난간 높이 적정 및 야간 조명 확보',
+          '바람이 강한 해안 연결구간이므로 음성 안내 및 동행자 밀착 가이드 필요'
+        ],
+        cautions: [
+          '바닷바람이 강하게 부는 12월 저녁 시간대이므로 체온 유지 및 방풍 대비 필수',
+          '연결 데크 중간 출입문 개폐 방식(자동문 여부) 확인'
+        ],
+        checklist: [
+          '부산역→터미널 공중보행데크 실제 소요시간 측정 (휠체어 기준)',
+          '데크 내 휴게 벤치 및 바람막이 구간 유무 확인',
+          '터미널 진입 엘리베이터 위치 사진 아카이빙'
+        ]
+      },
+      {
+        id: 4,
+        day: 'DAY1',
+        dayColor: '#52a5ff',
+        time: '16:30 ~ 22:00',
+        name: '부산국제여객터미널 & 부관훼리',
+        jpName: '釜山国際旅客ターミナル / 関釜フェリー',
+        category: '국제여객터미널·선박',
+        lat: 35.1157,
+        lng: 129.0493,
+        nextTransport: '부관훼리 야간 항해 → 시모노세키항 (익일 07:30 하선)',
+        tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
+        summary: '탑승권 수령, 출국심사, 보딩브리지 승선 및 부관훼리 선내(업그레이드 선실·엘리베이터·화장실·식당) 배리어프리 정밀 조사.',
+        wheelchairSpecs: [
+          '터미널 2~3층 출국장 대형 엘리베이터, 다목적 화장실, 휠체어 무료 대여 구비',
+          '승선 보딩브리지 경사각 실측 필수 (조수 간만에 따라 경사 변화)',
+          '장애청년 선실 업그레이드 배정: 침대 높이, 출입문 폭, 객실 내 문턱 유무 점검',
+          '선내 엘리베이터 및 공용 다목적 화장실 위치·유효폭 확인'
+        ],
+        visualSpecs: [
+          '터미널 내 촉각 안내도, 점자블록, 출국심사대 우선 안내창구 운영',
+          '선내 복도·계단 손잡이 점자 표기 및 비상구 유도등 시인성 점검',
+          '선내 식당 배식 동선 및 메뉴 안내 접근성 확인'
+        ],
+        cautions: [
+          '⚠️ 17:00~18:00 배달음식 수령 시 국제여객선 내 외부 음식 반입 규정 사전 확인 필수',
+          '출항 후 해상 흔들림에 대비해 휠체어 브레이크 잠금 및 선실 내 고정 위치 확보'
+        ],
+        checklist: [
+          '보딩브리지 승선 경사로 각도 및 보조 인력 배치 여부 기록',
+          '업그레이드 선실 출입문 유효폭(cm) 및 문턱 높이 실측',
+          '19:30~21:00 선실·선내 편의시설 조사표 작성 및 다음날 일정 브리핑'
+        ]
+      },
+
+      // --- DAY 2: 12/21 (월) ---
+      {
+        id: 5,
+        day: 'DAY2',
+        dayColor: '#10b981',
+        time: '07:30 ~ 09:10',
+        name: '시모노세키항 국제여객터미널',
+        jpName: '下関港国際ターミナル',
+        category: '일본 입국·터미널',
+        lat: 33.9478,
+        lng: 130.9245,
+        nextTransport: '도보 이동 → 카이쿄 유메타워 (약 10~15분)',
+        tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
+        summary: '07:30 하선 및 일본 입국심사 후 시모노세키항 국제여객터미널 내 무장애 이동경로 및 편의시설 조사.',
+        wheelchairSpecs: [
+          '하선 보딩브리지 경사각 및 터미널 2층→1층 엘리베이터 동선 확인',
+          '터미널 1층 다목적 화장실(오스토메이트·기저귀교환대·넓은 회전공간) 구비',
+          '시모노세키역 방면 육교(보행데크) 엘리베이터 연결 여부 점검'
+        ],
+        visualSpecs: [
+          '입국심사장 및 세관 구역 점자블록 연속성 확인',
+          '터미널 1층 관광안내소 다국어·점자 안내 리플렛 비치 여부 조사'
+        ],
+        cautions: [
+          '⚠️ [핵심] 15:30 고쿠라 호텔 체크인 전까지 8명의 캐리어 보관 동선 필수 (시모노세키역 코인락커 또는 택시 선배송)',
+          '하선 직후 08:30~09:10 터미널 조사 시간을 활용해 짐 보관 조를 분리 운영하면 효율적'
+        ],
+        checklist: [
+          '하선 브리지 경사로 안전성 및 승무원 지원 수준 평가',
+          '8명 캐리어 보관 방법 실행 (코인락커 위치/요금 기록)',
+          '터미널→유메타워 보행로 횡단보도 음향신호기 및 경계석 턱 조사'
+        ]
+      },
+      {
+        id: 6,
+        day: 'DAY2',
+        dayColor: '#10b981',
+        time: '09:10 ~ 10:30',
+        name: '카이쿄 유메타워 (해협 유메타워)',
+        jpName: '海峡ゆめタワー (Kaikyo Yume Tower)',
+        category: '전망대·문화시설',
+        lat: 33.9499,
+        lng: 130.9289,
+        nextTransport: '해안 산책로 도보 이동 → 카이쿄칸 수족관 (약 20~25분)',
+        tags: ['WHEELCHAIR', 'VISUAL'],
+        summary: '높이 153m(전망실 143m)의 관문해협 랜드마크 전망대. 엘리베이터 접근성, 전망층 단차, 장애인 할인 및 다목적 화장실 조사.',
+        wheelchairSpecs: [
+          '1층 매표소에서 28~30층 전망실까지 직통 대형 엘리베이터 완비',
+          '전망실 내부 전 구간 단차 없는 평탄 바닥 및 휠체어 눈높이 유리창 확보',
+          '1층 및 전망층 다목적 화장실 완비, 장애인 수첩(복지카드) 제시 시 입장료 할인'
+        ],
+        visualSpecs: [
+          '엘리베이터 층수 점자 버튼 및 음성 층수 안내 작동',
+          '전망실 내 촉각 모형·음성 가이드 제공 여부 확인',
+          '유리창 반사광으로 인한 저시력자 눈부심 및 동선 안전 체크'
+        ],
+        cautions: [
+          '입장료 감면 적용을 위해 한국 장애인복지카드(영문 병기 또는 사본) 지참 필수',
+          '유메타워→수족관 도보 20분 구간 해안 바람 대비'
+        ],
+        checklist: [
+          '매표소 장애인 할인 적용 기준 및 응대 친절도 기록',
+          '전망층 다목적 화장실 내부 공간 및 비상버튼 확인',
+          '관문해협 조망 위치에서의 휠체어 시야각 촬영'
+        ]
+      },
+      {
+        id: 7,
+        day: 'DAY2',
+        dayColor: '#10b981',
+        time: '10:30 ~ 13:30',
+        name: '시모노세키 시립 수족관 카이쿄칸',
+        jpName: 'しものせき水族館 海響館 (Kaikyokan)',
+        category: '수족관·점심식사',
+        lat: 33.9557,
+        lng: 130.9383,
+        nextTransport: '도보 5분 이동 → 가라토항 승선장',
+        tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
+        summary: '돌고래·펭귄 전시로 유명한 대형 수족관 관람 및 수족관 내 식당 점심식사. 경사로 동선과 저조도 구역 시각장애 접근성 집중 조사.',
+        wheelchairSpecs: [
+          '4층→1층까지 이어지는 완만한 나선형 슬로프(경사로) 및 대형 엘리베이터 완비',
+          '관내 휠체어 무료 대여 서비스 및 각 층 다목적 화장실 구비',
+          '돌고래 풀(아쿠아시어터) 휠체어 전용 관람석 위치 및 시야 확보 양호'
+        ],
+        visualSpecs: [
+          '⚠️ 전시 수조 구역은 어두운 조명(저조도) 환경이므로 벽면 핸드레일 및 바닥 유도등 의존도 높음',
+          '점자 안내 팸플릿 비치 여부 및 음성 해설 기기 지원 확인',
+          '전시 수조 앞 난간 거리 및 돌출물 유무 점검'
+        ],
+        cautions: [
+          '12:30~13:30 수족관 내 식당 이용 시 휠체어 테이블 진입 가능 여부 및 점자/그림 메뉴판 확인',
+          '수조 구역 이동 시 시각장애 청년 전담 안내자가 단차·경사로 시작점을 사전 고지'
+        ],
+        checklist: [
+          '전시관 슬로프 경사도 체감 및 휴식 벤치 간격 조사',
+          '어두운 수조 구역 내 시각장애인 보행 안전성 평가',
+          '점심 식당 휠체어 착석 동선 및 결제 카운터 높이 확인'
+        ]
+      },
+      {
+        id: 8,
+        day: 'DAY2',
+        dayColor: '#10b981',
+        time: '13:30 ~ 14:00',
+        name: '가라토항 → 모지코항 관문기선',
+        jpName: '唐戸桟橋 → 門司港桟橋 (関門汽船)',
+        category: '소형연락선·해상교통',
+        lat: 33.9566,
+        lng: 130.9415,
+        nextTransport: '관문기선 5분 승선 하선 → 모지코 레트로 지구',
+        tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
+        summary: '혼슈(시모노세키)와 규슈(모지코)를 5분 만에 잇는 소형 연락선. 조수 간만 차에 따른 휠체어 승하선 가능 여부를 실증 검증.',
+        wheelchairSpecs: [
+          '매표소~잔교(부두)까지 평탄하나, 선박 탑승 시 이동식 발판(경사로) 설치 필요',
+          '조수 간만의 차가 큰 시간대에는 발판 경사가 가팔라져 전동휠체어 승선이 제한될 수 있음',
+          '선내 객실 출입문 문턱 높이 및 휠체어 고정 위치 확인'
+        ],
+        visualSpecs: [
+          '잔교(부두) 가장자리 추락 방지 난간 및 점자블록 유무 확인',
+          '승하선 시 선박 흔들림 및 발판 단차에 대한 선원 음성 안내 필요'
+        ],
+        cautions: [
+          '⚠️ [플랜 B 필수] 당일 조위·기상으로 휠체어 승선 불가 판정 시, 시모노세키역→모지역→모지코역 JR 전철 우회 루트 즉시 가동',
+          '현장 승무원에게 휠체어 승선 지원 요청 시 소요 시간 및 안전성 기록'
+        ],
+        checklist: [
+          '관문기선 실제 휠체어 승선 가능 여부 및 발판 경사 실측',
+          '승선 불가 시 JR 전철 우회 경로 소요시간 비교 데이터 기록',
+          '하선 후 모지코 잔교 출구 무장애 동선 확인'
+        ]
+      },
+      {
+        id: 9,
+        day: 'DAY2',
+        dayColor: '#10b981',
+        time: '14:00 ~ 15:00',
+        name: '모지코 레트로 & 바나나맨 동상',
+        jpName: '門司港レトロ・バナナの叩き売り発祥の地',
+        category: '역사거리·관광스팟',
+        lat: 33.9458,
+        lng: 130.9621,
+        nextTransport: 'JR 모지코역 출발 → JR 고쿠라역 이동 (전철 약 15분+대기 15분)',
+        tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
+        summary: '근대 건축물이 보존된 항구 거리 및 바나나맨 동상 기념촬영(선택). 광장 바닥 포장 재질과 JR 모지코역 접근성 조사.',
+        wheelchairSpecs: [
+          '해안 보행 데크는 평탄하나, 광장 일부 화강암·벽돌 블록 구간에서 휠체어 진동 발생',
+          '해협 플라자 및 JR 모지코역(국가중요문화재) 내 엘리베이터·다목적 화장실 완비',
+          '역사 내 Starbucks 등 주요 상업시설 출입구 경사로 확인'
+        ],
+        visualSpecs: [
+          'JR 모지코역 승강장 및 역사 내 점자블록 정비 상태 양호',
+          '광장 내 도개교(블루윙 모지) 개폐 시간대 안전 차단바 및 경보음 확인',
+          '노면 요철 및 선로 흔적(구 철도 노선) 흰지팡이 걸림 주의'
+        ],
+        cautions: [
+          '15:00 모지코역 출발 시 역무원에게 고쿠라역 하차용 휴대용 경사로 신청 시간(10~15분) 반드시 확보',
+          '기존 기획안 오탈자("바바나 동상") → "바나나맨 동상"으로 정식 표기 수정'
+        ],
+        checklist: [
+          '모지코 광장 바닥 포장재별 휠체어 주행감 평가',
+          'JR 모지코역 역무원 경사로 지원 접수 및 탑승 소요시간 측정',
+          '바나나맨 동상 앞 단체 기념사진 촬영'
+        ]
+      },
+      {
+        id: 10,
+        day: 'DAY2',
+        dayColor: '#10b981',
+        time: '15:00 ~ 17:00',
+        name: '아파 호텔 고쿠라 에키마에',
+        jpName: 'アパホテル〈小倉駅前〉(APA Hotel Kokura Ekimae)',
+        category: '숙박시설·체크인',
+        lat: 33.8878,
+        lng: 130.8842,
+        nextTransport: '호텔 앞 보행데크 도보 이동 → 기타큐슈 만화박물관 (약 3분)',
+        tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
+        summary: 'JR 고쿠라역 북구(신칸센 출구) 도보 2~3분 거리의 숙소 체크인 및 객실·욕실 배리어프리 구조 점검.',
+        wheelchairSpecs: [
+          '고쿠라역 북구 엘리베이터 하차 후 호텔 정문까지 단차 없는 평탄 보도 연결',
+          '⚠️ 일본 비즈니스호텔 일반 객실은 폭이 좁고 욕실(유닛배스) 턱이 15~20cm로 매우 높음',
+          '반드시 "유니버설 룸(배리어프리 객실)" 배정 및 욕실 슬라이딩 도어·샤워체어 유무 확인 필수'
+        ],
+        visualSpecs: [
+          '호텔 로비·엘리베이터 점자 버튼 및 음성 안내 작동 여부',
+          '객실 내 카드키 투입구, 조명 스위치, 에어컨 리모컨 촉각 식별성 점검',
+          '조식당(1층) 이동 동선 및 테이블 간격 확인'
+        ],
+        cautions: [
+          '⚠️ [사전확인 최우선] 여행사/호텔 측에 유니버설 룸 확보 여부 및 일반실 배정 시 입욕 대안 사전 확정 필수',
+          '15:30 체크인 시 별도 발송·보관한 캐리어 수령 확인'
+        ],
+        checklist: [
+          '객실 출입문 폭 및 욕실 입구 단차(cm) 실측',
+          '휠체어 객실 내 회전 가능 공간 및 침대 높이 확인',
+          '비상 대피로 안내도 위치 및 호텔 주변 편의점 접근성 체크'
+        ]
+      },
+      {
+        id: 11,
+        day: 'DAY2',
+        dayColor: '#10b981',
+        time: '17:00 ~ 18:00',
+        name: '기타큐슈 만화박물관 (아루아루 City)',
+        jpName: '北九州市漫画ミュージアム (あるあるCity 5F·6F)',
+        category: '박물관·문화시설',
+        lat: 33.8875,
+        lng: 130.8856,
+        nextTransport: '도보 3분 복귀 → 고쿠라역 인근 저녁식사 및 숙소 휴식',
+        tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
+        summary: '호텔 도보 3분 거리 복합문화빌딩 5~6층 위치. 고쿠라역 2층 페데스트리안 데크와 직결되어 비가 와도 단차 없이 이동 가능.',
+        wheelchairSpecs: [
+          '고쿠라역 2층 보행데크와 건물 2층이 무단차 직결, 대형 엘리베이터로 5·6층 이동',
+          '전시실 및 열람 코너 통로 폭이 넓어 휠체어 교행 가능, 층별 다목적 화장실 완비',
+          '장애인 수첩 소지자 및 보호자 1인 관람료 감면 혜택 제공'
+        ],
+        visualSpecs: [
+          '건물 입구부터 엘리베이터 홀까지 점자블록 및 층별 촉각 안내도 설치',
+          '전시 패널 글자 크기 및 조명 밝기 양호 (일부 원화 보호 구역 조도 주의)'
+        ],
+        cautions: [
+          '⚠️ 운영시간이 11:00~19:00(최종 입장 18:30)이므로 17:00 정각에 바로 입장해야 여유 있게 조사 가능',
+          '18:00~19:30 저녁식사 식당 선정 시 고쿠라역 아뮤플라자 또는 1층 평탄 출입 식당 우선 고려'
+        ],
+        checklist: [
+          '보행데크 직결 출입구 및 엘리베이터 대기 시간 체크',
+          '5·6층 다목적 화장실 내부 설비 및 열람실 책상 높이 확인',
+          '19:30~20:00 호텔 로비/객실에서 2일차 평가 및 3일차 일정 공유'
+        ]
+      },
+
+      // --- DAY 3: 12/22 (화) ---
+      {
+        id: 12,
+        day: 'DAY3',
+        dayColor: '#a855f7',
+        time: '10:00 ~ 12:00',
+        name: '고쿠라성 & 고쿠라성 정원',
+        jpName: '小倉城・小倉城庭園 (Kokura Castle)',
+        category: '역사유적·정원',
+        lat: 33.8845,
+        lng: 130.8743,
+        nextTransport: '평탄 보행로 도보 이동 → 리버워크 기타큐슈 (약 6분)',
+        tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
+        summary: '호텔 체크아웃 및 짐 보관 후 도보 이동. 리뉴얼을 통해 천수각 내부에 엘리베이터가 설치된 일본 대표 배리어프리 성곽 사례 조사.',
+        wheelchairSpecs: [
+          '고쿠라성 천수각 내부 엘리베이터 완비로 1층~5층 전망층까지 휠체어 단독 이동 가능',
+          '성곽 진입 우회 완만 경사로 및 천수각 1층 다목적 화장실 구비',
+          '⚠️ 고쿠라성 정원(다이묘 저택)은 전통 자갈길·마사토 구간과 다다미(실내 휠체어 환승 필요) 구간 존재'
+        ],
+        visualSpecs: [
+          '천수각 내 전시 체험물(가마, 촉각 전시 모형, 음성 해설) 풍부하여 시각장애 체험 만족도 높음',
+          '성곽 외곽 해자 주변 및 정원 연못가 난간 없는 구간 보행 시 동행자 밀착 안내 필수'
+        ],
+        cautions: [
+          '호텔→고쿠라성 도보 이동 시 비장애인 15~20분, 휠체어 동행 시 25~30분 소요되므로 10:00 정각 출발 준수',
+          '정원 자갈길 구간에서 수동휠체어 앞바퀴 빠짐 주의 및 보조 인력 지원'
+        ],
+        checklist: [
+          '천수각 진입 경사로 위치 안내 표지판 시인성 평가',
+          '천수각 엘리베이터 내부 크기 및 전망층 휠체어 시야 확인',
+          '고쿠라성 정원 실내 휠체어 대여 및 이동 가능 범위 기록'
+        ]
+      },
+      {
+        id: 13,
+        day: 'DAY3',
+        dayColor: '#a855f7',
+        time: '12:00 ~ 15:30',
+        name: '리버워크 기타큐슈',
+        jpName: 'リバーウォーク北九州 (Riverwalk Kitakyushu)',
+        category: '복합문화쇼핑몰·점심',
+        lat: 33.8853,
+        lng: 130.8768,
+        nextTransport: '호텔 짐 수령 후 JR 고쿠라역 이동 (도보 15분)',
+        tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
+        summary: '고쿠라성 바로 옆 대형 복합문화시설에서 점심식사 및 쇼핑몰·극장·문화공간의 선진 배리어프리 설계 조사.',
+        wheelchairSpecs: [
+          '전 층 대형 엘리베이터 다수 배치, 완만한 실내 경사로 및 단차 없는 넓은 통로 확보',
+          '각 층별 다목적 화장실(오스토메이트, 성인용 베드 구비 구역 포함) 완비',
+          '식당가 입구 문턱이 없고 테이블 이동이 용이한 매장 다수 입점'
+        ],
+        visualSpecs: [
+          '주요 출입구 및 엘리베이터 앞 점자블록, 촉각 층별 안내도 설치',
+          '복합몰 내 오픈형 보이드(난간) 구조가 많으므로 흰지팡이 보행 시 내측 동선 유도'
+        ],
+        cautions: [
+          '⚠️ [시간 조정 권장] 귀국 여객선 발권·출국심사 마감을 고려해 리버워크 조사는 15:00경 마무리하고 15:30에는 고쿠라역으로 출발해야 안전함',
+          '점심식사 시간(12:10~13:30) 피크타임 휠체어 좌석 대기 시간 감안'
+        ],
+        checklist: [
+          '리버워크 다목적 화장실 설비 수준(국내 시설과 비교 포인트) 기록',
+          '점심 식당 키오스크/메뉴판 시각장애 접근성 점검',
+          '15:00 조사 종료 후 아파 호텔에서 보관 캐리어 회수'
+        ]
+      },
+      {
+        id: 14,
+        day: 'DAY3',
+        dayColor: '#a855f7',
+        time: '15:30 ~ 21:00',
+        name: 'JR 고쿠라역 → 시모노세키 귀국 승선',
+        jpName: 'JR小倉駅 → 下関港国際ターミナル (帰国便)',
+        category: '철도이동·귀국승선',
+        lat: 33.9502,
+        lng: 130.9222,
+        nextTransport: '부관훼리 귀국 항해 → 부산항 (익일 07:30 하선)',
+        tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
+        summary: 'JR 재래선으로 고쿠라역에서 시모노세키역까지 이동 후 터미널 발권·출국심사·승선 및 선내 종합 평가회의 진행.',
+        wheelchairSpecs: [
+          'JR 고쿠라역 개찰구 역무원에게 하차역(시모노세키역) 경사로 설치 사전 요청 필수',
+          '시모노세키역 하차 후 엘리베이터 및 연결 보행데크를 통해 국제여객터미널까지 단차 없이 이동',
+          '귀국편 선내 승선 브리지 경사각(출국편과 조위 차이 비교) 실측'
+        ],
+        visualSpecs: [
+          '고쿠라역·시모노세키역 환승 통로 점자블록 및 열차 출발 안내방송 청취',
+          '터미널 출국심사 및 면세점 구역 보행 안전 확인'
+        ],
+        cautions: [
+          '⚠️ 기획안 내 "지하철 30분" 표기는 오기이며, 실제는 **JR 재래선(산요본선)** 구간임',
+          '17:00 탑승권 발권 마감 전 터미널 도착을 위해 늦어도 15:30~15:40 고쿠라역 열차 탑승 필수',
+          '20:00~21:00 선내 휴게공간에서 3박 4일 무장애 이동경로 종합 평가회의 진행'
+        ],
+        checklist: [
+          '고쿠라역→시모노세키역 JR 경사로 지원 소요시간 실측',
+          '출국편 대비 귀국편 보딩브리지 경사 변화 비교 기록',
+          '20:00 종합 평가회의 핵심 개선안 및 우수사례 도출'
+        ]
+      },
+
+      // --- DAY 4: 12/23 (수) ---
+      {
+        id: 15,
+        day: 'DAY4',
+        dayColor: '#F5471C',
+        time: '07:30 ~ 13:00',
+        name: '부산국제여객터미널 입국 → 광주 복귀',
+        jpName: '釜山港入国 → 光州障害者リハビリ協会 帰着',
+        category: '입국심사·최종복귀',
+        lat: 35.1157,
+        lng: 129.0493,
+        nextTransport: 'KTX / 협회차량 복귀 이동 (점심 포함) → 13:00 광주 마무리',
+        tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
+        summary: '06:00 기상 및 선내 조식 후 07:30 부산항 하선·입국심사, 부산→광주 복귀 이동 및 13:00 최종 해단.',
+        wheelchairSpecs: [
+          '부산항 하선 보딩브리지 및 입국심사장·세관 구역 휠체어 동선 확인',
+          '터미널→부산역 공중보행데크 또는 터미널 1층 승하차장(협회차량 탑승) 무장애 동선 점검',
+          '귀가 시 휴게소/KTX 환승 구간 피로도 및 보조기기 이상 유무 최종 확인'
+        ],
+        visualSpecs: [
+          '입국심사대 및 수하물 수취 구역 점자블록·음성 안내 점검',
+          '복귀 이동 중 휴게소·역사 내 보행 안전 확보'
+        ],
+        cautions: [
+          '08:30~13:00 부산→광주 복귀 이동 시 KTX 환승 조와 협회차량 조의 도착 시각 조율 필수',
+          '귀국 직후 12월 4~5주 내일팀·협회 공동 무장애 가이드북 및 QR 웹 코스 맵 제작 일정 확정'
+        ],
+        checklist: [
+          '참가자 전원 및 휠체어·보조기기 무사 귀국 확인',
+          '4일간 수집된 현장 사진·실측 데이터·조사표 클라우드 통합 업로드',
+          '가이드북 및 웹 무장애 맵 편집 담당자 배정 완료'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let map = null;
+    let isMapReady = false;
+    let fallbackEngine = null;
+    let markers = [];
+
+    // Google Maps 3D Primary State
+    let isGoogleMapsActive = false;
+    let gMap = null;
+    let gMapType = DEPLOY_CONFIG.DEFAULT_MAP_TYPE === 'hybrid' ? 'hybrid' : 'roadmap';
+    let gMarkers = [];
+    let gPolylines = [];
+    let gStreetView = null;
+    let gMapsLoadPromise = null;
+    let drawerGoogleSubMode = 'STREETVIEW'; // 'STREETVIEW' | 'EMBED'
+
+    let selectedDay = 'ALL';
+    let selectedTag = 'ALL';
+    let activeWaypointId = null;
+    let activeDrawerTab = 'SPECS';
+    let is3DMode = true;
+    let isOrbiting = false;
+    let orbitFrameId = null;
+    let isSimulating = false;
+    let simulationTimer = null;
+    let mobileSidebarOpen = true;
+    let toastTimer = null;
+
+    // Checked items stored by `${waypointId}-${checkIndex}`
+    const checkedState = loadCheckedState();
+
+    function loadCheckedState() {
+      try {
+        const raw = localStorage.getItem(CHECKLIST_STORAGE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function persistCheckedState() {
+      try {
+        localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(checkedState));
+      } catch (e) {
+        // Ignore storage errors in private/sandboxed browsing
+      }
+    }
+
+    // Global auth failure hook required by Google Maps JS API
+    window.gm_authFailure = function () {
+      handleGoogleMapsFailure('Google Maps 인증 실패로 기본 3D 지도로 전환되었습니다.');
+    };
+
+    // =========================================================================
+    // 3. BOOTSTRAP & PRIMARY GOOGLE MAPS 3D + FALLBACK ORCHESTRATION
+    // =========================================================================
+    function bootstrapApp() {
+      initPrimaryMapEngine();
+      renderDayTabs();
+      renderDaySummary();
+      renderTimeline();
+      updateChecklistCounter();
+
+      if (window.innerWidth < 1024) {
+        mobileSidebarOpen = true;
+        applyMobileSidebarState();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024) {
+        const sidebar = document.getElementById('leftSidebar');
+        sidebar.classList.remove('-translate-x-full', 'absolute', 'inset-y-0', 'left-0');
+      } else {
+        applyMobileSidebarState();
+      }
+      if (map && isMapReady) {
+        map.resize();
+      }
+      if (fallbackEngine && typeof fallbackEngine.resize === 'function') {
+        fallbackEngine.resize();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const notesModal = document.getElementById('notesModal');
+        if (notesModal && !notesModal.classList.contains('hidden')) {
+          closeBudgetAndNotesModal();
+          return;
+        }
+        const drawer = document.getElementById('detailDrawer');
+        if (drawer && !drawer.classList.contains('hidden')) {
+          closeDetailDrawer();
+        }
+      }
+    });
+
+    function initPrimaryMapEngine() {
+      // 1) If WebGL is unavailable, immediately activate 3D Isometric Canvas fallback
+      if (!hasWebGLSupport()) {
+        updateEngineBadge('CANVAS', '3D 캔버스 폴백');
+        initFallback3DEngine();
+        return;
+      }
+
+      // 2) If valid Google Maps API Key is configured at build time, load Google Maps 3D
+      const apiKey = getConfiguredApiKey();
+      if (apiKey) {
+        updateEngineBadge('LOADING', 'Google 3D 로딩중');
+        loadGoogleMapsScript(apiKey)
+          .then(() => {
+            activateGoogleMaps3D();
+          })
+          .catch((err) => {
+            console.warn('Google Maps load failed, switching to fallback:', err);
+            handleGoogleMapsFailure('Google Maps 로드 실패로 기본 3D 지도로 전환되었습니다.');
+          });
+      } else {
+        // 3) No API key configured (e.g. local preview without .env): start MapLibre / 3D Canvas
+        initMapLibreOrCanvasFallback();
+      }
+    }
+
+    function updateEngineBadge(mode, text) {
+      const dot = document.getElementById('engineDot');
+      const label = document.getElementById('engineText');
+      const btnMapType = document.getElementById('btnMapType');
+      const labelMapType = document.getElementById('labelMapType');
+
+      if (!dot || !label) return;
+
+      if (mode === 'GOOGLE') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        label.textContent = text || 'Google Maps 3D';
+        if (btnMapType) btnMapType.classList.remove('hidden');
+        if (labelMapType) {
+          labelMapType.textContent = gMapType === 'roadmap' ? '🛰️ 위성 3D 전환' : '🗺️ 일반 3D 전환';
+        }
+      } else if (mode === 'MAPLIBRE') {
+        dot.className = 'w-2 h-2 rounded-full bg-blue-500';
+        label.textContent = text || 'MapLibre 3D';
+        if (btnMapType) btnMapType.classList.add('hidden');
+      } else if (mode === 'CANVAS') {
+        dot.className = 'w-2 h-2 rounded-full bg-indigo-500';
+        label.textContent = text || '3D 캔버스 폴백';
+        if (btnMapType) btnMapType.classList.add('hidden');
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+        label.textContent = text || '3D 엔진 초기화';
+        if (btnMapType) btnMapType.classList.add('hidden');
+      }
+    }
+
+    function loadGoogleMapsScript(apiKey) {
+      if (window.google && window.google.maps && window.google.maps.Map) {
+        return Promise.resolve();
+      }
+      if (gMapsLoadPromise) {
+        return gMapsLoadPromise;
+      }
+
+      gMapsLoadPromise = new Promise((resolve, reject) => {
+        let settled = false;
+        const timeoutId = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            reject(new Error('Google Maps API load timeout'));
+          }
+        }, 9000);
+
+        const existing = document.getElementById('gmaps-dynamic-script');
+        if (existing) existing.remove();
+
+        const script = document.createElement('script');
+        script.id = 'gmaps-dynamic-script';
+        script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&v=weekly&libraries=marker&language=ko`;
+        script.async = true;
+        script.defer = true;
+
+        script.onload = () => {
+          clearTimeout(timeoutId);
+          if (settled) return;
+          if (window.google && window.google.maps && window.google.maps.Map) {
+            settled = true;
+            resolve();
+          } else {
+            settled = true;
+            reject(new Error('Google Maps API global object unavailable'));
+          }
+        };
+
+        script.onerror = () => {
+          clearTimeout(timeoutId);
+          if (!settled) {
+            settled = true;
+            reject(new Error('Google Maps script network error'));
+          }
+        };
+
+        document.head.appendChild(script);
+      });
+
+      return gMapsLoadPromise;
+    }
+
+    function activateGoogleMaps3D() {
+      const gContainer = document.getElementById('googleMapContainer');
+      const mContainer = document.getElementById('map');
+
+      if (!window.google || !window.google.maps || !window.google.maps.Map) {
+        handleGoogleMapsFailure('Google Maps API를 초기화할 수 없어 기본 3D 지도로 전환되었습니다.');
+        return;
+      }
+
+      try {
+        mContainer.classList.add('hidden');
+        gContainer.classList.remove('hidden');
+
+        if (!gMap) {
+          gMap = new google.maps.Map(gContainer, {
+            center: { lat: 34.48, lng: 129.045 },
+            zoom: 7,
+            tilt: is3DMode ? 60 : 0,
+            heading: -12,
+            mapId: DEPLOY_CONFIG.GOOGLE_MAPS_MAP_ID || 'DEMO_MAP_ID',
+            mapTypeId: gMapType,
+            mapTypeControl: false,
+            streetViewControl: false,
+            fullscreenControl: false,
+            zoomControl: true
+          });
+
+          gMap.addListener('dragstart', stopOrbit);
+          gMap.addListener('mousedown', stopOrbit);
+        }
+
+        isGoogleMapsActive = true;
+        updateEngineBadge('GOOGLE', 'Google Maps 3D');
+        renderGoogleMapMarkersAndRoutes();
+
+        if (activeWaypointId) {
+          const wp = WAYPOINTS.find((w) => w.id === activeWaypointId);
+          if (wp) focusWaypoint(wp.id);
+        } else {
+          fitCurrentDayBounds(true);
+        }
+      } catch (err) {
+        console.warn('Google Maps 3D activation failed:', err);
+        handleGoogleMapsFailure('Google Maps 3D 초기화 오류로 기본 3D 지도로 전환되었습니다.');
+      }
+    }
+
+    function handleGoogleMapsFailure(reasonMessage) {
+      isGoogleMapsActive = false;
+      const gContainer = document.getElementById('googleMapContainer');
+      const mContainer = document.getElementById('map');
+
+      if (gContainer) gContainer.classList.add('hidden');
+      if (mContainer) mContainer.classList.remove('hidden');
+
+      if (!map && !fallbackEngine) {
+        initMapLibreOrCanvasFallback();
+      } else if (map && isMapReady) {
+        updateEngineBadge('MAPLIBRE', 'MapLibre 3D');
+        map.resize();
+        updateRouteData();
+        renderMapMarkers();
+      } else if (fallbackEngine) {
+        updateEngineBadge('CANVAS', '3D 캔버스 폴백');
+        fallbackEngine.render();
+      }
+
+      if (activeWaypointId && activeDrawerTab === 'GOOGLE') {
+        const wp = WAYPOINTS.find((w) => w.id === activeWaypointId);
+        if (wp) renderDrawerGoogleTab(wp);
+      }
+
+      if (reasonMessage) {
+        showToast(reasonMessage);
+      }
+    }
+
+    function toggleGoogleMapType() {
+      if (!isGoogleMapsActive || !gMap) return;
+      gMapType = gMapType === 'roadmap' ? 'hybrid' : 'roadmap';
+      gMap.setMapTypeId(gMapType);
+      const label = document.getElementById('labelMapType');
+      if (label) {
+        label.textContent = gMapType === 'roadmap' ? '🛰️ 위성 3D 전환' : '🗺️ 일반 3D 전환';
+      }
+      showToast(gMapType === 'hybrid' ? '위성 3D 하이브리드 뷰로 전환되었습니다.' : '일반 3D 벡터 지도로 전환되었습니다.');
+    }
+
+    function renderGoogleMapMarkersAndRoutes() {
+      if (!gMap || !isGoogleMapsActive) return;
+
+      gMarkers.forEach((m) => {
+        if (m.map !== undefined) m.map = null;
+        else if (typeof m.setMap === 'function') m.setMap(null);
+      });
+      gMarkers = [];
+      gPolylines.forEach((p) => p.setMap(null));
+      gPolylines = [];
+
+      const items = getFilteredWaypoints();
+
+      for (let i = 0; i < items.length - 1; i++) {
+        const curr = items[i];
+        const next = items[i + 1];
+        const line = new google.maps.Polyline({
+          path: [
+            { lat: curr.lat, lng: curr.lng },
+            { lat: next.lat, lng: next.lng }
+          ],
+          geodesic: true,
+          strokeColor: curr.dayColor,
+          strokeOpacity: 0.9,
+          strokeWeight: 4,
+          map: gMap
+        });
+        gPolylines.push(line);
+      }
+
+      const hasAdvancedMarker = Boolean(
+        window.google &&
+        window.google.maps &&
+        window.google.maps.marker &&
+        window.google.maps.marker.AdvancedMarkerElement
+      );
+
+      items.forEach((wp) => {
+        const isActive = wp.id === activeWaypointId;
+        const pinColor = isActive ? '#F5471C' : wp.dayColor;
+
+        if (hasAdvancedMarker) {
+          const pinEl = document.createElement('div');
+          pinEl.className = `bf-marker-wrap ${isActive ? 'is-active' : ''}`;
+          pinEl.innerHTML = `
+            <div class="bf-marker-badge">${wp.id}. ${escapeHTML(wp.name)}</div>
+            <div class="bf-marker-pin" style="background-color: ${pinColor}">
+              <span>${wp.id}</span>
+            </div>
+            ${isActive ? '<div class="bf-marker-pulse"></div>' : ''}
+          `;
+
+          const advMarker = new google.maps.marker.AdvancedMarkerElement({
+            position: { lat: wp.lat, lng: wp.lng },
+            map: gMap,
+            title: `${wp.id}. ${wp.name}`,
+            content: pinEl,
+            zIndex: isActive ? 100 : 10
+          });
+
+          advMarker.addListener('click', () => {
+            focusWaypoint(wp.id);
+          });
+
+          gMarkers.push(advMarker);
+        } else {
+          const marker = new google.maps.Marker({
+            position: { lat: wp.lat, lng: wp.lng },
+            map: gMap,
+            title: `${wp.id}. ${wp.name}`,
+            label: {
+              text: String(wp.id),
+              color: '#ffffff',
+              fontWeight: '800',
+              fontSize: '12px'
+            },
+            icon: {
+              path: google.maps.SymbolPath.CIRCLE,
+              scale: isActive ? 16 : 13,
+              fillColor: pinColor,
+              fillOpacity: 1,
+              strokeColor: isActive ? '#d1fa0b' : '#ffffff',
+              strokeWeight: isActive ? 3 : 2
+            },
+            zIndex: isActive ? 100 : 10
+          });
+
+          marker.addListener('click', () => {
+            focusWaypoint(wp.id);
+          });
+
+          gMarkers.push(marker);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 4. SECONDARY FALLBACK: MAPLIBRE GL JS + 3D CANVAS INVERSE-DRAG ENGINE
+    // =========================================================================
+    function initMapLibreOrCanvasFallback() {
+      const resilientStyle = {
+        version: 8,
+        sources: {
+          'carto-voyager': {
+            type: 'raster',
+            tiles: [
+              'https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png',
+              'https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png',
+              'https://c.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png'
+            ],
+            tileSize: 256,
+            attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+          }
+        },
+        layers: [
+          {
+            id: 'background',
+            type: 'background',
+            paint: { 'background-color': '#dbeafe' }
+          },
+          {
+            id: 'carto-base-layer',
+            type: 'raster',
+            source: 'carto-voyager',
+            minzoom: 0,
+            maxzoom: 20
+          }
+        ]
+      };
+
+      try {
+        if (typeof maplibregl === 'undefined') {
+          throw new Error('MapLibre library not loaded');
+        }
+        if (!hasWebGLSupport()) {
+          throw new Error('WebGL context unavailable');
+        }
+
+        map = new maplibregl.Map({
+          container: 'map',
+          style: resilientStyle,
+          center: [129.045, 34.48],
+          zoom: 6.4,
+          pitch: is3DMode ? 60 : 0,
+          bearing: -12,
+          antialias: true
+        });
+
+        map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
+
+        map.on('load', () => {
+          isMapReady = true;
+          updateEngineBadge('MAPLIBRE', 'MapLibre 3D');
+          setupRouteLayers();
+          renderMapMarkers();
+          fitCurrentDayBounds(false);
+        });
+
+        map.on('error', (e) => {
+          console.warn('MapLibre non-fatal error:', e && e.error ? e.error.message : e);
+        });
+
+        map.on('mousedown', stopOrbit);
+        map.on('touchstart', stopOrbit);
+        map.on('wheel', stopOrbit);
+      } catch (err) {
+        console.warn('WebGL/MapLibre fallback triggered:', err);
+        map = null;
+        isMapReady = false;
+        initFallback3DEngine();
+      }
+    }
+
+    function setupRouteLayers() {
+      if (!map || !isMapReady) return;
+      if (map.getSource('course-routes')) {
+        updateRouteData();
+        return;
+      }
+
+      map.addSource('course-routes', {
+        type: 'geojson',
+        data: buildRouteGeoJSON()
+      });
+
+      map.addLayer({
+        id: 'route-glow',
+        type: 'line',
+        source: 'course-routes',
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: {
+          'line-color': ['get', 'color'],
+          'line-width': 10,
+          'line-opacity': 0.25
+        }
+      });
+
+      map.addLayer({
+        id: 'route-line',
+        type: 'line',
+        source: 'course-routes',
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: {
+          'line-color': ['get', 'color'],
+          'line-width': 4,
+          'line-dasharray': [2, 1.2],
+          'line-opacity': 0.95
+        }
+      });
+    }
+
+    function buildRouteGeoJSON() {
+      const items = getFilteredWaypoints();
+      const features = [];
+      for (let i = 0; i < items.length - 1; i++) {
+        const curr = items[i];
+        const next = items[i + 1];
+        features.push({
+          type: 'Feature',
+          properties: { color: curr.dayColor },
+          geometry: {
+            type: 'LineString',
+            coordinates: [
+              [curr.lng, curr.lat],
+              [next.lng, next.lat]
+            ]
+          }
+        });
+      }
+      return { type: 'FeatureCollection', features };
+    }
+
+    function updateRouteData() {
+      if (isGoogleMapsActive) {
+        renderGoogleMapMarkersAndRoutes();
+        return;
+      }
+      if (fallbackEngine) {
+        fallbackEngine.render();
+        return;
+      }
+      if (!map || !isMapReady) return;
+      const src = map.getSource('course-routes');
+      if (src) {
+        src.setData(buildRouteGeoJSON());
+      }
+    }
+
+    function renderMapMarkers() {
+      if (isGoogleMapsActive) {
+        renderGoogleMapMarkersAndRoutes();
+        return;
+      }
+      if (fallbackEngine) {
+        fallbackEngine.render();
+        return;
+      }
+      if (!map || !isMapReady) return;
+
+      markers.forEach((m) => m.remove());
+      markers = [];
+
+      const items = getFilteredWaypoints();
+      items.forEach((wp) => {
+        const isActive = wp.id === activeWaypointId;
+        const el = document.createElement('div');
+        el.className = `bf-marker-wrap ${isActive ? 'is-active' : ''}`;
+
+        const pinColor = isActive ? '#F5471C' : wp.dayColor;
+        el.innerHTML = `
+          <div class="bf-marker-badge">${wp.id}. ${escapeHTML(wp.name)}</div>
+          <div class="bf-marker-pin" style="background-color: ${pinColor}">
+            <span>${wp.id}</span>
+          </div>
+          ${isActive ? '<div class="bf-marker-pulse"></div>' : ''}
+        `;
+
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          focusWaypoint(wp.id);
+        });
+
+        const marker = new maplibregl.Marker({ element: el, anchor: 'bottom' })
+          .setLngLat([wp.lng, wp.lat])
+          .addTo(map);
+        markers.push(marker);
+      });
+    }
+
+    // Built-in Interactive 3D Isometric Canvas Map Engine (Zero-WebGL Fallback with Inverse Drag)
+    function initFallback3DEngine() {
+      updateEngineBadge('CANVAS', '3D 캔버스 폴백');
+      const container = document.getElementById('map');
+      container.innerHTML = '';
+      container.style.position = 'relative';
+      container.style.overflow = 'hidden';
+      container.style.background = 'linear-gradient(180deg, #bae6fd 0%, #e0f2fe 45%, #dbeafe 100%)';
+
+      const canvas = document.createElement('canvas');
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
+      canvas.style.display = 'block';
+      canvas.style.cursor = 'grab';
+      container.appendChild(canvas);
+
+      const markerLayer = document.createElement('div');
+      markerLayer.style.position = 'absolute';
+      markerLayer.style.inset = '0';
+      markerLayer.style.pointerEvents = 'none';
+      container.appendChild(markerLayer);
+
+      // Subtle Zoom Controls for Fallback Canvas
+      const zoomCtrl = document.createElement('div');
+      zoomCtrl.className = 'absolute bottom-4 right-4 z-10 flex flex-col rounded-xl overflow-hidden shadow-md border border-slate-200 bg-white/95';
+      zoomCtrl.innerHTML = `
+        <button type="button" id="fbZoomIn" class="w-8 h-8 flex items-center justify-center text-sm font-extrabold text-slate-800 hover:bg-slate-100 border-b border-slate-200" aria-label="확대">+</button>
+        <button type="button" id="fbZoomOut" class="w-8 h-8 flex items-center justify-center text-sm font-extrabold text-slate-800 hover:bg-slate-100" aria-label="축소">−</button>
+      `;
+      container.appendChild(zoomCtrl);
+
+      const state = {
+        centerLng: 129.3,
+        centerLat: 34.5,
+        zoom: 7.2,
+        pitch: is3DMode ? 60 : 0,
+        bearing: -12,
+        isDragging: false,
+        lastX: 0,
+        lastY: 0,
+        animId: null
+      };
+
+      const landPolygons = [
+        [
+          [126.1, 34.3], [126.3, 35.6], [127.5, 36.2], [129.4, 36.2],
+          [129.2, 35.12], [128.8, 35.02], [128.1, 34.85], [127.4, 34.65], [126.6, 34.35]
+        ],
+        [
+          [129.2, 34.1], [129.45, 34.68], [129.32, 34.7], [129.15, 34.15]
+        ],
+        [
+          [130.88, 33.94], [130.92, 34.25], [131.6, 34.3], [131.5, 33.96], [130.96, 33.95]
+        ],
+        [
+          [130.1, 33.4], [130.35, 33.68], [130.88, 33.89], [130.97, 33.95],
+          [131.02, 33.82], [130.95, 33.35]
+        ]
+      ];
+
+      const cityHubs = [
+        { lng: 126.85, lat: 35.15, count: 14, color: '#cbd5e1' },
+        { lng: 129.045, lat: 35.115, count: 18, color: '#93c5fd' },
+        { lng: 130.93, lat: 33.952, count: 16, color: '#a7f3d0' },
+        { lng: 130.962, lat: 33.945, count: 12, color: '#fde68a' },
+        { lng: 130.88, lat: 33.885, count: 20, color: '#ddd6fe' }
+      ];
+
+      const cityBlocks = [];
+      cityHubs.forEach((hub, hIdx) => {
+        for (let i = 0; i < hub.count; i++) {
+          const angle = (i / hub.count) * Math.PI * 2 + hIdx;
+          const dist = 0.002 + ((i * 7) % 10) * 0.0009;
+          cityBlocks.push({
+            lng: hub.lng + Math.cos(angle) * dist,
+            lat: hub.lat + Math.sin(angle) * dist * 0.85,
+            size: 0.0007 + (i % 3) * 0.0003,
+            height: 14 + ((i * 13 + hIdx * 7) % 38),
+            color: hub.color
+          });
+        }
+      });
+
+      function project(lng, lat) {
+        const w = canvas.clientWidth || container.clientWidth || 800;
+        const h = canvas.clientHeight || container.clientHeight || 600;
+        const scale = Math.pow(2, state.zoom) * 1.4;
+        const rad = (state.bearing * Math.PI) / 180;
+        const cosB = Math.cos(rad);
+        const sinB = Math.sin(rad);
+
+        const dx = (lng - state.centerLng) * scale * Math.cos((state.centerLat * Math.PI) / 180);
+        const dy = -(lat - state.centerLat) * scale;
+
+        const rx = dx * cosB - dy * sinB;
+        const ry = dx * sinB + dy * cosB;
+
+        const tiltFactor = Math.cos((state.pitch * Math.PI) / 180);
+        const perspective = 1 + (ry / (h * 1.35)) * (1 - tiltFactor) * 0.65;
+
+        return {
+          x: w / 2 + rx * perspective,
+          y: h / 2 + ry * Math.max(0.32, tiltFactor) * perspective,
+          scale: perspective
+        };
+      }
+
+      function render() {
+        const dpr = window.devicePixelRatio || 1;
+        const w = container.clientWidth || 800;
+        const h = container.clientHeight || 600;
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.strokeStyle = 'rgba(59, 130, 246, 0.14)';
+        ctx.lineWidth = 1;
+        for (let lng = 125; lng <= 132; lng += 0.5) {
+          const p1 = project(lng, 33);
+          const p2 = project(lng, 36.5);
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+        for (let lat = 33; lat <= 36.5; lat += 0.5) {
+          const p1 = project(125, lat);
+          const p2 = project(132, lat);
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+
+        landPolygons.forEach((poly) => {
+          ctx.beginPath();
+          poly.forEach(([lng, lat], idx) => {
+            const p = project(lng, lat);
+            if (idx === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          });
+          ctx.closePath();
+          ctx.fillStyle = '#f1f5f9';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#94a3b8';
+          ctx.stroke();
+        });
+
+        if (state.zoom >= 11.5) {
+          const extrudeScale = (state.pitch / 60) * Math.min(1.6, (state.zoom - 11) * 0.35);
+          cityBlocks.forEach((b) => {
+            const p = project(b.lng, b.lat);
+            if (p.x < -80 || p.x > w + 80 || p.y < -80 || p.y > h + 80) return;
+            const bw = Math.max(8, b.size * Math.pow(2, state.zoom) * 0.9);
+            const bh = bw * 0.7;
+            const elev = b.height * extrudeScale;
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillRect(p.x - bw / 2, p.y - bh / 2 - elev, bw, bh + elev);
+            ctx.fillStyle = b.color;
+            ctx.fillRect(p.x - bw / 2, p.y - bh / 2 - elev, bw, bh);
+            ctx.strokeStyle = 'rgba(15, 23, 42, 0.25)';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(p.x - bw / 2, p.y - bh / 2 - elev, bw, bh);
+          });
+        }
+
+        const visiblePoints = getFilteredWaypoints();
+        for (let i = 0; i < visiblePoints.length - 1; i++) {
+          const a = project(visiblePoints[i].lng, visiblePoints[i].lat);
+          const b = project(visiblePoints[i + 1].lng, visiblePoints[i + 1].lat);
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = visiblePoints[i].dayColor;
+          ctx.lineWidth = 8;
+          ctx.globalAlpha = 0.22;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.setLineDash([8, 6]);
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = visiblePoints[i].dayColor;
+          ctx.lineWidth = 3.5;
+          ctx.globalAlpha = 0.95;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.restore();
+        updateMarkerPositions();
+      }
+
+      function updateMarkerPositions() {
+        const items = getFilteredWaypoints();
+        markerLayer.innerHTML = '';
+        items.forEach((wp) => {
+          const p = project(wp.lng, wp.lat);
+          const isActive = wp.id === activeWaypointId;
+          const pinColor = isActive ? '#F5471C' : wp.dayColor;
+
+          const el = document.createElement('div');
+          el.className = `bf-marker-wrap ${isActive ? 'is-active' : ''}`;
+          el.style.position = 'absolute';
+          el.style.left = `${p.x}px`;
+          el.style.top = `${p.y}px`;
+          el.style.transform = `translate(-50%, -100%) ${isActive ? 'scale(1.14)' : ''}`;
+          el.style.pointerEvents = 'auto';
+          el.innerHTML = `
+            <div class="bf-marker-badge">${wp.id}. ${escapeHTML(wp.name)}</div>
+            <div class="bf-marker-pin" style="background-color: ${pinColor}">
+              <span>${wp.id}</span>
+            </div>
+            ${isActive ? '<div class="bf-marker-pulse"></div>' : ''}
+          `;
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            focusWaypoint(wp.id);
+          });
+          markerLayer.appendChild(el);
+        });
+      }
+
+      // Inverse transform helper: maps screen drag (dx, dy) accurately to world (lng, lat)
+      // regardless of current bearing (rotation) and pitch (3D tilt)
+      function applyInverseDrag(dx, dy) {
+        const rad = (state.bearing * Math.PI) / 180;
+        const cosB = Math.cos(rad);
+        const sinB = Math.sin(rad);
+        const tiltFactor = Math.max(0.32, Math.cos((state.pitch * Math.PI) / 180));
+
+        const unX = dx;
+        const unY = dy / tiltFactor;
+
+        const worldDx = unX * cosB + unY * sinB;
+        const worldDy = -unX * sinB + unY * cosB;
+
+        const scale = Math.pow(2, state.zoom) * 1.4;
+        state.centerLng -= worldDx / (scale * Math.cos((state.centerLat * Math.PI) / 180));
+        state.centerLat += worldDy / scale;
+        render();
+      }
+
+      // Mouse Drag Events
+      container.addEventListener('mousedown', (e) => {
+        if (e.target.closest('button')) return;
+        stopOrbit();
+        state.isDragging = true;
+        state.lastX = e.clientX;
+        state.lastY = e.clientY;
+        canvas.style.cursor = 'grabbing';
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!state.isDragging) return;
+        const dx = e.clientX - state.lastX;
+        const dy = e.clientY - state.lastY;
+        state.lastX = e.clientX;
+        state.lastY = e.clientY;
+        applyInverseDrag(dx, dy);
+      });
+      window.addEventListener('mouseup', () => {
+        state.isDragging = false;
+        canvas.style.cursor = 'grab';
+      });
+
+      // Touch Drag Events (Mobile / Tablet)
+      container.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        stopOrbit();
+        state.isDragging = true;
+        state.lastX = e.touches[0].clientX;
+        state.lastY = e.touches[0].clientY;
+      }, { passive: true });
+      container.addEventListener('touchmove', (e) => {
+        if (!state.isDragging || e.touches.length !== 1) return;
+        e.preventDefault();
+        const dx = e.touches[0].clientX - state.lastX;
+        const dy = e.touches[0].clientY - state.lastY;
+        state.lastX = e.touches[0].clientX;
+        state.lastY = e.touches[0].clientY;
+        applyInverseDrag(dx, dy);
+      }, { passive: false });
+      container.addEventListener('touchend', () => {
+        state.isDragging = false;
+      });
+
+      container.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        stopOrbit();
+        state.zoom = Math.max(5.5, Math.min(17.5, state.zoom - e.deltaY * 0.002));
+        render();
+      }, { passive: false });
+
+      document.getElementById('fbZoomIn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        stopOrbit();
+        state.zoom = Math.min(17.5, state.zoom + 0.8);
+        render();
+      });
+      document.getElementById('fbZoomOut').addEventListener('click', (e) => {
+        e.stopPropagation();
+        stopOrbit();
+        state.zoom = Math.max(5.5, state.zoom - 0.8);
+        render();
+      });
+
+      function animateTo(target, duration = 650) {
+        if (state.animId) cancelAnimationFrame(state.animId);
+        const startLng = state.centerLng;
+        const startLat = state.centerLat;
+        const startZoom = state.zoom;
+        const startPitch = state.pitch;
+        const startBearing = state.bearing;
+        const t0 = performance.now();
+
+        const targetLng = target.lng ?? startLng;
+        const targetLat = target.lat ?? startLat;
+        const targetZoom = target.zoom ?? startZoom;
+        const targetPitch = target.pitch ?? startPitch;
+        const targetBearing = target.bearing ?? startBearing;
+
+        function tick(now) {
+          const p = Math.min(1, (now - t0) / duration);
+          const ease = 1 - Math.pow(1 - p, 3);
+          state.centerLng = startLng + (targetLng - startLng) * ease;
+          state.centerLat = startLat + (targetLat - startLat) * ease;
+          state.zoom = startZoom + (targetZoom - startZoom) * ease;
+          state.pitch = startPitch + (targetPitch - startPitch) * ease;
+          state.bearing = startBearing + (targetBearing - startBearing) * ease;
+          render();
+          if (p < 1) {
+            state.animId = requestAnimationFrame(tick);
+          } else {
+            state.animId = null;
+          }
+        }
+        state.animId = requestAnimationFrame(tick);
+      }
+
+      fallbackEngine = {
+        render,
+        resize: render,
+        flyTo(opts) {
+          animateTo({
+            lng: opts.center ? opts.center[0] : state.centerLng,
+            lat: opts.center ? opts.center[1] : state.centerLat,
+            zoom: opts.zoom ?? state.zoom,
+            pitch: opts.pitch ?? state.pitch,
+            bearing: opts.bearing ?? state.bearing
+          }, opts.duration ?? 700);
+        },
+        fitBounds(items, animate = true) {
+          if (!items || !items.length) return;
+          let minLng = Infinity, maxLng = -Infinity, minLat = Infinity, maxLat = -Infinity;
+          items.forEach((wp) => {
+            if (wp.lng < minLng) minLng = wp.lng;
+            if (wp.lng > maxLng) maxLng = wp.lng;
+            if (wp.lat < minLat) minLat = wp.lat;
+            if (wp.lat > maxLat) maxLat = wp.lat;
+          });
+          const centerLng = (minLng + maxLng) / 2;
+          const centerLat = (minLat + maxLat) / 2;
+          const span = Math.max(maxLng - minLng, maxLat - minLat, 0.015);
+          const targetZoom = Math.max(6.2, Math.min(14.5, 9.2 - Math.log2(span * 4.5)));
+          if (animate) {
+            animateTo({ lng: centerLng, lat: centerLat, zoom: targetZoom }, 700);
+          } else {
+            state.centerLng = centerLng;
+            state.centerLat = centerLat;
+            state.zoom = targetZoom;
+            render();
+          }
+        },
+        setPitch(pitch) {
+          animateTo({ pitch }, 400);
+        },
+        setBearing(bearing) {
+          state.bearing = bearing;
+          render();
+        },
+        getBearing() {
+          return state.bearing;
+        }
+      };
+
+      fitCurrentDayBounds(false);
+    }
+
+    // =========================================================================
+    // 5. FILTERING, DAY SELECTION & SIDEBAR TIMELINE RENDERING
+    // =========================================================================
+    function getFilteredWaypoints() {
+      return WAYPOINTS.filter((wp) => {
+        const dayMatch = selectedDay === 'ALL' || wp.day === selectedDay;
+        const tagMatch = selectedTag === 'ALL' || wp.tags.includes(selectedTag);
+        return dayMatch && tagMatch;
+      });
+    }
+
+    function selectDay(dayId) {
+      selectedDay = dayId;
+      stopSimulation();
+      renderDayTabs();
+      renderDaySummary();
+      renderTimeline();
+      updateRouteData();
+      renderMapMarkers();
+      fitCurrentDayBounds(true);
+
+      const items = getFilteredWaypoints();
+      if (activeWaypointId && !items.some((w) => w.id === activeWaypointId)) {
+        closeDetailDrawer();
+      }
+    }
+
+    function setTagFilter(tagId) {
+      selectedTag = tagId;
+      document.querySelectorAll('.tag-filter-btn').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-tag') === tagId;
+        if (isSelected) {
+          btn.className = 'tag-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white transition shadow-sm';
+        } else {
+          const base = {
+            ALL: 'bg-slate-100 text-slate-700 hover:bg-slate-200',
+            WHEELCHAIR: 'bg-blue-50 text-blue-700 hover:bg-blue-100',
+            VISUAL: 'bg-purple-50 text-purple-700 hover:bg-purple-100',
+            CAUTION: 'bg-red-50 text-red-700 hover:bg-red-100'
+          }[btn.getAttribute('data-tag')];
+          btn.className = `tag-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${base}`;
+        }
+      });
+
+      renderTimeline();
+      updateRouteData();
+      renderMapMarkers();
+    }
+
+    function renderDayTabs() {
+      document.querySelectorAll('.day-tab').forEach((btn) => {
+        const day = btn.getAttribute('data-day');
+        if (day === selectedDay) {
+          btn.className = 'day-tab px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all border bg-[#52a5ff] text-slate-950 border-[#52a5ff] shadow-md';
+        } else {
+          btn.className = 'day-tab px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-800 hover:text-white';
+        }
+      });
+    }
+
+    function renderDaySummary() {
+      const meta = DAY_METADATA[selectedDay] || DAY_METADATA.ALL;
+      const box = document.getElementById('daySummaryBox');
+      const items = getFilteredWaypoints();
+
+      box.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${meta.badgeColor}"></span>
+              <span class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wide">${escapeHTML(meta.dateRange)}</span>
+            </div>
+            <h2 class="text-sm font-extrabold text-slate-900 mt-0.5 leading-snug">${escapeHTML(meta.title)}</h2>
+            <p class="text-[11px] text-slate-600 mt-0.5">${escapeHTML(meta.theme)}</p>
+          </div>
+          <span class="px-2 py-1 rounded-lg bg-slate-900 text-[#d1fa0b] text-[11px] font-extrabold shrink-0">
+            ${items.length}개 거점
+          </span>
+        </div>
+        <div class="mt-2.5 pt-2 border-t border-slate-200/70 space-y-1 text-[11px]">
+          <div class="flex items-start gap-1.5 text-slate-700">
+            <span class="font-bold text-slate-900 shrink-0">🚆 이동수단:</span>
+            <span>${escapeHTML(meta.transportSummary)}</span>
+          </div>
+          <div class="flex items-start gap-1.5 text-amber-800 bg-amber-50/90 border border-amber-200/80 rounded-lg px-2 py-1">
+            <span class="shrink-0">💡</span>
+            <span class="font-medium leading-tight">${escapeHTML(meta.caution)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timelineContainer');
+      const items = getFilteredWaypoints();
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4">
+            <p class="text-sm font-bold text-slate-700">선택한 필터 조건에 맞는 거점이 없습니다.</p>
+            <button onclick="setTagFilter('ALL')" class="mt-3 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">전체 거점 보기</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map((wp) => {
+        const isActive = wp.id === activeWaypointId;
+        const doneCount = wp.checklist.filter((_, idx) => checkedState[`${wp.id}-${idx}`]).length;
+        const totalCount = wp.checklist.length;
+        const hasCaution = wp.tags.includes('CAUTION');
+
+        return `
+          <div
+            onclick="focusWaypoint(${wp.id})"
+            id="card-wp-${wp.id}"
+            class="group cursor-pointer rounded-2xl p-3 border transition-all duration-200 ${
+              isActive
+                ? 'bg-slate-900 text-white border-slate-900 shadow-lg ring-2 ring-[#52a5ff]/40'
+                : 'bg-white hover:bg-blue-50/40 text-slate-800 border-slate-200/90 hover:border-blue-300 shadow-sm'
+            }"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-extrabold text-white shrink-0 shadow-sm" style="background-color: ${isActive ? '#F5471C' : wp.dayColor}">
+                  ${wp.id}
+                </span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[11px] font-bold ${isActive ? 'text-[#d1fa0b]' : 'text-blue-600'}">${escapeHTML(wp.time)}</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded font-bold ${isActive ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-600'}">${escapeHTML(wp.category)}</span>
+                  </div>
+                  <h3 class="text-sm font-extrabold truncate mt-0.5">${escapeHTML(wp.name)}</h3>
+                </div>
+              </div>
+              <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md shrink-0 ${
+                doneCount === totalCount
+                  ? 'bg-emerald-500/20 text-emerald-500'
+                  : isActive ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-500'
+              }">
+                ${doneCount}/${totalCount} 점검
+              </span>
+            </div>
+
+            <p class="mt-2 text-xs leading-relaxed line-clamp-2 ${isActive ? 'text-slate-300' : 'text-slate-600'}">
+              ${escapeHTML(wp.summary)}
+            </p>
+
+            <div class="mt-2.5 flex items-center justify-between gap-2 pt-2 border-t ${isActive ? 'border-slate-800' : 'border-slate-100'}">
+              <div class="flex items-center gap-1 flex-wrap">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${isActive ? 'bg-blue-500/20 text-blue-300' : 'bg-blue-50 text-blue-700'}">♿ 휠체어</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${isActive ? 'bg-purple-500/20 text-purple-300' : 'bg-purple-50 text-purple-700'}">👁️ 시각</span>
+                ${hasCaution ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${isActive ? 'bg-red-500/20 text-red-300' : 'bg-red-50 text-red-700'}">⚠️ 유의</span>` : ''}
+              </div>
+              <span class="text-[10px] font-bold truncate max-w-[140px] ${isActive ? 'text-slate-400' : 'text-slate-400'}">
+                → 상세보기
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. 3D CAMERA CONTROL, FOCUS & DETAIL DRAWER (SPECS + GOOGLE 360° VIEW)
+    // =========================================================================
+    function focusWaypoint(id) {
+      const wp = WAYPOINTS.find((w) => w.id === id);
+      if (!wp) return;
+
+      activeWaypointId = id;
+      renderTimeline();
+      renderMapMarkers();
+
+      const card = document.getElementById(`card-wp-${id}`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      if (isGoogleMapsActive && gMap) {
+        gMap.panTo({ lat: wp.lat, lng: wp.lng });
+        const targetZoom = wp.id <= 4 || wp.id === 15 ? 16 : 17.2;
+        if (gMap.getZoom() < targetZoom) {
+          gMap.setZoom(targetZoom);
+        }
+        gMap.setTilt(is3DMode ? 65 : 0);
+        gMap.setHeading((wp.id * 22) % 360);
+      } else if (fallbackEngine) {
+        fallbackEngine.flyTo({
+          center: [wp.lng, wp.lat],
+          zoom: wp.id <= 4 || wp.id === 15 ? 14.5 : 15.8,
+          pitch: is3DMode ? 62 : 0,
+          bearing: (wp.id * 22) % 360,
+          duration: 750
+        });
+      } else if (map && isMapReady) {
+        const targetZoom = wp.id <= 4 || wp.id === 15 ? 15.2 : 16.4;
+        map.flyTo({
+          center: [wp.lng, wp.lat],
+          zoom: targetZoom,
+          pitch: is3DMode ? 62 : 0,
+          bearing: (wp.id * 22) % 360,
+          speed: 1.15,
+          curve: 1.4,
+          essential: true
+        });
+      }
+
+      openDetailDrawer(wp);
+
+      if (window.innerWidth < 1024 && mobileSidebarOpen) {
+        mobileSidebarOpen = false;
+        applyMobileSidebarState();
+      }
+    }
+
+    function fitCurrentDayBounds(animate = true) {
+      const items = getFilteredWaypoints();
+      if (items.length === 0) return;
+
+      if (isGoogleMapsActive && gMap) {
+        const bounds = new google.maps.LatLngBounds();
+        items.forEach((wp) => bounds.extend({ lat: wp.lat, lng: wp.lng }));
+        gMap.fitBounds(bounds, 70);
+        if (items.length === 1) {
+          gMap.setZoom(16);
+        }
+        return;
+      }
+
+      if (fallbackEngine) {
+        fallbackEngine.fitBounds(items, animate);
+        return;
+      }
+      if (!map || !isMapReady) return;
+
+      if (items.length === 1) {
+        map.flyTo({
+          center: [items[0].lng, items[0].lat],
+          zoom: 15,
+          pitch: is3DMode ? 60 : 0,
+          duration: animate ? 900 : 0
+        });
+        return;
+      }
+
+      const bounds = new maplibregl.LngLatBounds();
+      items.forEach((wp) => bounds.extend([wp.lng, wp.lat]));
+      map.fitBounds(bounds, {
+        padding: { top: 80, bottom: 70, left: 70, right: 70 },
+        pitch: is3DMode ? 55 : 0,
+        duration: animate ? 1000 : 0,
+        maxZoom: 15.5
+      });
+    }
+
+    function openDetailDrawer(wp) {
+      const drawer = document.getElementById('detailDrawer');
+      drawer.classList.remove('hidden');
+
+      const dayLabel = DAY_METADATA[wp.day] ? DAY_METADATA[wp.day].label : wp.day;
+      document.getElementById('drawerHeader').innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold text-slate-950" style="background-color: ${wp.dayColor}">
+                거점 #${wp.id} · ${escapeHTML(dayLabel)}
+              </span>
+              <span class="text-[11px] font-bold text-[#d1fa0b]">${escapeHTML(wp.time)}</span>
+            </div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white mt-1 leading-tight">${escapeHTML(wp.name)}</h2>
+            <p class="text-[11px] text-slate-400 truncate">${escapeHTML(wp.jpName)} · ${escapeHTML(wp.category)}</p>
+          </div>
+          <button onclick="closeDetailDrawer()" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 shrink-0" aria-label="상세창 닫기">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      `;
+
+      renderDrawerSpecsTab(wp);
+      renderDrawerGoogleTab(wp);
+
+      const visibleList = getFilteredWaypoints();
+      const idx = visibleList.findIndex((w) => w.id === wp.id);
+      const prevWp = idx > 0 ? visibleList[idx - 1] : null;
+      const nextWp = idx >= 0 && idx < visibleList.length - 1 ? visibleList[idx + 1] : null;
+
+      document.getElementById('drawerFooter').innerHTML = `
+        <button
+          ${prevWp ? `onclick="focusWaypoint(${prevWp.id})"` : 'disabled'}
+          class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold border transition flex items-center justify-center gap-1 ${
+            prevWp ? 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-200' : 'bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed'
+          }"
+        >
+          ← ${prevWp ? `${prevWp.id}. ${escapeHTML(prevWp.name.slice(0, 10))}..` : '첫 거점'}
+        </button>
+        <button
+          ${nextWp ? `onclick="focusWaypoint(${nextWp.id})"` : 'disabled'}
+          class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1 ${
+            nextWp ? 'bg-slate-900 hover:bg-slate-800 text-[#d1fa0b]' : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+          }"
+        >
+          ${nextWp ? `${nextWp.id}. ${escapeHTML(nextWp.name.slice(0, 10))}..` : '마지막 거점'} →
+        </button>
+      `;
+
+      switchDrawerTab(activeDrawerTab);
+    }
+
+    function renderDrawerSpecsTab(wp) {
+      const container = document.getElementById('drawerTabSpecs');
+      const doneCount = wp.checklist.filter((_, idx) => checkedState[`${wp.id}-${idx}`]).length;
+
+      container.innerHTML = `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+          <p class="text-xs text-slate-700 leading-relaxed font-medium">${escapeHTML(wp.summary)}</p>
+          <div class="pt-1.5 border-t border-slate-200/70 flex items-center gap-1.5 text-[11px] font-bold text-blue-700">
+            <span>🚆 다음 이동:</span>
+            <span>${escapeHTML(wp.nextTransport)}</span>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200/80">
+          <h3 class="text-xs font-extrabold text-blue-900 flex items-center gap-1.5 mb-2">
+            <span>♿ 휠체어(지체장애) 접근성 & 실측 포인트</span>
+          </h3>
+          <ul class="space-y-1.5 text-xs text-slate-700">
+            ${wp.wheelchairSpecs.map((item) => `
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0"></span>
+                <span class="leading-relaxed">${escapeHTML(item)}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-purple-50/70 border border-purple-200/80">
+          <h3 class="text-xs font-extrabold text-purple-900 flex items-center gap-1.5 mb-2">
+            <span>👁️ 시각장애(저시력·전맹) 편의시설 & 안내</span>
+          </h3>
+          <ul class="space-y-1.5 text-xs text-slate-700">
+            ${wp.visualSpecs.map((item) => `
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-500 mt-1.5 shrink-0"></span>
+                <span class="leading-relaxed">${escapeHTML(item)}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-red-50/80 border border-red-200">
+          <h3 class="text-xs font-extrabold text-red-900 flex items-center gap-1.5 mb-2">
+            <span>⚠️ 현장 주의사항 & 기획안 보완 메모</span>
+          </h3>
+          <ul class="space-y-1.5 text-xs text-red-950">
+            ${wp.cautions.map((item) => `
+              <li class="flex items-start gap-2">
+                <span class="text-red-600 font-bold shrink-0">•</span>
+                <span class="leading-relaxed font-medium">${escapeHTML(item)}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-xs font-extrabold text-slate-900">✅ 내일팀 현장 조사 체크리스트</h3>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${doneCount} / ${wp.checklist.length} 완료</span>
+          </div>
+          <div class="space-y-2">
+            ${wp.checklist.map((item, idx) => {
+              const key = `${wp.id}-${idx}`;
+              const isChecked = !!checkedState[key];
+              return `
+                <label class="flex items-start gap-2.5 p-2 rounded-xl border cursor-pointer transition ${
+                  isChecked ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 hover:bg-slate-100 border-slate-200/70'
+                }">
+                  <input
+                    type="checkbox"
+                    ${isChecked ? 'checked' : ''}
+                    onchange="toggleChecklistItem(${wp.id}, ${idx})"
+                    class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300"
+                  />
+                  <span class="text-xs leading-snug ${isChecked ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">${escapeHTML(item)}</span>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setDrawerGoogleSubMode(mode) {
+      drawerGoogleSubMode = mode;
+      const wp = WAYPOINTS.find((w) => w.id === activeWaypointId);
+      if (wp) renderDrawerGoogleTab(wp);
+    }
+
+    function renderDrawerGoogleTab(wp) {
+      const container = document.getElementById('drawerTabGoogle');
+      const apiKey = getConfiguredApiKey();
+
+      const keylessEmbedUrl = `https://maps.google.com/maps?q=${wp.lat},${wp.lng}&hl=ko&z=16&output=embed`;
+      const apiEmbedUrl = apiKey
+        ? `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(apiKey)}&q=${wp.lat},${wp.lng}&zoom=16&language=ko`
+        : keylessEmbedUrl;
+
+      const googleDirectUrl = `https://www.google.com/maps/search/?api=1&query=${wp.lat},${wp.lng}`;
+      const googleDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${wp.lat},${wp.lng}&travelmode=transit`;
+      const streetViewUrl = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${wp.lat},${wp.lng}`;
+      const searchToilet = `https://www.google.com/maps/search/${encodeURIComponent('wheelchair accessible toilet')}/@${wp.lat},${wp.lng},16z`;
+      const searchElevator = `https://www.google.com/maps/search/${encodeURIComponent('elevator ramp barrier free')}/@${wp.lat},${wp.lng},16z`;
+      const searchParking = `https://www.google.com/maps/search/${encodeURIComponent('accessible parking')}/@${wp.lat},${wp.lng},16z`;
+      const searchRest = `https://www.google.com/maps/search/${encodeURIComponent('convenience store cafe')}/@${wp.lat},${wp.lng},16z`;
+
+      const showInteractiveStreetView = isGoogleMapsActive && drawerGoogleSubMode === 'STREETVIEW';
+
+      container.innerHTML = `
+        <div class="p-3 rounded-xl ${isGoogleMapsActive ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-blue-50 border-blue-200 text-blue-900'} border text-[11px] leading-relaxed">
+          ${isGoogleMapsActive
+            ? '<strong class="text-emerald-950">✅ Google Maps 3D & 360° 스트리트뷰 활성:</strong> 실제 주변 보도 경사·점자블록·출입구 턱을 360° 파노라마로 사전 점검할 수 있습니다.'
+            : '<strong class="text-blue-950">💡 Google Maps 연동 위치 프리뷰:</strong> 아래 지도에서 거점 주변 보도·건물 배치를 확인하고, 하단 버튼으로 실시간 편의시설을 검색하세요.'
+          }
+        </div>
+
+        ${isGoogleMapsActive ? `
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-200/80 p-1 rounded-xl">
+            <button
+              onclick="setDrawerGoogleSubMode('STREETVIEW')"
+              class="py-1.5 px-2.5 rounded-lg text-[11px] font-extrabold transition ${
+                drawerGoogleSubMode === 'STREETVIEW' ? 'bg-slate-900 text-[#d1fa0b] shadow-sm' : 'text-slate-700 hover:bg-white/60'
+              }"
+            >
+              🌐 360° 스트리트뷰
+            </button>
+            <button
+              onclick="setDrawerGoogleSubMode('EMBED')"
+              class="py-1.5 px-2.5 rounded-lg text-[11px] font-extrabold transition ${
+                drawerGoogleSubMode === 'EMBED' ? 'bg-slate-900 text-[#d1fa0b] shadow-sm' : 'text-slate-700 hover:bg-white/60'
+              }"
+            >
+              🗺️ Google 지도
+            </button>
+          </div>
+        ` : ''}
+
+        <div class="w-full h-64 rounded-2xl overflow-hidden border border-slate-300 shadow-inner bg-slate-200 relative shrink-0">
+          ${showInteractiveStreetView
+            ? `<div id="drawerStreetViewPane" class="w-full h-full flex items-center justify-center text-xs font-bold text-slate-600">360° 스트리트뷰 불러오는 중...</div>`
+            : `<iframe
+                title="${escapeHTML(wp.name)} Google 지도"
+                src="${apiEmbedUrl}"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>`
+          }
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <a href="${googleDirectUrl}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-extrabold text-slate-800 flex items-center justify-center gap-1.5 shadow-sm transition">
+            <span>📍 Google 지도 새창</span>
+          </a>
+          <a href="${streetViewUrl}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-extrabold text-[#d1fa0b] flex items-center justify-center gap-1.5 shadow-sm transition">
+            <span>🌐 360° 스트리트뷰 새창</span>
+          </a>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2.5">
+          <h3 class="text-xs font-extrabold text-slate-900">🔍 거점 반경 500m 무장애 편의시설 바로 검색</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="${searchToilet}" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200/70 text-[11px] font-bold text-blue-900 flex items-center gap-1.5 transition">
+              <span>🚻</span><span>다목적 화장실</span>
+            </a>
+            <a href="${searchElevator}" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/70 text-[11px] font-bold text-emerald-900 flex items-center gap-1.5 transition">
+              <span>🛗</span><span>엘리베이터·경사로</span>
+            </a>
+            <a href="${searchParking}" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200/70 text-[11px] font-bold text-purple-900 flex items-center gap-1.5 transition">
+              <span>🅿️</span><span>장애인 주차장</span>
+            </a>
+            <a href="${searchRest}" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200/70 text-[11px] font-bold text-amber-900 flex items-center gap-1.5 transition">
+              <span>☕</span><span>주변 편의점·휴식처</span>
+            </a>
+          </div>
+          <a href="${googleDirectionsUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition shadow-sm">
+            <span>🚆 Google 대중교통 길찾기 (현재 위치 → ${escapeHTML(wp.name)})</span>
+          </a>
+        </div>
+
+        <div class="text-[11px] text-slate-500 flex items-center justify-between px-1">
+          <span>위도/경도 좌표</span>
+          <code class="font-mono bg-slate-200/70 px-2 py-0.5 rounded text-slate-700">${wp.lat.toFixed(4)}, ${wp.lng.toFixed(4)}</code>
+        </div>
+      `;
+
+      // Initialize interactive Street View Panorama if active, with graceful fallback to Embed iframe
+      if (showInteractiveStreetView && window.google && window.google.maps) {
+        const svEl = document.getElementById('drawerStreetViewPane');
+        if (svEl) {
+          const svService = new google.maps.StreetViewService();
+          svService.getPanorama(
+            { location: { lat: wp.lat, lng: wp.lng }, radius: 120 },
+            (data, status) => {
+              if (status === 'OK' && data && data.location && data.location.latLng) {
+                gStreetView = new google.maps.StreetViewPanorama(svEl, {
+                  position: data.location.latLng,
+                  pov: { heading: 165, pitch: 0 },
+                  zoom: 1,
+                  addressControl: false,
+                  fullscreenControl: true
+                });
+              } else {
+                svEl.innerHTML = `
+                  <div class="relative w-full h-full">
+                    <iframe
+                      title="${escapeHTML(wp.name)} Google 지도"
+                      src="${apiEmbedUrl}"
+                      class="w-full h-full border-0"
+                      loading="lazy"
+                      referrerpolicy="no-referrer-when-downgrade"
+                    ></iframe>
+                    <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-slate-900/80 text-white text-[10px] font-bold pointer-events-none">
+                      인근 스트리트뷰 미제공 구역 · 지도로 자동 전환됨
+                    </span>
+                  </div>
+                `;
+              }
+            }
+          );
+        }
+      }
+    }
+
+    function switchDrawerTab(tab) {
+      activeDrawerTab = tab;
+      const specsPane = document.getElementById('drawerTabSpecs');
+      const googlePane = document.getElementById('drawerTabGoogle');
+      const btnSpecs = document.getElementById('tabBtnSpecs');
+      const btnGoogle = document.getElementById('tabBtnGoogle');
+
+      if (tab === 'SPECS') {
+        specsPane.classList.remove('hidden');
+        googlePane.classList.add('hidden');
+        btnSpecs.className = 'py-2 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-white text-slate-900 shadow-sm';
+        btnGoogle.className = 'py-2 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900';
+      } else {
+        specsPane.classList.add('hidden');
+        googlePane.classList.remove('hidden');
+        btnGoogle.className = 'py-2 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-white text-slate-900 shadow-sm';
+        btnSpecs.className = 'py-2 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900';
+      }
+    }
+
+    function closeDetailDrawer() {
+      document.getElementById('detailDrawer').classList.add('hidden');
+      activeWaypointId = null;
+      renderTimeline();
+      renderMapMarkers();
+    }
+
+    // =========================================================================
+    // 7. CHECKLIST, 3D CONTROLS, ORBIT & ROUTE SIMULATION
+    // =========================================================================
+    function toggleChecklistItem(wpId, idx) {
+      const key = `${wpId}-${idx}`;
+      checkedState[key] = !checkedState[key];
+      persistCheckedState();
+      updateChecklistCounter();
+      renderTimeline();
+      if (activeWaypointId === wpId) {
+        const wp = WAYPOINTS.find((w) => w.id === wpId);
+        if (wp) renderDrawerSpecsTab(wp);
+      }
+    }
+
+    function updateChecklistCounter() {
+      let total = 0;
+      let done = 0;
+      WAYPOINTS.forEach((wp) => {
+        wp.checklist.forEach((_, idx) => {
+          total++;
+          if (checkedState[`${wp.id}-${idx}`]) done++;
+        });
+      });
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('checklistCounter').textContent = `점검 ${pct}%`;
+    }
+
+    function toggle3DPitch() {
+      is3DMode = !is3DMode;
+      const targetPitch = is3DMode ? 62 : 0;
+      document.getElementById('label3DMode').textContent = is3DMode ? '3D 입체뷰 (62°)' : '2D 평면뷰 (0°)';
+
+      if (isGoogleMapsActive && gMap) {
+        gMap.setTilt(targetPitch);
+      } else if (fallbackEngine) {
+        fallbackEngine.setPitch(targetPitch);
+      } else if (map && isMapReady) {
+        map.easeTo({ pitch: targetPitch, duration: 600 });
+      }
+      showToast(is3DMode ? '3D 입체 틸트 뷰로 전환되었습니다.' : '2D 수직 평면 뷰로 전환되었습니다.');
+    }
+
+    function toggleOrbit() {
+      if (isOrbiting) {
+        stopOrbit();
+      } else {
+        startOrbit();
+      }
+    }
+
+    function startOrbit() {
+      if (isOrbiting) return;
+      isOrbiting = true;
+      document.getElementById('labelOrbit').textContent = '회전 정지';
+      document.getElementById('btnOrbit').classList.add('ring-2', 'ring-[#52a5ff]');
+
+      let lastTime = performance.now();
+      function step(now) {
+        if (!isOrbiting) return;
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (isGoogleMapsActive && gMap) {
+          const curHeading = gMap.getHeading() || 0;
+          gMap.setHeading((curHeading + dt * 18) % 360);
+        } else if (fallbackEngine) {
+          fallbackEngine.setBearing((fallbackEngine.getBearing() + dt * 18) % 360);
+        } else if (map && isMapReady) {
+          map.setBearing((map.getBearing() + dt * 18) % 360);
+        }
+        orbitFrameId = requestAnimationFrame(step);
+      }
+      orbitFrameId = requestAnimationFrame(step);
+    }
+
+    function stopOrbit() {
+      isOrbiting = false;
+      if (orbitFrameId) {
+        cancelAnimationFrame(orbitFrameId);
+        orbitFrameId = null;
+      }
+      document.getElementById('labelOrbit').textContent = '360° 회전';
+      document.getElementById('btnOrbit').classList.remove('ring-2', 'ring-[#52a5ff]');
+    }
+
+    function toggleRouteSimulation() {
+      if (isSimulating) {
+        stopSimulation();
+      } else {
+        startSimulation();
+      }
+    }
+
+    function startSimulation() {
+      const items = getFilteredWaypoints();
+      if (items.length === 0) return;
+
+      stopOrbit();
+      isSimulating = true;
+      document.getElementById('labelSimulate').textContent = '자동투어 정지';
+      showToast('선택된 요일 코스의 3D 자동 투어를 시작합니다.');
+
+      let idx = 0;
+      if (activeWaypointId) {
+        const curIdx = items.findIndex((w) => w.id === activeWaypointId);
+        if (curIdx >= 0) idx = curIdx;
+      }
+
+      const runStep = () => {
+        if (!isSimulating) return;
+        focusWaypoint(items[idx].id);
+        idx = (idx + 1) % items.length;
+        simulationTimer = setTimeout(runStep, 3600);
+      };
+      runStep();
+    }
+
+    function stopSimulation() {
+      isSimulating = false;
+      if (simulationTimer) {
+        clearTimeout(simulationTimer);
+        simulationTimer = null;
+      }
+      document.getElementById('labelSimulate').textContent = '코스 자동투어';
+    }
+
+    // =========================================================================
+    // 8. MOBILE SIDEBAR, RISK MODAL & TOAST HELPERS
+    // =========================================================================
+    function toggleMobileSidebar() {
+      mobileSidebarOpen = !mobileSidebarOpen;
+      applyMobileSidebarState();
+    }
+
+    function applyMobileSidebarState() {
+      const sidebar = document.getElementById('leftSidebar');
+      const label = document.getElementById('mobileToggleText');
+      if (window.innerWidth >= 1024) {
+        sidebar.classList.remove('-translate-x-full', 'absolute', 'inset-y-0', 'left-0');
+        return;
+      }
+      if (mobileSidebarOpen) {
+        sidebar.classList.remove('-translate-x-full');
+        sidebar.classList.add('absolute', 'inset-y-0', 'left-0');
+        label.textContent = '지도 보기';
+      } else {
+        sidebar.classList.add('-translate-x-full', 'absolute', 'inset-y-0', 'left-0');
+        label.textContent = '일정표';
+      }
+    }
+
+    function openBudgetAndNotesModal() {
+      document.getElementById('notesModal').classList.remove('hidden');
+    }
+
+    function closeBudgetAndNotesModal() {
+      document.getElementById('notesModal').classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      banner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3200);
+    }
+  </script>
+</body>
+</html>

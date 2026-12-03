@@ -1,0 +1,12 @@
+{
+  "name": "barrier-free-2026-map",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "2026 무장애 문화활동 코스 3D 맵 (GitHub Pages 배포용)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}

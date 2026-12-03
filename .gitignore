@@ -1,0 +1,13 @@
+# Environment variables (NEVER commit API keys)
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+
+# Dependencies & OS artifacts
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
