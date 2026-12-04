@@ -68,7 +68,7 @@ Node.js 18+ 환경에서 별도 패키지 설치(`npm install`) 없이 바로 �
 1. **기존 노출 키 폐기 및 재발급**: 과거 채팅·테스트에 노출된 키가 있다면 Google Cloud Console → **API 및 서비스 → 사용자 인증 정보**에서 삭제 후 **새 API 키**를 생성하세요.
 2. **애플리케이션 제한사항 (HTTP 리퍼러 제한)**:
    - **웹사이트**를 선택하고 배포될 GitHub Pages 주소와 로컬 테스트 주소를 등록합니다.
-   - `https://<본인GitHub아이디>.github.io/<저장소이름>/*`
+   - `https://jungmin12313.github.io/barrier-free-2026-map/*`
    - (선택, 로컬 테스트용) `http://localhost:4173/*`
 3. **API 제한사항**:
    - **키 제한**을 선택하고 아래 **2개 API만** 체크하세요.
@@ -77,19 +77,18 @@ Node.js 18+ 환경에서 별도 패키지 설치(`npm install`) 없이 바로 �
 4. (선택) Google Cloud 콘솔에서 **Maps Management → 지도 스타일(Map Management)** 에서 벡터 지도용 **Map ID**를 생성한 경우, GitHub Variables에 `GOOGLE_MAPS_MAP_ID`로 등록할 수 있습니다. (미등록 시 기본값 `DEMO_MAP_ID` 사용)
 
 ### 2단계: GitHub Repository Secrets & Pages 설정
-1. GitHub에서 새 저장소(예: `barrier-free-2026-map`)를 생성합니다.
-2. 저장소 상단 **Settings → Secrets and variables → Actions** 로 이동합니다.
-3. **New repository secret** 클릭 후 아래와 같이 등록합니다.
+1. GitHub 저장소(`https://github.com/jungmin12313/barrier-free-2026-map`) 상단 **Settings → Secrets and variables → Actions** 로 이동합니다.
+2. **New repository secret** 클릭 후 아래와 같이 등록합니다.
    - **Name:** `GOOGLE_MAPS_API_KEY`
    - **Secret:** 1단계에서 새로 발급한 Google Maps API 키 붙여넣기
-4. **Settings → Pages** 로 이동해 **Build and deployment → Source**를 **`GitHub Actions`** 로 변경합니다.
+3. **Settings → Pages** 로 이동해 **Build and deployment → Source**를 **`GitHub Actions`** 로 변경합니다.
 
 ### 3단계: 원격 저장소 연결 및 배포 푸시
-로컬 터미널에서 본인의 GitHub 저장소 URL을 연결하고 `main` 브랜치를 푸시합니다.
+로컬 터미널에서 원격 저장소를 연결하고 `main` 브랜치를 푸시합니다.
 
 ```bash
-git remote add origin https://github.com/<본인GitHub아이디>/<저장소이름>.git
+git remote add origin https://github.com/jungmin12313/barrier-free-2026-map.git
 git push -u origin main
 ```
 
-푸시 후 GitHub 저장소의 **Actions** 탭에서 `Deploy to GitHub Pages` 워크플로우가 완료되면 `https://<본인GitHub아이디>.github.io/<저장소이름>/` 주소에서 바로 3D 지도를 확인할 수 있습니다.
+푸시 후 GitHub 저장소의 **Actions** 탭에서 `Deploy to GitHub Pages` 워크플로우가 완료되면 `https://jungmin12313.github.io/barrier-free-2026-map/` 주소에서 바로 3D 지도를 확인할 수 있습니다.
