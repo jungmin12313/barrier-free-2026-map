@@ -44,8 +44,10 @@ function escapeJsSingleQuoted(val) {
 loadDotEnv(path.join(rootDir, '.env'));
 
 const srcHtmlPath = path.join(rootDir, 'src', 'index.html');
+const srcAssetsDir = path.join(rootDir, 'src', 'assets');
 const distDir = path.join(rootDir, 'dist');
 const distHtmlPath = path.join(distDir, 'index.html');
+const distAssetsDir = path.join(distDir, 'assets');
 const nojekyllPath = path.join(distDir, '.nojekyll');
 
 if (!fs.existsSync(srcHtmlPath)) {
@@ -67,6 +69,9 @@ html = html
 fs.mkdirSync(distDir, { recursive: true });
 fs.writeFileSync(distHtmlPath, html, 'utf8');
 fs.writeFileSync(nojekyllPath, '', 'utf8');
+if (fs.existsSync(srcAssetsDir)) {
+  fs.cpSync(srcAssetsDir, distAssetsDir, { recursive: true });
+}
 
 if (apiKey) {
   console.log('[build] dist/index.html built with GOOGLE_MAPS_API_KEY injected (value hidden).');
