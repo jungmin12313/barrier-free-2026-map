@@ -247,8 +247,13 @@
     <!-- Main Content Workspace -->
     <div id="mapWorkspace" class="relative flex-1 flex overflow-hidden">
 
-      <!-- Left Sidebar: Day Summary & Customized Course Timeline -->
+      <!-- Left Sidebar: Journey Strip, Day Summary & Customized Course Timeline -->
       <aside id="leftSidebar" class="z-20 w-full sm:w-[370px] lg:w-[390px] h-full glass-panel border-r border-slate-200/90 flex flex-col shadow-xl transition-transform duration-300 ease-out shrink-0">
+
+        <!-- Collapsible Journey Strip (여정 띠) -->
+        <div id="journeyStripBox" class="bg-white border-b border-slate-200/80 shrink-0">
+          <!-- Dynamically populated -->
+        </div>
 
         <!-- Day Summary Banner -->
         <div id="daySummaryBox" class="p-3.5 bg-gradient-to-br from-slate-50 to-blue-50/70 border-b border-slate-200/80 shrink-0">
@@ -1532,6 +1537,7 @@
     let activePhotoAngle = null;
     let isRubricExpanded = false;
     let activeDumbbellTip = null;
+    let isJourneyStripOpen = true;
     let is3DMode = true;
     let isOrbiting = false;
     let orbitFrameId = null;
@@ -1573,6 +1579,7 @@
     function bootstrapApp() {
       initPrimaryMapEngine();
       renderHeaderViewTabs();
+      renderJourneyStrip();
       renderDayTabs();
       renderDaySummary();
       renderTimeline();
@@ -2957,6 +2964,7 @@
       }
 
       openDetailDrawer(wp);
+      renderJourneyStrip();
 
       if (window.innerWidth < 1024 && mobileSidebarOpen) {
         mobileSidebarOpen = false;
@@ -3316,6 +3324,7 @@
     function closeDetailDrawer() {
       document.getElementById('detailDrawer').classList.add('hidden');
       activeWaypointId = null;
+      renderJourneyStrip();
       renderTimeline();
       renderMapMarkers();
     }
@@ -4080,6 +4089,154 @@
             점 위에 마우스를 올리거나 탭하면 실측값과 현장 메모를 볼 수 있습니다.
           </div>
         </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. JOURNEY STRIP (여정 띠 — 출국·귀국 장벽 흐름 & 4일 순서 타임라인)
+    // =========================================================================
+    function toggleJourneyStrip() {
+      isJourneyStripOpen = !isJourneyStripOpen;
+      renderJourneyStrip();
+    }
+
+    function jumpFromJourneyStrip(wpId) {
+      const wp = WAYPOINTS.find((w) => w.id === wpId);
+      if (!wp) return;
+
+      const visible = getFilteredWaypoints();
+      if (!visible.some((w) => w.id === wpId)) {
+        selectedDay = 'ALL';
+        selectedTag = 'ALL';
+        renderDayTabs();
+        renderDaySummary();
+        setTagFilter('ALL');
+        updateRouteData();
+      }
+      focusWaypoint(wpId);
+    }
+
+    function renderJourneyNode(wp, compactLabel) {
+      const hasBarrier = Array.isArray(wp.barriers) && wp.barriers.length > 0;
+      const isActive = wp.id === activeWaypointId;
+      const barrierTip = hasBarrier
+        ? ` · 장벽 ${wp.barriers.length}건`
+        : ' · 장벽 기록 없음';
+      const dotColor = hasBarrier
+        ? 'bg-red-500 ring-2 ring-red-200 text-white'
+        : 'bg-slate-300 hover:bg-slate-400 text-slate-800';
+      const activeRing = isActive ? 'ring-2 ring-offset-1 ring-slate-900 scale-110' : '';
+
+      return `
+        <button
+          type="button"
+          onclick="jumpFromJourneyStrip(${wp.id})"
+          title="#${wp.id} ${escapeHTML(wp.name)}${barrierTip}"
+          class="group flex flex-col items-center gap-0.5 shrink-0 focus:outline-none"
+          aria-label="거점 ${wp.id} ${escapeHTML(wp.name)} 이동"
+        >
+          <span class="w-5 h-5 rounded-full text-[9px] font-black flex items-center justify-center transition ${dotColor} ${activeRing}">
+            ${wp.id}
+          </span>
+          <span class="text-[9px] font-bold leading-none truncate max-w-[44px] ${
+            isActive ? 'text-slate-950 font-extrabold' : 'text-slate-500 group-hover:text-slate-800'
+          }">
+            ${escapeHTML(compactLabel)}
+          </span>
+        </button>
+      `;
+    }
+
+    function renderJourneyStrip() {
+      const box = document.getElementById('journeyStripBox');
+      if (!box) return;
+
+      const barrierTotal = WAYPOINTS.reduce(
+        (acc, wp) => acc + (Array.isArray(wp.barriers) ? wp.barriers.length : 0),
+        0
+      );
+
+      const outboundIds = [1, 2, 3, 4, 5];
+      const returnIds = [13, 14, 15];
+      const shortLabels = {
+        1: '협회', 2: '송정역', 3: '부산역', 4: '부산항', 5: '시모노',
+        6: '유메', 7: '수족관', 8: '관문선', 9: '모지코', 10: '아파',
+        11: '만화관', 12: '고쿠라성', 13: '리버워크', 14: '고쿠라역', 15: '귀국'
+      };
+
+      const outboundWps = outboundIds.map((id) => WAYPOINTS.find((w) => w.id === id)).filter(Boolean);
+      const returnWps = returnIds.map((id) => WAYPOINTS.find((w) => w.id === id)).filter(Boolean);
+
+      box.innerHTML = `
+        <button
+          type="button"
+          onclick="toggleJourneyStrip()"
+          class="w-full px-3.5 py-2 flex items-center justify-between gap-2 bg-slate-50/90 hover:bg-slate-100/80 transition text-left"
+          aria-expanded="${isJourneyStripOpen}"
+        >
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-[11px] font-extrabold text-slate-800 truncate">🧭 여정 띠 (출국·귀국 흐름)</span>
+            <span class="px-1.5 py-0.2 rounded text-[9px] font-extrabold shrink-0 ${
+              barrierTotal > 0 ? 'bg-red-100 text-red-700' : 'bg-slate-200 text-slate-600'
+            }">
+              장벽 ${barrierTotal}건
+            </span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 text-[10px] text-slate-500 font-bold">
+            <span class="hidden sm:inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500 inline-block"></span>장벽</span>
+            <span class="hidden sm:inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-300 inline-block"></span>없음</span>
+            <span class="text-slate-600">${isJourneyStripOpen ? '▲' : '▼'}</span>
+          </div>
+        </button>
+
+        ${isJourneyStripOpen ? `
+          <div class="px-3 pb-2.5 pt-1.5 space-y-2 border-t border-slate-100 bg-white">
+            <!-- 출국(1→5) vs 귀국(13→15) 2줄 나란히 비교 -->
+            <div class="p-2 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-extrabold text-blue-700 w-12 shrink-0">출국 1→5</span>
+                <div class="relative flex-1 grid grid-cols-5 items-center">
+                  <div class="absolute left-3 right-3 top-2.5 h-0.5 bg-slate-200"></div>
+                  ${outboundWps.map((wp) => `
+                    <div class="relative z-10 flex justify-center">
+                      ${renderJourneyNode(wp, shortLabels[wp.id] || wp.name)}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-extrabold text-orange-700 w-12 shrink-0">귀국 13→15</span>
+                <div class="relative flex-1 grid grid-cols-5 items-center">
+                  <div class="col-span-3 relative grid grid-cols-3 items-center">
+                    <div class="absolute left-3 right-3 top-2.5 h-0.5 bg-slate-200"></div>
+                    ${returnWps.map((wp) => `
+                      <div class="relative z-10 flex justify-center">
+                        ${renderJourneyNode(wp, shortLabels[wp.id] || wp.name)}
+                      </div>
+                    `).join('')}
+                  </div>
+                  <div class="col-span-2 text-right pr-1 text-[9px] font-bold text-slate-400">병목 비교</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4일 전체 순서 가로 타임라인 (1→15) -->
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-[9px] font-extrabold text-slate-400 px-0.5">
+                <span>4일 전체 순서 (점 클릭 시 이동)</span>
+                <span>1 → 15 거점</span>
+              </div>
+              <div class="relative flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+                ${WAYPOINTS.map((wp, idx) => `
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${renderJourneyNode(wp, shortLabels[wp.id] || wp.name)}
+                    ${idx < WAYPOINTS.length - 1 ? '<span class="w-2.5 h-0.5 bg-slate-200 -mt-3 shrink-0"></span>' : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        ` : ''}
       `;
     }
   </script>
