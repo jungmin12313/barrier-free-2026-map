@@ -1517,6 +1517,7 @@
     let gMapType = DEPLOY_CONFIG.DEFAULT_MAP_TYPE === 'hybrid' ? 'hybrid' : 'roadmap';
     let gMarkers = [];
     let gPolylines = [];
+    let gCompareArcs = [];
     let gStreetView = null;
     let gMapsLoadPromise = null;
     let drawerGoogleSubMode = 'STREETVIEW'; // 'STREETVIEW' | 'EMBED'
@@ -1890,7 +1891,7 @@
           });
 
           advMarker.addListener('click', () => {
-            focusWaypoint(wp.id);
+            handleMapMarkerClick(wp.id);
           });
 
           gMarkers.push(advMarker);
@@ -1917,11 +1918,61 @@
           });
 
           marker.addListener('click', () => {
-            focusWaypoint(wp.id);
+            handleMapMarkerClick(wp.id);
           });
 
           gMarkers.push(marker);
         }
+      });
+
+      renderGoogleCompareArcs();
+    }
+
+    function renderGoogleCompareArcs() {
+      gCompareArcs.forEach((p) => p.setMap(null));
+      gCompareArcs = [];
+      if (!isCompareMode || !gMap || !isGoogleMapsActive) return;
+
+      COMPARE_PAIRS.forEach((pair) => {
+        const ep = getPairArcEndpoints(pair);
+        if (!ep) return;
+        const isActive = pair.pairId === activePairId;
+        const path = buildArcCoords(ep.from, ep.to, pair.arcCurveOffset, 32).map(([lng, lat]) => ({ lat, lng }));
+
+        const visibleArc = new google.maps.Polyline({
+          path,
+          geodesic: false,
+          strokeOpacity: 0,
+          icons: [{
+            icon: {
+              path: 'M 0,-1 0,1',
+              strokeOpacity: isActive ? 1 : 0.78,
+              strokeColor: '#f59e0b',
+              scale: isActive ? 3.5 : 2.5
+            },
+            offset: '0',
+            repeat: '14px'
+          }],
+          zIndex: isActive ? 60 : 40,
+          map: gMap
+        });
+
+        const hitArc = new google.maps.Polyline({
+          path,
+          geodesic: false,
+          strokeColor: '#f59e0b',
+          strokeOpacity: 0.001,
+          strokeWeight: 18,
+          clickable: true,
+          zIndex: 65,
+          map: gMap
+        });
+
+        hitArc.addListener('click', () => {
+          openComparePanel(pair.pairId);
+        });
+
+        gCompareArcs.push(visibleArc, hitArc);
       });
     }
 
@@ -2052,6 +2103,73 @@
           'line-opacity': 0.95
         }
       });
+
+      map.addSource('compare-arcs', {
+        type: 'geojson',
+        data: buildCompareArcsGeoJSON()
+      });
+
+      map.addLayer({
+        id: 'compare-arcs-line',
+        type: 'line',
+        source: 'compare-arcs',
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: {
+          'line-color': '#f59e0b',
+          'line-width': ['case', ['==', ['get', 'active'], 1], 4.5, 3],
+          'line-dasharray': [2, 1.5],
+          'line-opacity': ['case', ['==', ['get', 'active'], 1], 1, 0.8]
+        }
+      });
+
+      map.addLayer({
+        id: 'compare-arcs-hit',
+        type: 'line',
+        source: 'compare-arcs',
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: {
+          'line-color': '#f59e0b',
+          'line-width': 18,
+          'line-opacity': 0.01
+        }
+      });
+
+      map.on('click', 'compare-arcs-hit', (e) => {
+        const feat = e.features && e.features[0];
+        if (feat && feat.properties && feat.properties.pairId) {
+          openComparePanel(feat.properties.pairId);
+        }
+      });
+      map.on('mouseenter', 'compare-arcs-hit', () => {
+        map.getCanvas().style.cursor = 'pointer';
+      });
+      map.on('mouseleave', 'compare-arcs-hit', () => {
+        map.getCanvas().style.cursor = '';
+      });
+    }
+
+    function buildCompareArcsGeoJSON() {
+      if (!isCompareMode) {
+        return { type: 'FeatureCollection', features: [] };
+      }
+      const features = [];
+      COMPARE_PAIRS.forEach((pair) => {
+        const ep = getPairArcEndpoints(pair);
+        if (!ep) return;
+        features.push({
+          type: 'Feature',
+          properties: {
+            pairId: pair.pairId,
+            name: pair.name,
+            active: pair.pairId === activePairId ? 1 : 0
+          },
+          geometry: {
+            type: 'LineString',
+            coordinates: buildArcCoords(ep.from, ep.to, pair.arcCurveOffset, 32)
+          }
+        });
+      });
+      return { type: 'FeatureCollection', features };
     }
 
     function buildRouteGeoJSON() {
@@ -2120,7 +2238,7 @@
 
         el.addEventListener('click', (e) => {
           e.stopPropagation();
-          focusWaypoint(wp.id);
+          handleMapMarkerClick(wp.id);
         });
 
         const marker = new maplibregl.Marker({ element: el, anchor: 'bottom' })
@@ -2168,10 +2286,13 @@
         pitch: is3DMode ? 60 : 0,
         bearing: -12,
         isDragging: false,
+        downX: 0,
+        downY: 0,
         lastX: 0,
         lastY: 0,
         animId: null
       };
+      let compareArcHitCache = [];
 
       const landPolygons = [
         [
@@ -2329,6 +2450,31 @@
           ctx.restore();
         }
 
+        // Draw Korea-Japan Comparison Arcs when Compare Mode is ON
+        compareArcHitCache = [];
+        if (isCompareMode) {
+          COMPARE_PAIRS.forEach((pair) => {
+            const ep = getPairArcEndpoints(pair);
+            if (!ep) return;
+            const arcPts = buildArcCoords(ep.from, ep.to, pair.arcCurveOffset, 32).map(([lng, lat]) => project(lng, lat));
+            const isActiveArc = pair.pairId === activePairId;
+            compareArcHitCache.push({ pairId: pair.pairId, pts: arcPts });
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(arcPts[0].x, arcPts[0].y);
+            for (let k = 1; k < arcPts.length; k++) {
+              ctx.lineTo(arcPts[k].x, arcPts[k].y);
+            }
+            ctx.setLineDash([7, 5]);
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = isActiveArc ? 4 : 2.6;
+            ctx.globalAlpha = isActiveArc ? 0.98 : 0.78;
+            ctx.stroke();
+            ctx.restore();
+          });
+        }
+
         ctx.restore();
         updateMarkerPositions();
       }
@@ -2357,7 +2503,7 @@
           `;
           el.addEventListener('click', (e) => {
             e.stopPropagation();
-            focusWaypoint(wp.id);
+            handleMapMarkerClick(wp.id);
           });
           markerLayer.appendChild(el);
         });
@@ -2383,11 +2529,24 @@
         render();
       }
 
+      function distToSegmentSq(px, py, ax, ay, bx, by) {
+        const dx = bx - ax;
+        const dy = by - ay;
+        const lenSq = dx * dx + dy * dy;
+        if (lenSq === 0) return (px - ax) ** 2 + (py - ay) ** 2;
+        const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / lenSq));
+        const projX = ax + t * dx;
+        const projY = ay + t * dy;
+        return (px - projX) ** 2 + (py - projY) ** 2;
+      }
+
       // Mouse Drag Events
       container.addEventListener('mousedown', (e) => {
         if (e.target.closest('button')) return;
         stopOrbit();
         state.isDragging = true;
+        state.downX = e.clientX;
+        state.downY = e.clientY;
         state.lastX = e.clientX;
         state.lastY = e.clientY;
         canvas.style.cursor = 'grabbing';
@@ -2400,7 +2559,29 @@
         state.lastY = e.clientY;
         applyInverseDrag(dx, dy);
       });
-      window.addEventListener('mouseup', () => {
+      window.addEventListener('mouseup', (e) => {
+        if (state.isDragging && isCompareMode && compareArcHitCache.length > 0) {
+          const moved = Math.hypot(e.clientX - state.downX, e.clientY - state.downY);
+          if (moved < 6) {
+            const rect = canvas.getBoundingClientRect();
+            const cx = e.clientX - rect.left;
+            const cy = e.clientY - rect.top;
+            let hitPairId = null;
+            let bestDistSq = 14 * 14;
+            compareArcHitCache.forEach((arc) => {
+              for (let i = 0; i < arc.pts.length - 1; i++) {
+                const d2 = distToSegmentSq(cx, cy, arc.pts[i].x, arc.pts[i].y, arc.pts[i + 1].x, arc.pts[i + 1].y);
+                if (d2 < bestDistSq) {
+                  bestDistSq = d2;
+                  hitPairId = arc.pairId;
+                }
+              }
+            });
+            if (hitPairId) {
+              openComparePanel(hitPairId);
+            }
+          }
+        }
         state.isDragging = false;
         canvas.style.cursor = 'grab';
       });
@@ -3376,7 +3557,75 @@
         setCompareMode(false);
       }
 
+      if (target !== 'method') {
+        requestAnimationFrame(() => {
+          if (map && isMapReady) map.resize();
+          if (fallbackEngine && typeof fallbackEngine.resize === 'function') fallbackEngine.resize();
+        });
+      }
+
       renderHeaderViewTabs();
+    }
+
+    function handleMapMarkerClick(wpId) {
+      if (isCompareMode) {
+        const pair = findPairForWaypoint(wpId);
+        if (pair) {
+          activeWaypointId = wpId;
+          renderTimeline();
+          renderMapMarkers();
+          openComparePanel(pair.pairId);
+          return;
+        }
+      }
+      focusWaypoint(wpId);
+    }
+
+    function renderCompareArcs() {
+      if (isGoogleMapsActive && gMap) {
+        renderGoogleCompareArcs();
+      }
+      if (map && isMapReady) {
+        const src = map.getSource('compare-arcs');
+        if (src) {
+          src.setData(buildCompareArcsGeoJSON());
+        }
+      }
+      if (fallbackEngine) {
+        fallbackEngine.render();
+      }
+    }
+
+    function fitCompareStraitBounds() {
+      const arcPoints = [];
+      COMPARE_PAIRS.forEach((pair) => {
+        const ep = getPairArcEndpoints(pair);
+        if (ep) {
+          arcPoints.push(ep.from, ep.to);
+        }
+      });
+      if (arcPoints.length === 0) return;
+
+      if (isGoogleMapsActive && gMap) {
+        const bounds = new google.maps.LatLngBounds();
+        arcPoints.forEach((wp) => bounds.extend({ lat: wp.lat, lng: wp.lng }));
+        gMap.fitBounds(bounds, 75);
+        return;
+      }
+      if (fallbackEngine) {
+        fallbackEngine.fitBounds(arcPoints, true);
+        return;
+      }
+      if (map && isMapReady) {
+        const bounds = new maplibregl.LngLatBounds();
+        arcPoints.forEach((wp) => bounds.extend([wp.lng, wp.lat]));
+        map.fitBounds(bounds, {
+          padding: { top: 80, bottom: 70, left: 70, right: 70 },
+          pitch: is3DMode ? 52 : 0,
+          duration: 850,
+          maxZoom: 12
+        });
+      }
     }
 
     function setCompareMode(enabled) {
