@@ -1014,6 +1014,209 @@
       }
     ];
 
+    // -------------------------------------------------------------------------
+    // 1-1. 국내 구간 체크리스트 제외
+    //  - 국내 이동 거점(광주·부산 육상 구간)은 체크리스트를 표시·집계하지 않음
+    //  - 4번(부산항 & 부관훼리)은 선내 실측 항목이 있어 체크리스트 유지
+    // -------------------------------------------------------------------------
+    const DOMESTIC_NO_CHECKLIST_IDS = [1, 2, 3, 15];
+    WAYPOINTS.forEach((wp) => {
+      if (DOMESTIC_NO_CHECKLIST_IDS.includes(wp.id)) {
+        wp.isDomestic = true;
+        wp.checklist = [];
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // 1-2. 구간(Leg) 정의: 출발 거점 id → 다음 거점까지 이동 방식
+    //  - WALK / DRIVE 는 도로망 기반 대로변 우선 경로를 자동 생성
+    //  - FERRY / BOAT / RAIL 은 해상·철도 구간이라 점선 직선으로 표시
+    // -------------------------------------------------------------------------
+    const WALK_SPEED_M_PER_MIN = 50; // 휠체어·시각장애인 동행 보행 기준 약 3km/h
+    const LEG_MODES = {
+      WALK: { icon: '🚶', label: '도보', routed: true },
+      DRIVE: { icon: '🚐', label: '차량', routed: true },
+      RAIL: { icon: '🚆', label: '철도', routed: false },
+      FERRY: { icon: '⛴️', label: '국제여객선', routed: false },
+      BOAT: { icon: '🚤', label: '연락선', routed: false }
+    };
+    const LEGS = {
+      1: { mode: 'DRIVE', plannedMin: 25 },
+      2: { mode: 'DRIVE', plannedText: 'KTX 환승 또는 협회차량 (아래 시간은 차량 기준)' },
+      3: { mode: 'WALK', plannedMin: 12 },
+      4: { mode: 'FERRY', plannedText: '야간 항해 · 익일 07:30 하선' },
+      5: { mode: 'WALK', plannedMin: 15 },
+      6: { mode: 'WALK', plannedMin: 25 },
+      7: { mode: 'WALK', plannedMin: 5 },
+      8: { mode: 'BOAT', plannedMin: 5 },
+      9: { mode: 'RAIL', plannedMin: 30, plannedText: 'JR 전철 약 15분 + 경사로 대기 15분' },
+      10: { mode: 'WALK', plannedMin: 3 },
+      11: { mode: 'WALK' },
+      12: { mode: 'WALK', plannedMin: 6 },
+      13: { mode: 'RAIL', plannedMin: 45, plannedText: '도보 15분 + 경사로 대기 15분 + JR 약 15분' },
+      14: { mode: 'FERRY', plannedText: '야간 항해 · 익일 07:30 하선' }
+    };
+
+    const ROUTE_CACHE_KEY = 'bf_2026_routes_v1';
+    const routeCache = loadRouteCache();
+    let routesLoading = false;
+
+    function loadRouteCache() {
+      try {
+        const raw = localStorage.getItem(ROUTE_CACHE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function persistRouteCache() {
+      try {
+        localStorage.setItem(ROUTE_CACHE_KEY, JSON.stringify(routeCache));
+      } catch (e) {
+        // ignore
+      }
+    }
+
+    function haversineMeters(a, b) {
+      const R = 6371000;
+      const toRad = (d) => (d * Math.PI) / 180;
+      const dLat = toRad(b.lat - a.lat);
+      const dLng = toRad(b.lng - a.lng);
+      const s = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(s));
+    }
+
+    function getLeg(curr, next) {
+      if (!curr || !next || next.id !== curr.id + 1) return null;
+      const def = LEGS[curr.id];
+      if (!def) return null;
+      return { ...def, from: curr, to: next, key: `${curr.id}-${next.id}`, routed: LEG_MODES[def.mode].routed };
+    }
+
+    // 지도에 그릴 좌표열 [[lng, lat], ...] 과 도로 경로 여부
+    function getLegPath(curr, next) {
+      const leg = getLeg(curr, next);
+      const cached = leg && leg.routed ? routeCache[leg.key] : null;
+      if (cached && Array.isArray(cached.coords) && cached.coords.length > 1) {
+        return { coords: cached.coords, isRoad: true };
+      }
+      return { coords: [[curr.lng, curr.lat], [next.lng, next.lat]], isRoad: false };
+    }
+
+    function formatMinutes(min) {
+      const m = Math.max(1, Math.round(min));
+      if (m < 60) return `${m}분`;
+      const h = Math.floor(m / 60);
+      const r = m % 60;
+      return r ? `${h}시간 ${r}분` : `${h}시간`;
+    }
+
+    function formatDistance(meters) {
+      return meters >= 1000 ? `${(meters / 1000).toFixed(meters >= 10000 ? 0 : 1)}km` : `${Math.round(meters / 10) * 10}m`;
+    }
+
+    // 구간 소요시간 정보 (경로 계산 결과 우선, 없으면 기획안 시간)
+    function getLegTiming(leg) {
+      if (!leg) return null;
+      const cached = leg.routed ? routeCache[leg.key] : null;
+      if (cached) {
+        const minutes = leg.mode === 'WALK' ? cached.distance / WALK_SPEED_M_PER_MIN : cached.duration / 60;
+        return {
+          minutes,
+          distance: cached.distance,
+          text: `약 ${formatMinutes(minutes)} · ${formatDistance(cached.distance)}`,
+          note: leg.mode === 'WALK'
+            ? (cached.profile === 'car' ? '대로변 우선 경로 · 휠체어 동행 속도 기준' : '보행 경로 · 휠체어 동행 속도 기준')
+            : '도로 경로 · 차량 기준'
+        };
+      }
+      if (leg.plannedMin) {
+        return { minutes: leg.plannedMin, text: `약 ${formatMinutes(leg.plannedMin)}`, note: leg.plannedText || '기획안 기준' };
+      }
+      if (leg.plannedText) {
+        return { minutes: null, text: leg.plannedText, note: '' };
+      }
+      return leg.routed && routesLoading ? { minutes: null, text: '경로 계산 중…', note: '' } : null;
+    }
+
+    async function fetchOsrmRoute(profile, a, b, overview) {
+      const hosts = profile === 'car'
+        ? [
+            `https://routing.openstreetmap.de/routed-car/route/v1/driving/`,
+            `https://router.project-osrm.org/route/v1/driving/`
+          ]
+        : [`https://routing.openstreetmap.de/routed-foot/route/v1/foot/`];
+      for (const base of hosts) {
+        try {
+          const url = `${base}${a.lng},${a.lat};${b.lng},${b.lat}?overview=${overview}&geometries=geojson`;
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const r = data && data.routes && data.routes[0];
+          if (r && r.geometry && r.geometry.coordinates.length > 1) {
+            return {
+              coords: r.geometry.coordinates.map(([x, y]) => [Number(x.toFixed(6)), Number(y.toFixed(6))]),
+              distance: r.distance,
+              duration: r.duration,
+              profile
+            };
+          }
+        } catch (e) {
+          // try next host
+        }
+      }
+      return null;
+    }
+
+    // 대로변 우선 경로: 차도(car) 프로필로 큰길을 따라가게 하고,
+    // 일방통행 등으로 과하게 우회하면 보행(foot) 프로필로 대체
+    async function computeLegRoute(leg) {
+      const a = leg.from;
+      const b = leg.to;
+      if (leg.mode === 'DRIVE') {
+        return fetchOsrmRoute('car', a, b, 'simplified');
+      }
+      const straight = haversineMeters(a, b);
+      const car = await fetchOsrmRoute('car', a, b, 'full');
+      const tooLong = !car || car.distance > Math.max(straight * 2.2, straight + 800);
+      if (!tooLong) return car;
+      const foot = await fetchOsrmRoute('foot', a, b, 'full');
+      return foot || car;
+    }
+
+    async function loadRoadRoutes() {
+      const legs = [];
+      for (let i = 0; i < WAYPOINTS.length - 1; i++) {
+        const leg = getLeg(WAYPOINTS[i], WAYPOINTS[i + 1]);
+        if (leg && leg.routed && !routeCache[leg.key]) legs.push(leg);
+      }
+      if (legs.length === 0) return;
+      routesLoading = true;
+      let updated = 0;
+      for (const leg of legs) {
+        const result = await computeLegRoute(leg);
+        if (result) {
+          routeCache[leg.key] = result;
+          updated++;
+          persistRouteCache();
+        }
+        await new Promise((r) => setTimeout(r, 250));
+      }
+      routesLoading = false;
+      updateRouteData();
+      renderTimeline();
+      renderDaySummary();
+      if (activeWaypointId) {
+        const wp = WAYPOINTS.find((w) => w.id === activeWaypointId);
+        if (wp && activeDrawerTab === 'SPECS') renderDrawerSpecsTab(wp);
+      }
+      if (updated < legs.length) {
+        showToast('일부 구간은 도로 경로를 불러오지 못해 직선으로 표시됩니다.');
+      }
+    }
+
     // =========================================================================
     // 2. APPLICATION STATE
     // =========================================================================
@@ -1080,6 +1283,7 @@
       renderDaySummary();
       renderTimeline();
       updateChecklistCounter();
+      loadRoadRoutes();
 
       if (window.innerWidth < 1024) {
         mobileSidebarOpen = true;
@@ -1334,17 +1538,26 @@
       for (let i = 0; i < items.length - 1; i++) {
         const curr = items[i];
         const next = items[i + 1];
-        const line = new google.maps.Polyline({
-          path: [
-            { lat: curr.lat, lng: curr.lng },
-            { lat: next.lat, lng: next.lng }
-          ],
+        const legPath = getLegPath(curr, next);
+        const lineOpts = {
+          path: legPath.coords.map(([lng, lat]) => ({ lat, lng })),
           geodesic: true,
           strokeColor: curr.dayColor,
-          strokeOpacity: 0.9,
           strokeWeight: 4,
           map: gMap
-        });
+        };
+        if (legPath.isRoad) {
+          lineOpts.strokeOpacity = 0.95;
+          lineOpts.strokeWeight = 5;
+        } else {
+          lineOpts.strokeOpacity = 0;
+          lineOpts.icons = [{
+            icon: { path: 'M 0,-1 0,1', strokeOpacity: 0.9, strokeColor: curr.dayColor, scale: 3 },
+            offset: '0',
+            repeat: '14px'
+          }];
+        }
+        const line = new google.maps.Polyline(lineOpts);
         gPolylines.push(line);
       }
 
@@ -1520,10 +1733,24 @@
         type: 'line',
         source: 'course-routes',
         layout: { 'line-join': 'round', 'line-cap': 'round' },
+        filter: ['==', ['get', 'road'], false],
         paint: {
           'line-color': ['get', 'color'],
           'line-width': 4,
           'line-dasharray': [2, 1.2],
+          'line-opacity': 0.95
+        }
+      });
+
+      map.addLayer({
+        id: 'route-road-line',
+        type: 'line',
+        source: 'course-routes',
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        filter: ['==', ['get', 'road'], true],
+        paint: {
+          'line-color': ['get', 'color'],
+          'line-width': 5,
           'line-opacity': 0.95
         }
       });
@@ -1535,15 +1762,13 @@
       for (let i = 0; i < items.length - 1; i++) {
         const curr = items[i];
         const next = items[i + 1];
+        const legPath = getLegPath(curr, next);
         features.push({
           type: 'Feature',
-          properties: { color: curr.dayColor },
+          properties: { color: curr.dayColor, road: legPath.isRoad },
           geometry: {
             type: 'LineString',
-            coordinates: [
-              [curr.lng, curr.lat],
-              [next.lng, next.lat]
-            ]
+            coordinates: legPath.coords
           }
         });
       }
@@ -1782,22 +2007,23 @@
 
         const visiblePoints = getFilteredWaypoints();
         for (let i = 0; i < visiblePoints.length - 1; i++) {
-          const a = project(visiblePoints[i].lng, visiblePoints[i].lat);
-          const b = project(visiblePoints[i + 1].lng, visiblePoints[i + 1].lat);
+          const legPath = getLegPath(visiblePoints[i], visiblePoints[i + 1]);
+          const pts = legPath.coords.map(([lng, lat]) => project(lng, lat));
+          const tracePath = () => {
+            ctx.beginPath();
+            ctx.moveTo(pts[0].x, pts[0].y);
+            for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k].x, pts[k].y);
+          };
 
           ctx.save();
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
+          tracePath();
           ctx.strokeStyle = visiblePoints[i].dayColor;
           ctx.lineWidth = 8;
           ctx.globalAlpha = 0.22;
           ctx.stroke();
 
-          ctx.beginPath();
-          ctx.setLineDash([8, 6]);
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
+          if (!legPath.isRoad) ctx.setLineDash([8, 6]);
+          tracePath();
           ctx.strokeStyle = visiblePoints[i].dayColor;
           ctx.lineWidth = 3.5;
           ctx.globalAlpha = 0.95;
@@ -2068,6 +2294,7 @@
       const meta = DAY_METADATA[selectedDay] || DAY_METADATA.ALL;
       const box = document.getElementById('daySummaryBox');
       const items = getFilteredWaypoints();
+      const moveInfo = getDayMoveMinutes(items);
 
       box.innerHTML = `
         <div class="flex items-start justify-between gap-2">
@@ -2088,6 +2315,11 @@
             <span class="font-bold text-slate-900 shrink-0">🚆 이동수단:</span>
             <span>${escapeHTML(meta.transportSummary)}</span>
           </div>
+          ${moveInfo.total > 0 ? `
+          <div class="flex items-start gap-1.5 text-slate-700">
+            <span class="font-bold text-slate-900 shrink-0">⏱️ 이동 소요:</span>
+            <span>합계 약 ${formatMinutes(moveInfo.total)}${moveInfo.unknown ? ' (일부 구간 계산 중)' : ''} · 국제여객선 항해 제외</span>
+          </div>` : ''}
           <div class="flex items-start gap-1.5 text-amber-800 bg-amber-50/90 border border-amber-200/80 rounded-lg px-2 py-1">
             <span class="shrink-0">💡</span>
             <span class="font-medium leading-tight">${escapeHTML(meta.caution)}</span>
@@ -2110,10 +2342,11 @@
         return;
       }
 
-      container.innerHTML = items.map((wp) => {
+      container.innerHTML = items.map((wp, itemIdx) => {
         const isActive = wp.id === activeWaypointId;
         const doneCount = wp.checklist.filter((_, idx) => checkedState[`${wp.id}-${idx}`]).length;
         const totalCount = wp.checklist.length;
+        const legChip = renderLegChip(getLeg(wp, items[itemIdx + 1]));
         const hasCaution = wp.tags.includes('CAUTION');
 
         return `
@@ -2139,13 +2372,15 @@
                   <h3 class="text-sm font-extrabold truncate mt-0.5">${escapeHTML(wp.name)}</h3>
                 </div>
               </div>
-              <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md shrink-0 ${
+              ${totalCount === 0
+                ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md shrink-0 ${isActive ? 'bg-slate-800 text-slate-400' : 'bg-slate-100 text-slate-400'}">국내 이동</span>`
+                : `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md shrink-0 ${
                 doneCount === totalCount
                   ? 'bg-emerald-500/20 text-emerald-500'
                   : isActive ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-500'
               }">
                 ${doneCount}/${totalCount} 점검
-              </span>
+              </span>`}
             </div>
 
             <p class="mt-2 text-xs leading-relaxed line-clamp-2 ${isActive ? 'text-slate-300' : 'text-slate-600'}">
@@ -2163,8 +2398,38 @@
               </span>
             </div>
           </div>
+          ${legChip}
         `;
       }).join('');
+    }
+
+    function renderLegChip(leg) {
+      if (!leg) return '';
+      const mode = LEG_MODES[leg.mode];
+      const timing = getLegTiming(leg);
+      return `
+        <div class="flex items-center gap-2 pl-4 -my-1" aria-label="다음 거점까지 이동">
+          <span class="w-0.5 h-7 rounded-full shrink-0" style="background-color: ${leg.from.dayColor}"></span>
+          <div class="flex items-center gap-1.5 flex-wrap text-[11px] leading-tight">
+            <span class="font-extrabold text-slate-700">${mode.icon} ${mode.label}</span>
+            ${timing ? `<span class="font-extrabold text-blue-700">${escapeHTML(timing.text)}</span>` : ''}
+            ${timing && timing.note ? `<span class="text-[10px] text-slate-400">${escapeHTML(timing.note)}</span>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function getDayMoveMinutes(items) {
+      let total = 0;
+      let unknown = false;
+      for (let i = 0; i < items.length - 1; i++) {
+        const leg = getLeg(items[i], items[i + 1]);
+        if (!leg || leg.mode === 'FERRY') continue;
+        const t = getLegTiming(leg);
+        if (t && t.minutes) total += t.minutes;
+        else unknown = true;
+      }
+      return { total, unknown };
     }
 
     // =========================================================================
@@ -2318,6 +2583,8 @@
     function renderDrawerSpecsTab(wp) {
       const container = document.getElementById('drawerTabSpecs');
       const doneCount = wp.checklist.filter((_, idx) => checkedState[`${wp.id}-${idx}`]).length;
+      const nextWp = WAYPOINTS.find((w) => w.id === wp.id + 1);
+      const nextTiming = getLegTiming(getLeg(wp, nextWp));
 
       container.innerHTML = `
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
@@ -2326,6 +2593,12 @@
             <span>🚆 다음 이동:</span>
             <span>${escapeHTML(wp.nextTransport)}</span>
           </div>
+          ${nextTiming ? `
+          <div class="flex items-center gap-1.5 text-[11px] font-bold text-slate-700 flex-wrap">
+            <span>⏱️ 소요시간:</span>
+            <span class="text-blue-700">${escapeHTML(nextTiming.text)}</span>
+            ${nextTiming.note ? `<span class="text-[10px] font-medium text-slate-400">${escapeHTML(nextTiming.note)}</span>` : ''}
+          </div>` : ''}
         </div>
 
         <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200/80">
@@ -2370,7 +2643,7 @@
           </ul>
         </div>
 
-        <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+        ${wp.checklist.length === 0 ? '' : `<div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between mb-2.5">
             <h3 class="text-xs font-extrabold text-slate-900">✅ 내일팀 현장 조사 체크리스트</h3>
             <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${doneCount} / ${wp.checklist.length} 완료</span>
@@ -2394,7 +2667,7 @@
               `;
             }).join('')}
           </div>
-        </div>
+        </div>`}
       `;
     }
 
