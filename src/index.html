@@ -198,24 +198,24 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-1.5 shrink-0">
+          <div class="flex items-center justify-between gap-1.5 w-full lg:w-auto min-w-0">
             <!-- Primary 3-Tab Navigation (코스 지도 / 한일 비교 / 개발 방법론) -->
-            <nav aria-label="주요 화면 전환" class="flex items-center gap-1 bg-slate-800/90 p-1 rounded-xl border border-slate-700/80">
-              <button id="navTabMap" onclick="navigateView('map')" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition flex items-center gap-1">
+            <nav aria-label="주요 화면 전환" class="flex items-center gap-1 bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 overflow-x-auto no-scrollbar min-w-0">
+              <button id="navTabMap" onclick="navigateView('map')" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition flex items-center gap-1 shrink-0">
                 <span>🗺️ 코스 지도</span>
               </button>
-              <button id="navTabCompare" onclick="toggleCompareModeFromHeader()" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition flex items-center gap-1">
+              <button id="navTabCompare" onclick="toggleCompareModeFromHeader()" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition flex items-center gap-1 shrink-0">
                 <span>⚖️ 한일 비교</span>
                 <span id="compareActiveBadge" class="hidden px-1 py-0.2 rounded text-[9px] font-black bg-[#d1fa0b] text-slate-950">ON</span>
               </button>
-              <button id="navTabMethod" onclick="navigateView('method')" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition flex items-center gap-1">
+              <button id="navTabMethod" onclick="navigateView('method')" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition flex items-center gap-1 shrink-0">
                 <span>📐 개발 방법론</span>
               </button>
             </nav>
 
             <!-- Mobile Sidebar Toggle Button -->
-            <button id="mobileSidebarToggle" onclick="toggleMobileSidebar()" class="lg:hidden px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 flex items-center gap-1 shrink-0">
-              <svg class="w-4 h-4 text-[#52a5ff]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <button id="mobileSidebarToggle" onclick="toggleMobileSidebar()" class="lg:hidden px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 flex items-center gap-1 whitespace-nowrap shrink-0">
+              <svg class="w-3.5 h-3.5 text-[#52a5ff]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
               </svg>
               <span id="mobileToggleText">일정표</span>
@@ -263,16 +263,16 @@
         <!-- Accessibility Filter Pills -->
         <div class="px-3.5 py-2 bg-white border-b border-slate-100 flex items-center justify-between gap-1.5 shrink-0">
           <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
-            <button onclick="setTagFilter('ALL')" data-tag="ALL" class="tag-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white transition">
+            <button onclick="setTagFilter('ALL')" data-tag="ALL" class="tag-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap shrink-0 bg-slate-900 text-white transition">
               전체 거점
             </button>
-            <button onclick="setTagFilter('WHEELCHAIR')" data-tag="WHEELCHAIR" class="tag-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 transition">
+            <button onclick="setTagFilter('WHEELCHAIR')" data-tag="WHEELCHAIR" class="tag-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap shrink-0 bg-blue-50 text-blue-700 hover:bg-blue-100 transition">
               ♿ 휠체어 핵심
             </button>
-            <button onclick="setTagFilter('VISUAL')" data-tag="VISUAL" class="tag-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-purple-50 text-purple-700 hover:bg-purple-100 transition">
+            <button onclick="setTagFilter('VISUAL')" data-tag="VISUAL" class="tag-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap shrink-0 bg-purple-50 text-purple-700 hover:bg-purple-100 transition">
               👁️ 시각·점자
             </button>
-            <button onclick="setTagFilter('CAUTION')" data-tag="CAUTION" class="tag-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-red-50 text-red-700 hover:bg-red-100 transition">
+            <button onclick="setTagFilter('CAUTION')" data-tag="CAUTION" class="tag-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap shrink-0 bg-red-50 text-red-700 hover:bg-red-100 transition">
               ⚠️ 사전확인
             </button>
           </div>
@@ -2754,7 +2754,7 @@
       document.querySelectorAll('.tag-filter-btn').forEach((btn) => {
         const isSelected = btn.getAttribute('data-tag') === tagId;
         if (isSelected) {
-          btn.className = 'tag-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white transition shadow-sm';
+          btn.className = 'tag-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap shrink-0 bg-slate-900 text-white transition shadow-sm';
         } else {
           const base = {
             ALL: 'bg-slate-100 text-slate-700 hover:bg-slate-200',
@@ -2762,7 +2762,7 @@
             VISUAL: 'bg-purple-50 text-purple-700 hover:bg-purple-100',
             CAUTION: 'bg-red-50 text-red-700 hover:bg-red-100'
           }[btn.getAttribute('data-tag')];
-          btn.className = `tag-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${base}`;
+          btn.className = `tag-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap shrink-0 transition ${base}`;
         }
       });
 
@@ -3518,7 +3518,7 @@
 
       if (!btnMap || !btnCompare || !btnMethod) return;
 
-      const baseClass = 'px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition flex items-center gap-1';
+      const baseClass = 'px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition flex items-center gap-1 shrink-0';
       btnMap.className = `${baseClass} ${
         currentView === 'map' && !isCompareMode
           ? 'bg-[#52a5ff] text-slate-950 shadow-sm'
