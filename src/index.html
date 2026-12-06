@@ -413,6 +413,11 @@
       </main>
     </div>
 
+    <!-- Hash-Routed Course Development Methodology Page (#method) -->
+    <section id="methodView" class="hidden flex-1 overflow-y-auto bg-slate-50 text-slate-900">
+      <!-- Dynamically populated by renderMethodPage() -->
+    </section>
+
     <!-- Modal: Field Review & Risk Summary (기획안 핵심 점검 모달) -->
     <div id="notesModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
@@ -1585,6 +1590,7 @@
       renderTimeline();
       updateChecklistCounter();
       loadRoadRoutes();
+      syncViewFromHash();
 
       if (window.innerWidth < 1024) {
         mobileSidebarOpen = true;
@@ -3549,7 +3555,7 @@
       setCompareMode(!isCompareMode);
     }
 
-    function navigateView(view) {
+    function navigateView(view, updateHash = true) {
       const target = view === 'method' ? 'method' : view === 'compare' ? 'compare' : 'map';
       currentView = target;
 
@@ -3560,10 +3566,19 @@
         methodView.classList.toggle('hidden', target !== 'method');
       }
 
-      if (target === 'compare') {
-        setCompareMode(true);
+      if (target === 'method') {
+        renderMethodPage();
+      } else if (target === 'compare') {
+        setCompareMode(true, false);
       } else if (target === 'map') {
-        setCompareMode(false);
+        setCompareMode(false, false);
+      }
+
+      if (updateHash) {
+        const desiredHash = target === 'method' ? '#method' : target === 'compare' ? '#compare' : '#map';
+        if (window.location.hash !== desiredHash) {
+          history.replaceState(null, '', desiredHash);
+        }
       }
 
       if (target !== 'method') {
@@ -3575,6 +3590,19 @@
 
       renderHeaderViewTabs();
     }
+
+    function syncViewFromHash() {
+      const h = (window.location.hash || '').toLowerCase();
+      if (h === '#method') {
+        navigateView('method', false);
+      } else if (h === '#compare') {
+        navigateView('compare', false);
+      } else {
+        navigateView('map', false);
+      }
+    }
+
+    window.addEventListener('hashchange', syncViewFromHash);
 
     function handleMapMarkerClick(wpId) {
       if (isCompareMode) {
@@ -3637,7 +3665,7 @@
       }
     }
 
-    function setCompareMode(enabled) {
+    function setCompareMode(enabled, updateHash = true) {
       isCompareMode = Boolean(enabled);
       if (isCompareMode) {
         currentView = 'compare';
@@ -3645,10 +3673,16 @@
         if (typeof fitCompareStraitBounds === 'function') {
           fitCompareStraitBounds();
         }
+        if (updateHash && window.location.hash !== '#compare') {
+          history.replaceState(null, '', '#compare');
+        }
         showToast('한일 비교 모드가 켜졌습니다. 지도 아크나 짝 칩을 선택해 비교하세요.');
       } else {
         if (currentView === 'compare') currentView = 'map';
         closeComparePanel();
+        if (updateHash && window.location.hash === '#compare') {
+          history.replaceState(null, '', '#map');
+        }
       }
       if (typeof renderCompareArcs === 'function') {
         renderCompareArcs();
@@ -4237,6 +4271,236 @@
             </div>
           </div>
         ` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // 11. COURSE DEVELOPMENT METHODOLOGY PAGE (#method)
+    // =========================================================================
+    function handleContactInquiryClick(e) {
+      if (!CONTACT_EMAIL) {
+        e.preventDefault();
+        showToast('문의 이메일(CONTACT_EMAIL)이 설정 전입니다. 설정 후 바로 메일 앱이 연결됩니다.');
+      }
+    }
+
+    function renderMethodPage() {
+      const container = document.getElementById('methodView');
+      if (!container) return;
+
+      const mStats = getMeasurementStats();
+      const waypointCount = WAYPOINTS.length;
+      const pairCount = COMPARE_PAIRS.length;
+      const axisCount = COMPARE_AXES.length;
+      const photoCount = PHOTO_FILES.length;
+      const barrierCount = WAYPOINTS.reduce(
+        (acc, wp) => acc + (Array.isArray(wp.barriers) ? wp.barriers.length : 0),
+        0
+      );
+      const summaryCount = COMPARE_PAIRS.filter((p) => Boolean(p.summary)).length;
+      const roadLegCount = Object.values(LEGS).filter((l) => LEG_MODES[l.mode] && LEG_MODES[l.mode].routed).length;
+
+      const prepDurationText = METHOD_MANUAL_STATS.prepDuration || '집계 예정';
+      const guidebookText = METHOD_MANUAL_STATS.guidebookRelease || '집계 예정';
+      const mailHref = CONTACT_EMAIL
+        ? `mailto:${encodeURIComponent(CONTACT_EMAIL)}?subject=${encodeURIComponent('[무장애 코스 개발 문의] 기관 맞춤 코스 설계 요청')}`
+        : '#method';
+
+      const stages = [
+        {
+          step: '01',
+          title: '사전조사',
+          accent: '#52a5ff',
+          work: '참여자 장애유형별 동선 리스크를 분석하고 한·일 대응 거점 짝과 실측 기준을 설계합니다.',
+          deliverable: '15개 거점 타임라인 · 6축 조사표 · 리스크 체크리스트',
+          metrics: [
+            { label: '설계 거점 수', value: `${waypointCount}개` },
+            { label: '비교 짝 수', value: `${pairCount}개` },
+            { label: '사전 준비 기간', value: prepDurationText }
+          ]
+        },
+        {
+          step: '02',
+          title: '현장 실측',
+          accent: '#10b981',
+          work: '휠체어·시각장애 청년 당사자와 동행해 경사·단차·화장실·점자·대기시간을 직접 기록합니다.',
+          deliverable: '현장 실측값 · 동일 앵글 비교 사진 · 장벽 로그',
+          metrics: [
+            { label: '실측 입력 건수', value: `${mStats.filledCount} / ${mStats.totalSlots}건` },
+            { label: '등록 사진 수', value: `${photoCount}장` },
+            { label: '장벽 기록', value: `${barrierCount}건` }
+          ]
+        },
+        {
+          step: '03',
+          title: '데이터 정리',
+          accent: '#f59e0b',
+          work: '우열이 아닌 방식의 차이 관점으로 6축 데이터를 구조화하고 출국·귀국 병목을 대조합니다.',
+          deliverable: '6축 비교 데이터셋 · 여정 띠 병목 매트릭스',
+          metrics: [
+            { label: '비교 측정 축', value: `${axisCount}축` },
+            { label: '차이 요약 완료', value: `${summaryCount} / ${pairCount}짝` },
+            { label: '일정 규모', value: '3박 4일' }
+          ]
+        },
+        {
+          step: '04',
+          title: '웹지도',
+          accent: '#a855f7',
+          work: '3D 지도·실제 도로 경로·구간 소요시간·360° 스트리트뷰와 한일 비교 패널을 통합합니다.',
+          deliverable: '3D 인터랙티브 웹 무장애 코스 맵 (QR 연동)',
+          metrics: [
+            { label: '탑재 거점 수', value: `${waypointCount}개` },
+            { label: '도로 라우팅 구간', value: `${roadLegCount}구간` },
+            { label: '지원 지도 엔진', value: '3종 (Google·MapLibre·3D)' }
+          ]
+        },
+        {
+          step: '05',
+          title: '가이드북',
+          accent: '#F5471C',
+          work: '웹지도와 QR 코드로 연결되는 실용형 무장애 여행 가이드북을 제작해 기관·시민에 보급합니다.',
+          deliverable: '온·오프라인 연동 무장애 문화활동 가이드북',
+          metrics: [
+            { label: '수집 비교 사례', value: `${pairCount}개 유형` },
+            { label: '발간 일정', value: guidebookText },
+            { label: '공동 수행', value: 'NAEIL' }
+          ]
+        }
+      ];
+
+      container.innerHTML = `
+        <div class="max-w-6xl mx-auto px-4 py-6 sm:px-6 sm:py-10 space-y-8">
+          <!-- Hero Header -->
+          <div class="rounded-3xl bg-slate-900 text-white p-5 sm:p-8 shadow-xl border border-slate-800 relative overflow-hidden">
+            <div class="relative z-10 max-w-3xl space-y-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-1 rounded-lg bg-[#d1fa0b] text-slate-950 text-[11px] font-black tracking-tight">코스 개발 방법론</span>
+                <span class="text-xs font-bold text-slate-300">주최: 장애인재활협회 · 실행: 모두의 내일 (NAEIL)</span>
+              </div>
+              <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight leading-snug">
+                국제여객선 기반 해외 무장애 문화활동 코스,<br class="hidden sm:inline" />
+                이렇게 조사하고 데이터로 만듭니다
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                「국제여객선을 활용한 해외 무장애 문화활동 코스 개발」(2026.12.20~23, 광주↔부산↔시모노세키·모지코·고쿠라)의
+                5단계 표준 파이프라인과 이번 코스의 실시간 집계 실적입니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- Auto-Calculated Live Course Summary Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <p class="text-[11px] font-bold text-slate-500">조사 거점 수</p>
+              <p class="text-2xl font-black text-slate-900 mt-1">${waypointCount}<span class="text-sm font-bold text-slate-500 ml-1">개소</span></p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <p class="text-[11px] font-bold text-slate-500">한일 비교 짝</p>
+              <p class="text-2xl font-black text-slate-900 mt-1">${pairCount}<span class="text-sm font-bold text-slate-500 ml-1">유형</span></p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <p class="text-[11px] font-bold text-slate-500">현장 실측 건수</p>
+              <p class="text-2xl font-black text-blue-600 mt-1">${mStats.filledCount}<span class="text-sm font-bold text-slate-400 ml-1">/ ${mStats.totalSlots}</span></p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <p class="text-[11px] font-bold text-slate-500">등록 현장 사진</p>
+              <p class="text-2xl font-black text-emerald-600 mt-1">${photoCount}<span class="text-sm font-bold text-slate-500 ml-1">장</span></p>
+            </div>
+          </div>
+
+          <!-- 5-Stage Horizontal Pipeline -->
+          <section aria-label="5단계 코스 개발 파이프라인" class="space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">5단계 무장애 코스 개발 파이프라인</h3>
+              <span class="text-xs font-bold text-slate-500">사전조사 → 현장 실측 → 데이터 정리 → 웹지도 → 가이드북</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-3">
+              ${stages.map((st, idx) => `
+                <article class="relative rounded-2xl bg-white border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-3">
+                  <div class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="px-2 py-0.5 rounded-lg text-xs font-black text-white" style="background-color: ${st.accent}">
+                        STEP ${st.step}
+                      </span>
+                      ${idx < stages.length - 1
+                        ? '<span class="hidden lg:inline text-slate-300 font-black text-sm" aria-hidden="true">→</span>'
+                        : '<span class="text-[10px] font-extrabold text-emerald-600">최종 보급</span>'}
+                    </div>
+                    <h4 class="text-base font-extrabold text-slate-900">${escapeHTML(st.title)}</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">${escapeHTML(st.work)}</p>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                      <p class="text-[10px] font-extrabold text-slate-500 mb-0.5">주요 산출물</p>
+                      <p class="text-[11px] font-bold text-slate-800 leading-snug">${escapeHTML(st.deliverable)}</p>
+                    </div>
+                  </div>
+
+                  <div class="pt-2.5 border-t border-slate-100 space-y-1.5">
+                    <p class="text-[10px] font-extrabold text-slate-400">이번 코스 실적</p>
+                    ${st.metrics.map((m) => `
+                      <div class="flex items-center justify-between gap-2 text-[11px]">
+                        <span class="text-slate-500 font-semibold">${escapeHTML(m.label)}</span>
+                        <span class="font-extrabold ${m.value === '집계 예정' ? 'text-slate-400' : 'text-slate-900'}">${escapeHTML(m.value)}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Inbound CTA Card -->
+          <section class="rounded-3xl bg-gradient-to-br from-blue-600 to-slate-900 text-white p-6 sm:p-8 shadow-xl flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+            <div class="space-y-1.5 max-w-xl">
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-[#d1fa0b] text-slate-950 text-[10px] font-black">기관 맞춤 무장애 코스 설계</span>
+              <h3 class="text-lg sm:text-2xl font-extrabold tracking-tight">우리 기관의 무장애 코스도 설계해 드립니다</h3>
+              <p class="text-xs sm:text-sm text-blue-100 leading-relaxed">
+                지자체·복지관·대학·문화기관의 국내외 탐방 및 관광 코스를 당사자 실측과 3D 웹지도로 구축해 드립니다.
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+              <a
+                href="${mailHref}"
+                onclick="handleContactInquiryClick(event)"
+                class="px-5 py-3 rounded-xl bg-[#d1fa0b] hover:bg-lime-300 text-slate-950 text-xs sm:text-sm font-black text-center shadow-md transition"
+              >
+                ✉️ 문의하기
+              </a>
+              <a
+                href="https://naeilmap.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm font-extrabold text-center transition"
+              >
+                🌐 naeilmap.com 바로가기
+              </a>
+            </div>
+          </section>
+
+          <!-- Co-Branding Footer -->
+          <footer class="pt-4 pb-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+            <div class="font-extrabold text-slate-800">
+              주최: 장애인재활협회 · 실행: 모두의 내일 (NAEIL)
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="navigateView('map')"
+                class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition"
+              >
+                🗺️ 3D 코스 지도로 돌아가기
+              </button>
+              <button
+                type="button"
+                onclick="navigateView('compare')"
+                class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition"
+              >
+                ⚖️ 한일 비교 보기
+              </button>
+            </div>
+          </footer>
+        </div>
       `;
     }
   </script>
