@@ -1,11 +1,19 @@
 # 모두의 여행길, 장벽 없는 문화길 — 2026 무장애 문화활동 코스 3D 맵
 
-전남대 내일팀 × 장애인재활협회의 **2026 국제여객선 무장애 문화활동 코스(광주 ↔ 부산 ↔ 시모노세키 · 모지코 · 고쿠라, 3박 4일 / 15개 거점)**를 3D 지도와 배리어프리 체크리스트로 안내하는 GitHub Pages 배포용 웹 프로젝트입니다.
+장애인재활협회 × 모두의 내일(NAEIL)의 **「국제여객선을 활용한 해외 무장애 문화활동 코스 개발」(광주 ↔ 부산 ↔ 시모노세키 · 모지코 · 고쿠라, 2026.12.20~23, 3박 4일 / 15개 거점)**을 3D 지도·한일 시설 비교·코스 개발 방법론 페이지로 안내하는 GitHub Pages 배포용 웹 프로젝트입니다.
 
 ---
 
 ## 주요 기능
 
+- **한일 비교 모드 (`⚖️ 한일 비교` / `#compare`)**
+  - 상단 헤더의 `한일 비교` 토글을 켜면 Google Maps / MapLibre / 3D 캔버스 세 지도 엔진 모두에서 대응되는 한국·일본 거점 짝을 점선 곡선(아크)으로 연결합니다.
+  - 6개 비교 짝(`국제여객터미널`, `철도역`, `보행데크`, `선박`, 일본 단독 사례 `문화·관광시설` · `숙박`)과 순수 HTML/CSS **6축 덤벨 차트**(진입·이동·화장실·시각 안내·인적 지원·사전 정보)로 방식의 차이를 비교합니다. 실측 전 항목은 `실측 예정`으로 표시됩니다.
+  - 같은 앵글 비교 사진(`KR` vs `JP`)을 나란히 배치하며, 사진 파일이 없으면 `같은 앵글 사진 예정` 플레이스홀더로 표시됩니다.
+- **여정 띠 (`🧭 여정 띠`)**
+  - 왼쪽 사이드바 상단의 접을 수 있는 타임라인에서 4일간 15개 거점과 **출국(1→5) vs 귀국(13→15)** 장벽(`barriers`) 흐름을 나란히 비교하고 점 클릭 시 해당 거점으로 바로 이동합니다.
+- **코스 개발 방법론 페이지 (`📐 개발 방법론` / `#method`)**
+  - `사전조사 → 현장 실측 → 데이터 정리 → 웹지도 → 가이드북` 5단계 파이프라인, 데이터 기반 자동 집계 카운터(거점·비교 짝·실측 건수·사진 수), 기관 문의 CTA(`문의하기` · `naeilmap.com 바로가기`), 공동 브랜딩 푸터(`주최: 장애인재활협회 · 실행: 모두의 내일`)를 제공합니다.
 - **Google Maps 3D 벡터 지도 기본 연동**
   - `AdvancedMarkerElement` 커스텀 핀, 요일별 경로 Polyline, 일반 3D ↔ 위성 3D 하이브리드 전환, 상세 드로어 내 **360° 스트리트뷰(`StreetViewPanorama`)** 제공 (스트리트뷰 미제공 구역은 Google 지도 임베드로 자동 전환)
   - 프로덕션 배포용으로 API 키 입력 UI·모달을 완전히 제거하여 방문자가 별도 조작 없이 즉시 지도를 이용할 수 있습니다.
@@ -29,10 +37,12 @@
 │   └── workflows/
 │       └── deploy.yml      # main 브랜치 push 시 GitHub Secrets 주입 후 Pages 자동 배포
 ├── scripts/
-│   ├── build.mjs           # .env 또는 환경변수의 API 키를 dist/index.html에 주입
+│   ├── build.mjs           # .env/환경변수 API 키 주입 및 src/assets → dist/assets 복사
 │   ├── dev.mjs             # 빌드 후 로컬 미리보기 서버(http://localhost:4173) 실행
 │   └── check.mjs           # 평문 API 키 유출 여부, 15개 거점, JS 문법 자동 검증
 ├── src/
+│   ├── assets/
+│   │   └── photos/         # 한일 비교 사진 ({pairId}/{KR|JP}-{angle}.jpg)
 │   └── index.html          # 플레이스홀더(__GOOGLE_MAPS_API_KEY__) 기반 프로덕션 소스
 ├── .env.example            # 로컬 개발용 환경변수 템플릿
 ├── .gitignore              # .env, dist/ 등 Git 추적 제외 설정
@@ -41,6 +51,43 @@
 ```
 
 > **보안 원칙:** `src/index.html` 및 Git 커밋 히스토리에는 실제 API 키가 절대 들어가지 않으며, 빌드 시점(`npm run build`)에만 `.env` 또는 GitHub Actions Secrets에서 `dist/index.html`로 주입됩니다.
+
+---
+
+## 데이터 입력 가이드 (`src/index.html`)
+
+출장 실측이 완료되면 [src/index.html](file:///d:/naeil%20japan/src/index.html) 안의 아래 상수만 채우고 `npm run build && npm run check`를 실행하면 덤벨 차트, 비교 패널, 여정 띠, 방법론 카운터에 자동 반영됩니다.
+
+### 1. 6축 실측값 입력 (`MEASUREMENTS` & `SCORE_RUBRIC`)
+- `SCORE_RUBRIC`: 팀 논의 후 `0`~`3`점의 `criteria` 문자열을 입력합니다.
+- `MEASUREMENTS[pairId]['KR' | 'JP'][axisId]` 구조에 값을 채웁니다.
+  - `pairId`: `TERMINAL` | `RAIL` | `DECK` | `SHIP` | `CULTURE` | `STAY` (`CULTURE`, `STAY`는 `KR: null`)
+  - `axisId`: `ENTRY` | `MOVE` | `TOILET` | `VISUAL` | `STAFF` | `INFO`
+  ```js
+  MEASUREMENTS.TERMINAL.KR.ENTRY = {
+    score: 2,                  // 0~3 정수 (미실측 시 null)
+    measure: '1:12, 단차 0cm', // 핵심 실측 문자열
+    note: '보딩브리지 경사 완만',
+    isSample: false            // 데모용 예시 값일 때만 true ("예시" 배지 표시)
+  };
+  ```
+- 각 짝의 한 줄 비교 요약은 `COMPARE_PAIRS`의 `summary` 필드에 입력합니다(기본값 `null` → `"정리 예정"` 표시).
+
+### 2. 비교 사진 경로 규칙 (`src/assets/photos/` & `PHOTO_FILES`)
+- 파일 경로 규칙: `src/assets/photos/{pairId}/{KR|JP}-{angle}.jpg`
+  - 예: `src/assets/photos/TERMINAL/KR-ramp.jpg`, `src/assets/photos/TERMINAL/JP-ramp.jpg`
+  - 기본 앵글 키: `entrance`, `ramp`, `toilet`, `braille`
+- 빌드 시 `scripts/build.mjs`가 `src/assets/`를 `dist/assets/`로 자동 복사합니다.
+- `#method` 페이지의 사진 수 카운터에 반영하려면 `PHOTO_FILES` 배열에도 경로 문자열(예: `'assets/photos/TERMINAL/KR-ramp.jpg'`)을 추가하세요.
+
+### 3. 여정 띠 장벽 기록 (`WAYPOINTS[i].barriers`) & 문의 메일 (`CONTACT_EMAIL`)
+- 각 거점의 `barriers` 배열에 막힌 지점·대기시간 등을 추가하면 여정 띠에 빨간 점으로 표시됩니다.
+  ```js
+  barriers: [
+    { type: '대기', label: '역무원 경사로 설치', waitMin: 15, note: '사전 요청 필요' }
+  ]
+  ```
+- `#method` 페이지의 `문의하기` 버튼에 사용할 이메일은 `CONTACT_EMAIL` 상수에 입력합니다. (`METHOD_MANUAL_STATS`로 준비 기간·가이드북 발간 일정 입력 가능)
 
 ---
 
