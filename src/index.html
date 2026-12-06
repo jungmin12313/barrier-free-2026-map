@@ -176,11 +176,11 @@
   <!-- Main App Shell -->
   <div id="app" class="relative w-full h-full flex flex-col overflow-hidden">
 
-    <!-- Top Header & Day Filter Bar -->
-    <header class="z-30 bg-slate-900 text-white border-b border-slate-800 px-3 py-2.5 sm:px-5 sm:py-3 shadow-lg shrink-0">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
-        <!-- Brand Title -->
-        <div class="flex items-center justify-between gap-2">
+    <!-- Top Header & View/Day Filter Bar -->
+    <header class="z-30 bg-slate-900 text-white border-b border-slate-800 px-3 py-2 sm:px-5 sm:py-2.5 shadow-lg shrink-0">
+      <div class="flex flex-col gap-2">
+        <!-- Row 1: Brand Title + Primary 3-Tab Switcher + Mobile Toggle -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#52a5ff] to-blue-600 flex items-center justify-center shadow-md shrink-0">
               <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -190,7 +190,7 @@
             <div class="min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="px-2 py-0.5 text-[10px] font-extrabold rounded-md bg-[#d1fa0b] text-slate-950 tracking-tight">2026 국제여객선 무장애 코스</span>
-                <span class="text-[11px] text-slate-400 font-medium hidden sm:inline">전남대 내일팀 × 장애인재활협회</span>
+                <span class="text-[11px] text-slate-400 font-medium hidden sm:inline">장애인재활협회 × 모두의 내일 (NAEIL)</span>
               </div>
               <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white truncate mt-0.5">
                 모두의 여행길, 장벽 없는 문화길 <span class="text-[#52a5ff] font-bold">3D</span>
@@ -198,17 +198,33 @@
             </div>
           </div>
 
-          <!-- Mobile Sidebar Toggle Button -->
-          <button id="mobileSidebarToggle" onclick="toggleMobileSidebar()" class="lg:hidden px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 flex items-center gap-1.5 shrink-0">
-            <svg class="w-4 h-4 text-[#52a5ff]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
-            </svg>
-            <span id="mobileToggleText">일정표</span>
-          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <!-- Primary 3-Tab Navigation (코스 지도 / 한일 비교 / 개발 방법론) -->
+            <nav aria-label="주요 화면 전환" class="flex items-center gap-1 bg-slate-800/90 p-1 rounded-xl border border-slate-700/80">
+              <button id="navTabMap" onclick="navigateView('map')" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition flex items-center gap-1">
+                <span>🗺️ 코스 지도</span>
+              </button>
+              <button id="navTabCompare" onclick="toggleCompareModeFromHeader()" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition flex items-center gap-1">
+                <span>⚖️ 한일 비교</span>
+                <span id="compareActiveBadge" class="hidden px-1 py-0.2 rounded text-[9px] font-black bg-[#d1fa0b] text-slate-950">ON</span>
+              </button>
+              <button id="navTabMethod" onclick="navigateView('method')" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition flex items-center gap-1">
+                <span>📐 개발 방법론</span>
+              </button>
+            </nav>
+
+            <!-- Mobile Sidebar Toggle Button -->
+            <button id="mobileSidebarToggle" onclick="toggleMobileSidebar()" class="lg:hidden px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 flex items-center gap-1 shrink-0">
+              <svg class="w-4 h-4 text-[#52a5ff]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+              </svg>
+              <span id="mobileToggleText">일정표</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Day-of-the-Week Filter Tabs (요일별 대분류) -->
-        <nav aria-label="요일별 일정 필터" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 lg:pb-0 no-scrollbar">
+        <!-- Row 2: Day-of-the-Week Filter Tabs (요일별 대분류) -->
+        <nav id="dayFilterNav" aria-label="요일별 일정 필터" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
           <button onclick="selectDay('ALL')" data-day="ALL" class="day-tab px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border">
             전체 (3박 4일)
           </button>
@@ -229,7 +245,7 @@
     </header>
 
     <!-- Main Content Workspace -->
-    <div class="relative flex-1 flex overflow-hidden">
+    <div id="mapWorkspace" class="relative flex-1 flex overflow-hidden">
 
       <!-- Left Sidebar: Day Summary & Customized Course Timeline -->
       <aside id="leftSidebar" class="z-20 w-full sm:w-[370px] lg:w-[390px] h-full glass-panel border-r border-slate-200/90 flex flex-col shadow-xl transition-transform duration-300 ease-out shrink-0">
@@ -263,10 +279,13 @@
           <!-- Dynamically populated -->
         </div>
 
-        <!-- Bottom Quick Guide Bar -->
-        <div class="p-2.5 bg-slate-900 text-slate-300 text-[11px] flex items-center justify-between shrink-0">
-          <span class="truncate">거점을 클릭하면 <strong class="text-[#d1fa0b]">편의시설 & Google 지도</strong>가 열립니다</span>
-          <button onclick="openBudgetAndNotesModal()" class="ml-2 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[#52a5ff] font-bold whitespace-nowrap transition">
+        <!-- Bottom Co-Branding & Quick Guide Bar -->
+        <div class="p-2.5 bg-slate-900 text-slate-300 text-[11px] flex items-center justify-between gap-2 shrink-0">
+          <div class="min-w-0">
+            <p class="font-extrabold text-slate-100 truncate">주최: 장애인재활협회 · 실행: 모두의 내일</p>
+            <p class="text-[10px] text-slate-400 truncate">거점 클릭 시 <strong class="text-[#d1fa0b]">편의시설 & Google 지도</strong> 열림</p>
+          </div>
+          <button onclick="openBudgetAndNotesModal()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[#52a5ff] font-bold whitespace-nowrap shrink-0 transition">
             기획안 핵심체크
           </button>
         </div>
@@ -365,6 +384,24 @@
 
           <!-- Drawer Footer: Prev / Next Waypoint Navigation -->
           <div id="drawerFooter" class="p-3 bg-white border-t border-slate-200 flex items-center justify-between gap-2 shrink-0">
+            <!-- Dynamically populated -->
+          </div>
+        </section>
+
+        <!-- Right Floating Korea-Japan Comparison Panel -->
+        <section id="compareDrawer" class="hidden absolute top-2 right-2 left-2 bottom-2 sm:left-auto sm:top-3 sm:right-3 sm:bottom-3 z-30 sm:w-[450px] lg:w-[490px] glass-panel rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden transition-all duration-300">
+          <!-- Pair Selector Chips -->
+          <div id="comparePairChips" class="p-2.5 bg-slate-950 text-white border-b border-slate-800 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Compare Panel Header -->
+          <div id="compareHeader" class="p-3.5 bg-slate-900 text-white border-b border-slate-800 shrink-0">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Compare Panel Scrollable Content -->
+          <div id="compareBody" class="flex-1 overflow-y-auto p-3.5 space-y-4 bg-slate-50/90 relative">
             <!-- Dynamically populated -->
           </div>
         </section>
@@ -1488,6 +1525,12 @@
     let selectedTag = 'ALL';
     let activeWaypointId = null;
     let activeDrawerTab = 'SPECS';
+    let currentView = 'map'; // 'map' | 'compare' | 'method'
+    let isCompareMode = false;
+    let activePairId = 'TERMINAL';
+    let activePhotoAngle = null;
+    let isRubricExpanded = false;
+    let activeDumbbellTip = null;
     let is3DMode = true;
     let isOrbiting = false;
     let orbitFrameId = null;
@@ -1528,6 +1571,7 @@
     // =========================================================================
     function bootstrapApp() {
       initPrimaryMapEngine();
+      renderHeaderViewTabs();
       renderDayTabs();
       renderDaySummary();
       renderTimeline();
@@ -1566,6 +1610,11 @@
         const notesModal = document.getElementById('notesModal');
         if (notesModal && !notesModal.classList.contains('hidden')) {
           closeBudgetAndNotesModal();
+          return;
+        }
+        const compareDrawer = document.getElementById('compareDrawer');
+        if (compareDrawer && !compareDrawer.classList.contains('hidden')) {
+          closeComparePanel();
           return;
         }
         const drawer = document.getElementById('detailDrawer');
@@ -2775,6 +2824,8 @@
     }
 
     function openDetailDrawer(wp) {
+      const compareDrawer = document.getElementById('compareDrawer');
+      if (compareDrawer) compareDrawer.classList.add('hidden');
       const drawer = document.getElementById('detailDrawer');
       drawer.classList.remove('hidden');
 
@@ -3256,6 +3307,531 @@
       toastTimer = setTimeout(() => {
         banner.classList.add('hidden');
       }, 3200);
+    }
+
+    // =========================================================================
+    // 9. KOREA-JAPAN COMPARISON PANEL, DUMBBELL CHART & VIEW TABS
+    // =========================================================================
+    function renderHeaderViewTabs() {
+      const btnMap = document.getElementById('navTabMap');
+      const btnCompare = document.getElementById('navTabCompare');
+      const btnMethod = document.getElementById('navTabMethod');
+      const badge = document.getElementById('compareActiveBadge');
+      const dayNav = document.getElementById('dayFilterNav');
+      const mobileToggle = document.getElementById('mobileSidebarToggle');
+
+      if (!btnMap || !btnCompare || !btnMethod) return;
+
+      const baseClass = 'px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition flex items-center gap-1';
+      btnMap.className = `${baseClass} ${
+        currentView === 'map' && !isCompareMode
+          ? 'bg-[#52a5ff] text-slate-950 shadow-sm'
+          : 'text-slate-300 hover:text-white hover:bg-slate-700/70'
+      }`;
+      btnCompare.className = `${baseClass} ${
+        currentView !== 'method' && isCompareMode
+          ? 'bg-amber-400 text-slate-950 shadow-sm'
+          : 'text-slate-300 hover:text-white hover:bg-slate-700/70'
+      }`;
+      btnMethod.className = `${baseClass} ${
+        currentView === 'method'
+          ? 'bg-[#d1fa0b] text-slate-950 shadow-sm'
+          : 'text-slate-300 hover:text-white hover:bg-slate-700/70'
+      }`;
+
+      if (badge) {
+        if (isCompareMode && currentView !== 'method') badge.classList.remove('hidden');
+        else badge.classList.add('hidden');
+      }
+      if (dayNav) {
+        dayNav.classList.toggle('hidden', currentView === 'method');
+      }
+      if (mobileToggle) {
+        mobileToggle.classList.toggle('hidden', currentView === 'method');
+      }
+    }
+
+    function toggleCompareModeFromHeader() {
+      if (currentView === 'method') {
+        navigateView('compare');
+        return;
+      }
+      setCompareMode(!isCompareMode);
+    }
+
+    function navigateView(view) {
+      const target = view === 'method' ? 'method' : view === 'compare' ? 'compare' : 'map';
+      currentView = target;
+
+      const mapWorkspace = document.getElementById('mapWorkspace');
+      const methodView = document.getElementById('methodView');
+      if (mapWorkspace && methodView) {
+        mapWorkspace.classList.toggle('hidden', target === 'method');
+        methodView.classList.toggle('hidden', target !== 'method');
+      }
+
+      if (target === 'compare') {
+        setCompareMode(true);
+      } else if (target === 'map') {
+        setCompareMode(false);
+      }
+
+      renderHeaderViewTabs();
+    }
+
+    function setCompareMode(enabled) {
+      isCompareMode = Boolean(enabled);
+      if (isCompareMode) {
+        currentView = 'compare';
+        openComparePanel(activePairId || COMPARE_PAIRS[0].pairId);
+        if (typeof fitCompareStraitBounds === 'function') {
+          fitCompareStraitBounds();
+        }
+        showToast('한일 비교 모드가 켜졌습니다. 지도 아크나 짝 칩을 선택해 비교하세요.');
+      } else {
+        if (currentView === 'compare') currentView = 'map';
+        closeComparePanel();
+      }
+      if (typeof renderCompareArcs === 'function') {
+        renderCompareArcs();
+      }
+      renderHeaderViewTabs();
+    }
+
+    function openComparePanel(pairId) {
+      const pair = COMPARE_PAIRS.find((p) => p.pairId === pairId) || COMPARE_PAIRS[0];
+      activePairId = pair.pairId;
+      activeDumbbellTip = null;
+      if (!activePhotoAngle || !pair.photoAngles.includes(activePhotoAngle)) {
+        activePhotoAngle = pair.photoAngles[0] || 'entrance';
+      }
+
+      const detailDrawer = document.getElementById('detailDrawer');
+      if (detailDrawer) detailDrawer.classList.add('hidden');
+
+      const compareDrawer = document.getElementById('compareDrawer');
+      if (compareDrawer) compareDrawer.classList.remove('hidden');
+
+      if (window.innerWidth < 1024 && mobileSidebarOpen) {
+        mobileSidebarOpen = false;
+        applyMobileSidebarState();
+      }
+
+      renderComparePanel();
+      if (typeof renderCompareArcs === 'function' && isCompareMode) {
+        renderCompareArcs();
+      }
+    }
+
+    function closeComparePanel() {
+      const compareDrawer = document.getElementById('compareDrawer');
+      if (compareDrawer) compareDrawer.classList.add('hidden');
+      activeDumbbellTip = null;
+    }
+
+    function selectComparePair(pairId) {
+      activePhotoAngle = null;
+      openComparePanel(pairId);
+    }
+
+    function selectCompareAngle(angle) {
+      activePhotoAngle = angle;
+      renderComparePanel();
+    }
+
+    function toggleRubricPreview() {
+      isRubricExpanded = !isRubricExpanded;
+      renderComparePanel();
+    }
+
+    function showDumbbellTooltip(axisId, side) {
+      activeDumbbellTip = { axisId, side };
+      const tipBox = document.getElementById('dumbbellTipBanner');
+      if (!tipBox) return;
+      const pair = COMPARE_PAIRS.find((p) => p.pairId === activePairId);
+      const ax = COMPARE_AXES.find((a) => a.id === axisId);
+      const entry = MEASUREMENTS[activePairId] && MEASUREMENTS[activePairId][side]
+        ? MEASUREMENTS[activePairId][side][axisId]
+        : null;
+      if (!pair || !ax) return;
+
+      const sideLabel = side === 'KR' ? '🇰🇷 한국' : '🇯🇵 일본';
+      const dotColor = side === 'KR' ? '#378ADD' : '#D85A30';
+      const hasVal = entry && (entry.score !== null || entry.measure || entry.note);
+      const scoreText = entry && entry.score !== null ? `${entry.score} / 3점` : '실측 예정';
+      const measureText = entry && entry.measure ? escapeHTML(entry.measure) : '실측값 입력 예정';
+      const noteText = entry && entry.note ? escapeHTML(entry.note) : '현장 메모 예정';
+
+      tipBox.className = 'mt-2.5 p-2.5 rounded-xl bg-slate-900 text-white text-[11px] space-y-1 shadow-md';
+      tipBox.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 font-extrabold">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${dotColor}"></span>
+            <span>${sideLabel} · ${escapeHTML(ax.label)}</span>
+            ${entry && entry.isSample ? '<span class="px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 text-[9px] font-black">예시</span>' : ''}
+          </div>
+          <span class="font-extrabold text-[#d1fa0b]">${hasVal ? scoreText : '실측 예정'}</span>
+        </div>
+        <div class="text-slate-300">📏 실측: <strong class="text-white">${measureText}</strong></div>
+        <div class="text-slate-400">📝 메모: ${noteText}</div>
+      `;
+    }
+
+    function hideDumbbellTooltip() {
+      activeDumbbellTip = null;
+      const tipBox = document.getElementById('dumbbellTipBanner');
+      if (!tipBox) return;
+      tipBox.className = 'mt-2.5 p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-[11px] text-slate-500';
+      tipBox.textContent = '점 위에 마우스를 올리거나 탭하면 실측값과 현장 메모를 볼 수 있습니다.';
+    }
+
+    function renderComparePanel() {
+      const pair = COMPARE_PAIRS.find((p) => p.pairId === activePairId) || COMPARE_PAIRS[0];
+      const chipsEl = document.getElementById('comparePairChips');
+      const headerEl = document.getElementById('compareHeader');
+      const bodyEl = document.getElementById('compareBody');
+      if (!chipsEl || !headerEl || !bodyEl) return;
+
+      chipsEl.innerHTML = COMPARE_PAIRS.map((p) => {
+        const isCurrent = p.pairId === pair.pairId;
+        const jpOnlyTag = p.type === 'JP_ONLY' ? ' · 단독' : '';
+        return `
+          <button
+            onclick="selectComparePair('${p.pairId}')"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold whitespace-nowrap transition shrink-0 ${
+              isCurrent
+                ? 'bg-amber-400 text-slate-950 shadow-sm'
+                : 'bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white'
+            }"
+          >
+            ${escapeHTML(p.name)}${jpOnlyTag}
+          </button>
+        `;
+      }).join('');
+
+      const isJpOnly = pair.type === 'JP_ONLY';
+      headerEl.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${
+                isJpOnly ? 'bg-purple-400 text-slate-950' : 'bg-amber-400 text-slate-950'
+              }">
+                ${isJpOnly ? '일본 단독 사례' : '한일 시설 비교 짝'}
+              </span>
+              <span class="text-[11px] text-slate-400 font-bold">6축 방식 비교</span>
+            </div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white mt-1 leading-tight">${escapeHTML(pair.name)}</h2>
+            <p class="text-[11px] text-slate-300 mt-0.5 truncate">
+              ${isJpOnly ? `🇯🇵 ${escapeHTML(pair.jpLabel)}` : `🇰🇷 ${escapeHTML(pair.krLabel)} ↔ 🇯🇵 ${escapeHTML(pair.jpLabel)}`}
+            </p>
+          </div>
+          <button onclick="closeComparePanel()" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 shrink-0" aria-label="비교 패널 닫기">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      `;
+
+      const relatedIds = [...pair.krIds, ...pair.jpIds];
+      const uniqueRelated = [...new Set(relatedIds)].map((id) => WAYPOINTS.find((w) => w.id === id)).filter(Boolean);
+
+      bodyEl.innerHTML = `
+        ${renderPhotoCompareSection(pair)}
+        ${renderDumbbellChart(pair)}
+
+        <!-- Neutral Summary Card -->
+        <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-extrabold text-slate-900">💬 방식의 차이 한 줄 요약</h3>
+            <span class="text-[10px] font-bold text-slate-400">방식 비교 관점</span>
+          </div>
+          <p class="text-xs leading-relaxed ${pair.summary ? 'text-slate-800 font-medium' : 'text-slate-400 font-semibold'}">
+            ${pair.summary ? escapeHTML(pair.summary) : '정리 예정'}
+          </p>
+        </div>
+
+        <!-- Related Waypoint Jump Buttons -->
+        <div class="p-3 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2">
+          <h3 class="text-xs font-extrabold text-slate-900">📍 연결된 조사 거점 바로가기</h3>
+          <div class="flex flex-wrap gap-1.5">
+            ${uniqueRelated.map((wp) => {
+              const isKr = pair.krIds.includes(wp.id);
+              return `
+                <button
+                  onclick="focusWaypoint(${wp.id})"
+                  class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition flex items-center gap-1 ${
+                    isKr
+                      ? 'bg-blue-50 hover:bg-blue-100 text-blue-900 border-blue-200'
+                      : 'bg-orange-50 hover:bg-orange-100 text-orange-900 border-orange-200'
+                  }"
+                >
+                  <span>${isKr ? '🇰🇷' : '🇯🇵'}</span>
+                  <span>#${wp.id} ${escapeHTML(wp.name)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleComparePhotoError(imgEl, side, pairId, angle) {
+      const box = imgEl.parentElement;
+      if (!box) return;
+      box.innerHTML = `
+        <div class="w-full h-full flex flex-col items-center justify-center p-2 text-center bg-slate-100 border-2 border-dashed border-slate-300 rounded-xl">
+          <span class="text-lg mb-1">📷</span>
+          <span class="text-[11px] font-extrabold text-slate-600">같은 앵글 사진 예정</span>
+          <code class="mt-1 text-[9px] text-slate-400 break-all font-mono">assets/photos/${escapeHTML(pairId)}/${escapeHTML(side)}-${escapeHTML(angle)}.jpg</code>
+        </div>
+      `;
+    }
+
+    function renderPhotoCompareCard(pair, side, angle) {
+      const isKr = side === 'KR';
+      const facilityName = isKr ? pair.krLabel : pair.jpLabel;
+      const keyMeasure = getPairKeyMeasure(pair.pairId, side);
+      const photoPath = `assets/photos/${pair.pairId}/${side}-${angle}.jpg`;
+
+      return `
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-2 flex flex-col gap-1.5 min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${
+              isKr ? 'bg-blue-100 text-blue-800' : 'bg-orange-100 text-orange-800'
+            }">
+              ${isKr ? '🇰🇷 한국' : '🇯🇵 일본'}
+            </span>
+            <span class="text-[10px] font-bold text-slate-400">${escapeHTML(ANGLE_LABELS[angle] || angle)}</span>
+          </div>
+          <div class="w-full h-28 sm:h-32 rounded-xl overflow-hidden bg-slate-100">
+            <img
+              src="${photoPath}"
+              alt="${escapeHTML(facilityName || pair.name)} ${escapeHTML(angle)}"
+              class="w-full h-full object-cover"
+              onerror="handleComparePhotoError(this, '${side}', '${pair.pairId}', '${angle}')"
+            />
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] font-extrabold text-slate-900 truncate">${escapeHTML(facilityName || '')}</p>
+            <p class="text-[10px] truncate ${keyMeasure ? 'text-slate-700 font-semibold' : 'text-slate-400 font-semibold'}">
+              ${keyMeasure ? escapeHTML(keyMeasure) : '실측 예정'}
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPhotoCompareSection(pair) {
+      const angles = pair.photoAngles && pair.photoAngles.length ? pair.photoAngles : ['entrance'];
+      const currentAngle = angles.includes(activePhotoAngle) ? activePhotoAngle : angles[0];
+      const isJpOnly = pair.type === 'JP_ONLY';
+
+      return `
+        <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h3 class="text-xs font-extrabold text-slate-900">📸 같은 앵글 현장 비교</h3>
+            <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+              ${angles.map((angle) => `
+                <button
+                  onclick="selectCompareAngle('${angle}')"
+                  class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold transition ${
+                    angle === currentAngle
+                      ? 'bg-slate-900 text-[#d1fa0b]'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }"
+                >
+                  ${escapeHTML(ANGLE_LABELS[angle] || angle)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${isJpOnly
+            ? `<div class="space-y-2">
+                <div class="px-2.5 py-1.5 rounded-xl bg-purple-50 border border-purple-200 text-[11px] font-bold text-purple-900 flex items-center justify-between gap-2">
+                  <span>🇯🇵 일본 단독 사례</span>
+                  <span class="text-[10px] text-purple-700">한국 대응 거점 없음 · 단독 기록</span>
+                </div>
+                ${renderPhotoCompareCard(pair, 'JP', currentAngle)}
+              </div>`
+            : `<div class="grid grid-cols-2 gap-2">
+                ${renderPhotoCompareCard(pair, 'KR', currentAngle)}
+                ${renderPhotoCompareCard(pair, 'JP', currentAngle)}
+              </div>`
+          }
+        </div>
+      `;
+    }
+
+    function renderDumbbellChart(pair) {
+      const pairData = MEASUREMENTS[pair.pairId] || {};
+      const krMap = pairData.KR || {};
+      const jpMap = pairData.JP || {};
+      const isJpOnly = pair.type === 'JP_ONLY';
+
+      let hasSample = false;
+      COMPARE_AXES.forEach((ax) => {
+        if (krMap[ax.id] && krMap[ax.id].isSample) hasSample = true;
+        if (jpMap[ax.id] && jpMap[ax.id].isSample) hasSample = true;
+      });
+
+      const pctForScore = (score) => `${Math.max(0, Math.min(3, score)) / 3 * 100}%`;
+
+      const rowsHtml = COMPARE_AXES.map((ax) => {
+        const kr = isJpOnly ? null : krMap[ax.id];
+        const jp = jpMap[ax.id];
+        const krScore = kr && kr.score !== null && kr.score !== undefined ? Number(kr.score) : null;
+        const jpScore = jp && jp.score !== null && jp.score !== undefined ? Number(jp.score) : null;
+        const sameScore = krScore !== null && jpScore !== null && krScore === jpScore;
+
+        let lineHtml = '';
+        if (krScore !== null && jpScore !== null && krScore !== jpScore) {
+          const leftPct = Math.min(krScore, jpScore) / 3 * 100;
+          const widthPct = Math.abs(krScore - jpScore) / 3 * 100;
+          lineHtml = `
+            <div
+              class="absolute top-1/2 -translate-y-1/2 h-1 rounded-full bg-slate-400/80"
+              style="left: ${leftPct}%; width: ${widthPct}%;"
+            ></div>
+          `;
+        }
+
+        const renderDot = (side, entry, scoreVal) => {
+          const isKr = side === 'KR';
+          const color = isKr ? '#378ADD' : '#D85A30';
+          const sideName = isKr ? '한국' : '일본';
+          if (scoreVal === null) {
+            return '';
+          }
+          const topClass = sameScore
+            ? (isKr ? 'top-[34%]' : 'top-[66%]')
+            : 'top-1/2';
+          const sampleBadge = entry && entry.isSample
+            ? `<span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-1 rounded bg-amber-300 text-slate-950 text-[8px] font-black leading-tight whitespace-nowrap pointer-events-none">예시</span>`
+            : '';
+
+          return `
+            <button
+              type="button"
+              onmouseenter="showDumbbellTooltip('${ax.id}', '${side}')"
+              onmouseleave="hideDumbbellTooltip()"
+              onclick="showDumbbellTooltip('${ax.id}', '${side}')"
+              title="${sideName} ${scoreVal}점${entry && entry.measure ? ' · ' + escapeHTML(entry.measure) : ''}"
+              class="absolute ${topClass} -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-2 border-white shadow-md hover:scale-125 focus:scale-125 transition-transform z-10 cursor-pointer"
+              style="left: ${pctForScore(scoreVal)}; background-color: ${color};"
+              aria-label="${escapeHTML(ax.label)} ${sideName} ${scoreVal}점"
+            >
+              ${sampleBadge}
+            </button>
+          `;
+        };
+
+        const anyMeasureOnly = (kr && kr.measure && krScore === null) || (jp && jp.measure && jpScore === null);
+        const bothMissing = isJpOnly ? jpScore === null : (krScore === null && jpScore === null);
+
+        return `
+          <div class="py-2 border-b border-slate-100 last:border-b-0">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="min-w-0">
+                <span class="text-[11px] font-extrabold text-slate-800">${escapeHTML(ax.label)}</span>
+                <span class="text-[10px] text-slate-400 ml-1 hidden sm:inline">${escapeHTML(ax.example)}</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0 text-[10px] font-bold">
+                ${!isJpOnly && krScore !== null
+                  ? `<span class="px-1.5 py-0.2 rounded bg-blue-50 text-[#378ADD]">KR ${krScore}</span>`
+                  : ''}
+                ${jpScore !== null
+                  ? `<span class="px-1.5 py-0.2 rounded bg-orange-50 text-[#D85A30]">JP ${jpScore}</span>`
+                  : ''}
+                ${bothMissing
+                  ? `<span class="inline-flex items-center gap-1 text-slate-400"><span class="w-2.5 h-2.5 rounded-full border-2 border-slate-300 inline-block"></span>실측 예정</span>`
+                  : ''}
+              </div>
+            </div>
+
+            <!-- Pure HTML/CSS Horizontal Track (0 ~ 3) -->
+            <div class="relative h-6 flex items-center px-2">
+              <div class="relative w-full h-1.5 rounded-full bg-slate-100">
+                <span class="absolute top-1/2 -translate-y-1/2 left-0 w-px h-3 bg-slate-300"></span>
+                <span class="absolute top-1/2 -translate-y-1/2 left-1/3 w-px h-3 bg-slate-300"></span>
+                <span class="absolute top-1/2 -translate-y-1/2 left-2/3 w-px h-3 bg-slate-300"></span>
+                <span class="absolute top-1/2 -translate-y-1/2 right-0 w-px h-3 bg-slate-300"></span>
+
+                ${bothMissing ? `
+                  <span
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full border-2 border-dashed border-slate-300 bg-white"
+                    title="실측 예정"
+                  ></span>
+                ` : ''}
+
+                ${lineHtml}
+                ${!isJpOnly ? renderDot('KR', kr, krScore) : ''}
+                ${renderDot('JP', jp, jpScore)}
+              </div>
+            </div>
+            ${anyMeasureOnly ? `<p class="text-[10px] text-slate-500 mt-0.5">실측 메모 입력됨 (점수 미확정)</p>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
+            <div>
+              <h3 class="text-xs font-extrabold text-slate-900">📊 6축 방식 비교 덤벨 차트</h3>
+              <p class="text-[10px] text-slate-400">우열 평가가 아닌 시설·운영 방식의 차이를 0~3 스케일로 기록</p>
+            </div>
+            <button
+              type="button"
+              onclick="toggleRubricPreview()"
+              class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[10px] font-extrabold text-slate-700 transition"
+            >
+              ${isRubricExpanded ? '기준표 닫기 ▲' : '판정 기준표 ▼'}
+            </button>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex items-center justify-between gap-2 flex-wrap text-[10px] font-bold pb-2 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              ${!isJpOnly ? `<span class="flex items-center gap-1 text-slate-700"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#378ADD"></span>한국 (KR)</span>` : ''}
+              <span class="flex items-center gap-1 text-slate-700"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#D85A30"></span>일본 (JP)</span>
+              <span class="flex items-center gap-1 text-slate-400"><span class="w-2.5 h-2.5 rounded-full border-2 border-slate-300 inline-block"></span>실측 예정</span>
+            </div>
+            ${hasSample ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-black">예시 값 포함</span>' : ''}
+          </div>
+
+          ${isRubricExpanded ? `
+            <div class="my-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-[10px]">
+              <p class="font-extrabold text-slate-700 mb-1">판정 기준표 (SCORE_RUBRIC)</p>
+              ${[0, 1, 2, 3].map((lvl) => `
+                <div class="flex items-start gap-2">
+                  <span class="font-extrabold text-slate-900 shrink-0">${escapeHTML(SCORE_RUBRIC[lvl].label)}</span>
+                  <span class="${SCORE_RUBRIC[lvl].criteria ? 'text-slate-700' : 'text-slate-400'}">
+                    ${SCORE_RUBRIC[lvl].criteria ? escapeHTML(SCORE_RUBRIC[lvl].criteria) : '판정 기준 확정 예정 (팀 논의 후 입력)'}
+                  </span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <!-- Scale Header -->
+          <div class="flex items-center justify-between text-[10px] font-extrabold text-slate-400 px-2 pt-2">
+            <span>0</span><span>1</span><span>2</span><span>3</span>
+          </div>
+
+          <!-- 6 Axis Rows -->
+          <div class="divide-y divide-slate-100">
+            ${rowsHtml}
+          </div>
+
+          <!-- Interactive Tooltip Box -->
+          <div id="dumbbellTipBanner" class="mt-2.5 p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-[11px] text-slate-500">
+            점 위에 마우스를 올리거나 탭하면 실측값과 현장 메모를 볼 수 있습니다.
+          </div>
+        </div>
+      `;
     }
   </script>
 </body>
