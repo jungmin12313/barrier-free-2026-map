@@ -20,15 +20,20 @@ const MIME_TYPES = {
   '.js': 'application/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.pdf': 'application/pdf',
   '.ico': 'image/x-icon'
 };
 
 const port = Number(process.env.PORT) || 4173;
 
 const server = http.createServer((req, res) => {
-  const reqPath = (req.url || '/').split('?')[0];
+  const reqPath = decodeURIComponent((req.url || '/').split('?')[0]);
   const relativePath = reqPath === '/' ? 'index.html' : reqPath.replace(/^\/+/, '');
   const resolvedPath = path.resolve(distDir, relativePath);
 
@@ -39,14 +44,31 @@ const server = http.createServer((req, res) => {
   }
 
   let filePath = resolvedPath;
-  if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+  if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+    const idx = path.join(filePath, 'index.html');
+    if (fs.existsSync(idx)) {
+      filePath = idx;
+    } else {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Not Found');
+      return;
+    }
+  } else if (!fs.existsSync(filePath)) {
+    if (path.extname(relativePath)) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Not Found');
+      return;
+    }
     filePath = path.join(distDir, 'index.html');
   }
 
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
 
-  res.writeHead(200, { 'Content-Type': contentType });
+  res.writeHead(200, {
+    'Content-Type': contentType,
+    'Cache-Control': 'no-store'
+  });
   fs.createReadStream(filePath).pipe(res);
 });
 

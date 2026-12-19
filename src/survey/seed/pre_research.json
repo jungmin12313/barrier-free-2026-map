@@ -1,0 +1,489 @@
+{
+ "P01": {
+  "icons": {
+   "step_free": "unknown",
+   "elevator": "unknown",
+   "toilet": "unknown",
+   "tactile": "unknown",
+   "rental": "unknown",
+   "discount": "unknown"
+  },
+  "facts": [],
+  "field_check": [
+   "주출입구 단차·경사",
+   "화장실 문폭",
+   "차량 승하차 위치"
+  ]
+ },
+ "P02": {
+  "icons": {
+   "step_free": "yes",
+   "elevator": "yes",
+   "toilet": "yes",
+   "tactile": "unknown",
+   "rental": "yes",
+   "discount": "unknown"
+  },
+  "facts": [
+   {
+    "text": "출입구까지 턱이 없어 휠체어 접근 가능, 엘리베이터 있음",
+    "source_title": "열린관광 모두의 여행 – 부산항 국제여객터미널",
+    "source_url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=29c0b7e7-1777-407b-9b84-c99d4670f016"
+   },
+   {
+    "text": "장애인 화장실·수유실 있음, 휠체어 대여 가능",
+    "source_title": "열린관광 모두의 여행 – 부산항 국제여객터미널",
+    "source_url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=29c0b7e7-1777-407b-9b84-c99d4670f016"
+   }
+  ],
+  "field_check": [
+   "출국심사장→승선 통로 경사·단차",
+   "휠체어 승선 보조 요청 창구와 대기시간",
+   "점자블록 연속 여부(정문→발권→출국장)"
+  ]
+ },
+ "P03": {
+  "icons": {
+   "step_free": "unknown",
+   "elevator": "yes",
+   "toilet": "yes",
+   "tactile": "unknown",
+   "rental": "unknown",
+   "discount": "yes"
+  },
+  "facts": [
+   {
+    "text": "선박 2척 교대 운항: 하마유(일본 선적)·성희(한국 선적) — 탑승 선박명 확인",
+    "source_title": "관부페리 공식 – 자주 묻는 질문",
+    "source_url": "https://www.kampuferry.co.jp/qa/"
+   },
+   {
+    "text": "하마유: 다목적 화장실·휠체어 대응 엘리베이터 갖춤",
+    "source_title": "Wikipedia(일본어) – はまゆう(関釜フェリー)",
+    "source_url": "https://ja.wikipedia.org/wiki/%E3%81%AF%E3%81%BE%E3%82%86%E3%81%86_(%E9%96%A2%E9%87%9C%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC)"
+   },
+   {
+    "text": "장애인 운임 20% 할인(본인+동반 1명) — 2026.1.4부터 전 객실 등급, 동반자는 같은 방 이용 시",
+    "source_title": "관부페리 공식 – 장애인 할인 확대(2025.12.17)",
+    "source_url": "https://www.kampuferry.co.jp/news/20251217Disabilitydiscount.html"
+   },
+   {
+    "text": "인터넷 예약 할인과 장애인 할인은 중복 불가 → 전화 예약",
+    "source_title": "관부페리 공식 – 승선 주의사항",
+    "source_url": "https://www.kampuferry.co.jp/yoyaku/jp/notes.html"
+   },
+   {
+    "text": "본인이 쓰는 휠체어·보조견은 수하물 요금 무료",
+    "source_title": "관부페리 공식 – 운임",
+    "source_url": "https://www.kampuferry.co.jp/fare/basic/"
+   },
+   {
+    "text": "비상시 도움이 필요하면 승선 수속 때 반드시 신고",
+    "source_title": "관부페리 공식 – 승선 주의사항",
+    "source_url": "https://www.kampuferry.co.jp/yoyaku/jp/notes.html"
+   }
+  ],
+  "field_check": [
+   "승선로 방식(트랩/보딩브리지)·기울기",
+   "선실 문폭·문턱",
+   "선내 EV 위치와 대기",
+   "대욕장·샤워 접근",
+   "식당 테이블 높이",
+   "흔들림 시 이동 안전"
+  ]
+ },
+ "P04": {
+  "icons": {
+   "step_free": "unknown",
+   "elevator": "yes",
+   "toilet": "unknown",
+   "tactile": "unknown",
+   "rental": "unknown",
+   "discount": "unknown"
+  },
+  "facts": [
+   {
+    "text": "세관 지정 경로에 출입국 로비·승객용 트랩·여객용 엘리베이터 경유 경로가 있음",
+    "source_title": "모지세관 – 시모노세키항 국제터미널 지정 경로",
+    "source_url": "https://www.customs.go.jp/moji/moji_kojikokoku/kanshi/02koutu/202403shimonoseki.pdf"
+   }
+  ],
+  "field_check": [
+   "하선→입국심사 동선 단차",
+   "다목적 화장실 위치",
+   "관광안내소 한국어 대응",
+   "터미널→카이쿄칸 방향 보도 상태"
+  ]
+ },
+ "P05": {
+  "icons": {
+   "step_free": "yes",
+   "elevator": "yes",
+   "toilet": "yes",
+   "tactile": "unknown",
+   "rental": "yes",
+   "discount": "partial"
+  },
+  "facts": [
+   {
+    "text": "휠체어 대여 4대, 휠체어 대응 경사로·화장실·레스토랑, 안내견 동반 가능",
+    "source_title": "아소뷰 – 카이쿄칸 시설정보",
+    "source_url": "https://www.asoview.com/spot/35201cc3320040593/"
+   },
+   {
+    "text": "경사로·엘리베이터 완비, 관내 화장실 5곳 모두 다목적 화장실 있음",
+    "source_title": "루루부 키즈 – 카이쿄칸",
+    "source_url": "https://kids.rurubu.jp/article/1274/"
+   },
+   {
+    "text": "장애인 수첩 제시 시 대인 1,000엔(일반 2,500엔)",
+    "source_title": "zoo-research – 카이쿄칸 요금(2026)",
+    "source_url": "https://zoo-research.net/kaikyokan-discount/"
+   },
+   {
+    "text": "수첩 제시 시 개호자 1명 무료(일본 발행 수첩 기준 안내)",
+    "source_title": "障害者手帳で行こう – 카이쿄칸",
+    "source_url": "https://shogaisha-techo.com/archives/9008/"
+   }
+  ],
+  "field_check": [
+   "한국 장애인등록증으로 할인 적용되는지",
+   "돌고래쇼 휠체어석 위치·사전 요청",
+   "터치 전시 유무",
+   "층별 다목적 화장실 문폭"
+  ]
+ },
+ "P06": {
+  "icons": {
+   "step_free": "unknown",
+   "elevator": "unknown",
+   "toilet": "unknown",
+   "tactile": "unknown",
+   "rental": "unknown",
+   "discount": "unknown"
+  },
+  "facts": [],
+  "field_check": [
+   "식당 이름",
+   "입구 단차",
+   "이동식 의자 여부",
+   "사진·한국어 메뉴"
+  ]
+ },
+ "P07": {
+  "icons": {
+   "step_free": "partial",
+   "elevator": "unknown",
+   "toilet": "unknown",
+   "tactile": "unknown",
+   "rental": "unknown",
+   "discount": "unknown"
+  },
+  "facts": [
+   {
+    "text": "가라토↔모지코 약 5분, 20분 간격 운항",
+    "source_title": "일본 관광청 다언어 해설 – 관문기선",
+    "source_url": "https://www.mlit.go.jp/tagengo-db/en/R5-00682.html"
+   },
+   {
+    "text": "승선장까지 경사로(잔교) 설치, 대합실 있음. 가라토시장·카이쿄칸 쪽 보드워크는 평탄",
+    "source_title": "시모노세키시 교통 배리어프리 기본구상 자료",
+    "source_url": "https://www.city.shimonoseki.lg.jp/uploaded/attachment/16355.pdf"
+   },
+   {
+    "text": "모지코 쪽 승선장은 마린게이트모지(레트로 지구 안 잔교 아님)",
+    "source_title": "旅行読売 tabi-mag – 관문기선",
+    "source_url": "https://tabi-mag.jp/ya0058"
+   }
+  ],
+  "field_check": [
+   "조수 간만에 따른 잔교 경사",
+   "배 출입구 문턱·폭",
+   "선내 휠체어 자리",
+   "직원 보조 방식"
+  ]
+ },
+ "P08": {
+  "icons": {
+   "step_free": "unknown",
+   "elevator": "yes",
+   "toilet": "yes",
+   "tactile": "unknown",
+   "rental": "yes",
+   "discount": "unknown"
+  },
+  "facts": [
+   {
+    "text": "관광물산관(미나토하우스): 휠체어 전용 화장실·대여, 엘리베이터, 경사로, 안내견 동반",
+    "source_title": "크로스로드 후쿠오카 – 모지코 레트로 관광물산관(미나토하우스)",
+    "source_url": "https://www.crossroadfukuoka.jp/spot/13114"
+   },
+   {
+    "text": "구 모지세관: 장애인 화장실·휠체어 대여·엘리베이터·경사로",
+    "source_title": "크로스로드 후쿠오카 – 구 모지세관",
+    "source_url": "https://www.crossroadfukuoka.jp/spot/13198"
+   }
+  ],
+  "field_check": [
+   "레트로 지구 보도 요철(벽돌·석재)",
+   "도개교(블루윙) 통행 가능 여부",
+   "사진 포인트 휠체어 접근"
+  ]
+ },
+ "P09": {
+  "icons": {
+   "step_free": "unknown",
+   "elevator": "yes",
+   "toilet": "yes",
+   "tactile": "unknown",
+   "rental": "yes",
+   "discount": "partial"
+  },
+  "facts": [
+   {
+    "text": "해협메세(유메타워 포함): 휠체어 대여 4대, 휠체어 대응 경사로·화장실·레스토랑, 안내견 동반",
+    "source_title": "야마구치현 관광 – 해협메세 시모노세키",
+    "source_url": "https://yamaguchi-tourism.jp/spot/detail_10998.html"
+   },
+   {
+    "text": "장애인 수첩 제시 시 반액(대인 380엔), 개호인 1명 무료",
+    "source_title": "해협 유메타워 공식 – 입장료 감면",
+    "source_url": "https://www.yumetower.jp/sp/guide.html"
+   }
+  ],
+  "field_check": [
+   "전망대 EV 크기·탑승 대기",
+   "전망층 창 높이(앉은 시선)",
+   "한국 등록증 감면 인정 여부",
+   "음성 안내 유무"
+  ]
+ },
+ "P10": {
+  "icons": {
+   "step_free": "unknown",
+   "elevator": "unknown",
+   "toilet": "unknown",
+   "tactile": "unknown",
+   "rental": "unknown",
+   "discount": "unknown"
+  },
+  "facts": [
+   {
+    "text": "JR시모노세키역 에스컬레이터는 역무원 동행 시 휠체어 이용 가능(시 점검 보고서)",
+    "source_title": "시모노세키시 배리어프리 점검 보고서",
+    "source_url": "https://www.city.shimonoseki.lg.jp/uploaded/attachment/16358.pdf"
+   }
+  ],
+  "field_check": [
+   "역 EV 위치",
+   "승강장↔열차 단차·간격",
+   "역무원 경사판 요청~대기 시간"
+  ]
+ },
+ "P11": {
+  "icons": {
+   "step_free": "unknown",
+   "elevator": "unknown",
+   "toilet": "unknown",
+   "tactile": "unknown",
+   "rental": "unknown",
+   "discount": "unknown"
+  },
+  "facts": [
+   {
+    "text": "신관에 배리어프리 트윈룸 있음(예약 사이트 사진)",
+    "source_title": "じゃらん – 니시테츠 인 고쿠라 사진(신관 배리어프리 트윈)",
+    "source_url": "https://www.jalan.net/yad323404/photo/"
+   },
+   {
+    "text": "JR고쿠라역 남쪽 출구(고쿠라성 출구)에서 도보 약 5분, 체크인 15:00",
+    "source_title": "라쿠텐트래블 – 니시테츠 인 고쿠라",
+    "source_url": "https://travel.rakuten.co.jp/HOTEL/1975/1975.html"
+   }
+  ],
+  "field_check": [
+   "배리어프리룸 배정 여부",
+   "객실 문폭·욕실 문턱",
+   "침대 높이",
+   "대욕장(신관 2층) 접근",
+   "프런트 카운터 높이"
+  ]
+ },
+ "P12": {
+  "icons": {
+   "step_free": "unknown",
+   "elevator": "partial",
+   "toilet": "yes",
+   "tactile": "unknown",
+   "rental": "yes",
+   "discount": "no"
+  },
+  "facts": [
+   {
+    "text": "휠체어 주차·화장실·대여, 휠체어 경사로, 안내견 동반, 의자식 승강기",
+    "source_title": "크로스로드 후쿠오카 – 고쿠라성(무장애 시설)",
+    "source_url": "https://www.crossroadfukuoka.jp/tw/spot/13192"
+   },
+   {
+    "text": "장애인 우대는 기타큐슈 시민 한정으로 안내됨",
+    "source_title": "크로스로드 후쿠오카 – 고쿠라성(무장애 시설)",
+    "source_url": "https://www.crossroadfukuoka.jp/tw/spot/13192"
+   },
+   {
+    "text": "천수각 내부: 계단승강기를 3층까지 상·하행 따로 설치한 사례로 소개됨 — 엘리베이터 여부는 자료마다 다름",
+    "source_title": "오다와라시 천수각 승강기 검토자료(고쿠라성 사례)",
+    "source_url": "https://www.city.odawara.kanagawa.jp/global-image/units/92923/1-20120510094630.pdf"
+   },
+   {
+    "text": "입성료 일반 500엔",
+    "source_title": "루루부 – 고쿠라성",
+    "source_url": "https://rurubu.jp/andmore/spot/80037692/"
+   }
+  ],
+  "field_check": [
+   "천수각 이동 수단(EV/계단승강기) 확정",
+   "휠체어로 갈 수 있는 최고 층",
+   "정원(정원 건물) 단차",
+   "성 주변 자갈·경사"
+  ]
+ },
+ "P13": {
+  "icons": {
+   "step_free": "unknown",
+   "elevator": "unknown",
+   "toilet": "yes",
+   "tactile": "partial",
+   "rental": "unknown",
+   "discount": "unknown"
+  },
+  "facts": [
+   {
+    "text": "다목적 화장실 입구 옆에 내부 설비를 알려주는 촉지 안내도 게시, 입구 색 구분",
+    "source_title": "TOTO 사례집 – 리버워크 기타큐슈 화장실",
+    "source_url": "https://www-s.jp.toto.com/com-et/jirei/2134/docs/2134.pdf"
+   },
+   {
+    "text": "JR니시고쿠라역 도보 약 3분, 고쿠라역 도보 약 10분",
+    "source_title": "크로스로드 후쿠오카 – 리버워크 기타큐슈",
+    "source_url": "https://www.crossroadfukuoka.jp/spot/13223"
+   }
+  ],
+  "field_check": [
+   "휠체어 대여 여부",
+   "식당가 좌석 형태",
+   "고쿠라성↔리버워크 연결 경로 경사",
+   "안내 데스크 위치"
+  ]
+ },
+ "P14": {
+  "icons": {
+   "step_free": "yes",
+   "elevator": "unknown",
+   "toilet": "unknown",
+   "tactile": "unknown",
+   "rental": "unknown",
+   "discount": "unknown"
+  },
+  "facts": [
+   {
+    "text": "JR고쿠라역 3층 종합관광안내소: 휠체어 공간 확보, 필담 안내, 고쿠라역 배리어프리 설비 지도 제작",
+    "source_title": "기타큐슈시 – 종합관광안내소(JR고쿠라역)",
+    "source_url": "https://www.city.kitakyushu.lg.jp/contents/09600240.html"
+   }
+  ],
+  "field_check": [
+   "고쿠라역 BF 설비 지도 수령",
+   "개찰구 넓은 게이트",
+   "역무원 경사판",
+   "시모노세키역 하차 후 EV"
+  ]
+ },
+ "P15": {
+  "icons": {
+   "step_free": "unknown",
+   "elevator": "unknown",
+   "toilet": "unknown",
+   "tactile": "unknown",
+   "rental": "unknown",
+   "discount": "unknown"
+  },
+  "facts": [],
+  "field_check": [
+   "식당 이름",
+   "입구 단차",
+   "좌석 형태",
+   "메뉴 접근"
+  ]
+ },
+ "P16": {
+  "icons": {
+   "step_free": "unknown",
+   "elevator": "yes",
+   "toilet": "unknown",
+   "tactile": "unknown",
+   "rental": "unknown",
+   "discount": "unknown"
+  },
+  "facts": [
+   {
+    "text": "세관 지정 경로에 출입국 로비·승객용 트랩·여객용 엘리베이터 경유 경로가 있음",
+    "source_title": "모지세관 – 시모노세키항 국제터미널 지정 경로",
+    "source_url": "https://www.customs.go.jp/moji/moji_kojikokoku/kanshi/02koutu/202403shimonoseki.pdf"
+   }
+  ],
+  "field_check": [
+   "발권 카운터 높이",
+   "출국심사 우선·보조",
+   "승선 대기 장소 좌석",
+   "트랩 기울기"
+  ]
+ },
+ "P17": {
+  "icons": {
+   "step_free": "unknown",
+   "elevator": "yes",
+   "toilet": "yes",
+   "tactile": "unknown",
+   "rental": "unknown",
+   "discount": "yes"
+  },
+  "facts": [
+   {
+    "text": "출국편과 같은 관부페리 — 탑승 선박(하마유/성희)이 다르면 별도 기록",
+    "source_title": "관부페리 공식 – 자주 묻는 질문",
+    "source_url": "https://www.kampuferry.co.jp/qa/"
+   },
+   {
+    "text": "장애인 운임 20% 할인(본인+동반 1명, 같은 방)",
+    "source_title": "관부페리 공식 – 장애인 할인 확대(2025.12.17)",
+    "source_url": "https://www.kampuferry.co.jp/news/20251217Disabilitydiscount.html"
+   }
+  ],
+  "field_check": [
+   "출국편과 다른 점",
+   "귀국편 선실·EV",
+   "하선 순서 안내"
+  ]
+ },
+ "P18": {
+  "icons": {
+   "step_free": "yes",
+   "elevator": "yes",
+   "toilet": "yes",
+   "tactile": "unknown",
+   "rental": "yes",
+   "discount": "unknown"
+  },
+  "facts": [
+   {
+    "text": "출입구까지 턱이 없어 휠체어 접근 가능, 엘리베이터 있음",
+    "source_title": "열린관광 모두의 여행 – 부산항 국제여객터미널",
+    "source_url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=29c0b7e7-1777-407b-9b84-c99d4670f016"
+   }
+  ],
+  "field_check": [
+   "하선→입국심사 동선",
+   "입국 후 차량·KTX 승차 위치까지 경로"
+  ]
+ }
+}

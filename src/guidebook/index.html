@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>모두의 여행길, 장벽 없는 문화길 — A3 3단 접지 무장애 리플릿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+KR:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header id="toolbar" class="toolbar">
+    <div class="toolbar-title">
+      <span class="toolbar-badge">A3 양면 · 3단 롤 접지</span>
+      <span>무장애 문화활동 코스 리플릿</span>
+      <span id="dataSourceBadge" style="font-size:11px;color:#cbd5e1;font-weight:600;">불러오는 중…</span>
+    </div>
+    <div class="toolbar-actions">
+      <a class="tb-btn" href="../">🗺️ 3D 맵</a>
+      <a class="tb-btn" href="../survey/">📋 현장조사</a>
+      <a id="toggleReadLink" class="tb-btn" href="./?view=read">🔊 큰 글씨·음성</a>
+      <a id="toggleBleedLink" class="tb-btn" href="./?bleed=1">재단 여백(3mm)</a>
+      <button id="btnPrint" type="button" class="tb-btn primary">🖨️ A3 인쇄 / PDF</button>
+    </div>
+  </header>
+
+  <div id="printGuideBar" class="print-guide-bar">
+    <strong>인쇄 안내:</strong> 브라우저 인쇄 설정에서 용지 <strong>A3 가로(420×297mm)</strong>, 여백 <strong>없음</strong>, <strong>배경 그래픽 켜기</strong>로 출력하세요. (롤 접지 폭 — 바깥면 138/141/141mm · 안쪽면 141/141/138mm)
+  </div>
+
+  <main id="app">
+    <p style="text-align:center;padding:40px;font-weight:700;color:#334155;">리플릿 데이터를 불러오는 중입니다…</p>
+  </main>
+
+  <script src="../survey/config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

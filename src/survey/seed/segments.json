@@ -1,0 +1,322 @@
+[
+ {
+  "segment_id": "SEG01-1",
+  "group_id": "SEG01",
+  "place_id": "P02",
+  "group_title": "부산항 터미널: 정문 → 발권 → 출국심사 → 승선구",
+  "step": 1,
+  "label": "정문→발권 카운터",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG01-2",
+  "group_id": "SEG01",
+  "place_id": "P02",
+  "group_title": "부산항 터미널: 정문 → 발권 → 출국심사 → 승선구",
+  "step": 2,
+  "label": "발권→출국심사",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG01-3",
+  "group_id": "SEG01",
+  "place_id": "P02",
+  "group_title": "부산항 터미널: 정문 → 발권 → 출국심사 → 승선구",
+  "step": 3,
+  "label": "출국심사→대합실",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG01-4",
+  "group_id": "SEG01",
+  "place_id": "P02",
+  "group_title": "부산항 터미널: 정문 → 발권 → 출국심사 → 승선구",
+  "step": 4,
+  "label": "대합실→승선로",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG02-1",
+  "group_id": "SEG02",
+  "place_id": "P03",
+  "group_title": "관부페리 승선 → 선실",
+  "step": 1,
+  "label": "승선로(트랩/브리지)",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG02-2",
+  "group_id": "SEG02",
+  "place_id": "P03",
+  "group_title": "관부페리 승선 → 선실",
+  "step": 2,
+  "label": "선내 입구→EV",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG02-3",
+  "group_id": "SEG02",
+  "place_id": "P03",
+  "group_title": "관부페리 승선 → 선실",
+  "step": 3,
+  "label": "EV→선실",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG02-4",
+  "group_id": "SEG02",
+  "place_id": "P03",
+  "group_title": "관부페리 승선 → 선실",
+  "step": 4,
+  "label": "선실→다목적 화장실",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG03-1",
+  "group_id": "SEG03",
+  "place_id": "P04",
+  "group_title": "시모노세키항 하선 → 입국 → 로비",
+  "step": 1,
+  "label": "하선로",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG03-2",
+  "group_id": "SEG03",
+  "place_id": "P04",
+  "group_title": "시모노세키항 하선 → 입국 → 로비",
+  "step": 2,
+  "label": "입국심사",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG03-3",
+  "group_id": "SEG03",
+  "place_id": "P04",
+  "group_title": "시모노세키항 하선 → 입국 → 로비",
+  "step": 3,
+  "label": "세관→여객용 EV",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG03-4",
+  "group_id": "SEG03",
+  "place_id": "P04",
+  "group_title": "시모노세키항 하선 → 입국 → 로비",
+  "step": 4,
+  "label": "로비→터미널 출구",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG04-1",
+  "group_id": "SEG04",
+  "place_id": "P07",
+  "group_title": "가라토 → 모지코 연락선",
+  "step": 1,
+  "label": "가라토 대합실→잔교",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG04-2",
+  "group_id": "SEG04",
+  "place_id": "P07",
+  "group_title": "가라토 → 모지코 연락선",
+  "step": 2,
+  "label": "잔교→배 출입구",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG04-3",
+  "group_id": "SEG04",
+  "place_id": "P07",
+  "group_title": "가라토 → 모지코 연락선",
+  "step": 3,
+  "label": "배 안 휠체어 자리",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG04-4",
+  "group_id": "SEG04",
+  "place_id": "P07",
+  "group_title": "가라토 → 모지코 연락선",
+  "step": 4,
+  "label": "하선→마린게이트모지",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG05-1",
+  "group_id": "SEG05",
+  "place_id": "P10",
+  "group_title": "시모노세키역 → 고쿠라역 (JR)",
+  "step": 1,
+  "label": "역 출입구→개찰구",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG05-2",
+  "group_id": "SEG05",
+  "place_id": "P10",
+  "group_title": "시모노세키역 → 고쿠라역 (JR)",
+  "step": 2,
+  "label": "개찰구→승강장(EV)",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG05-3",
+  "group_id": "SEG05",
+  "place_id": "P10",
+  "group_title": "시모노세키역 → 고쿠라역 (JR)",
+  "step": 3,
+  "label": "승강장→열차(경사판)",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG05-4",
+  "group_id": "SEG05",
+  "place_id": "P10",
+  "group_title": "시모노세키역 → 고쿠라역 (JR)",
+  "step": 4,
+  "label": "고쿠라 하차→남쪽 출구",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG06-1",
+  "group_id": "SEG06",
+  "place_id": "P14",
+  "group_title": "고쿠라역 → 시모노세키역 (JR)",
+  "step": 1,
+  "label": "남쪽 출구→개찰구",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG06-2",
+  "group_id": "SEG06",
+  "place_id": "P14",
+  "group_title": "고쿠라역 → 시모노세키역 (JR)",
+  "step": 2,
+  "label": "개찰구→승강장(EV)",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG06-3",
+  "group_id": "SEG06",
+  "place_id": "P14",
+  "group_title": "고쿠라역 → 시모노세키역 (JR)",
+  "step": 3,
+  "label": "승강장→열차(경사판)",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG06-4",
+  "group_id": "SEG06",
+  "place_id": "P14",
+  "group_title": "고쿠라역 → 시모노세키역 (JR)",
+  "step": 4,
+  "label": "시모노세키 하차→출구",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG07-1",
+  "group_id": "SEG07",
+  "place_id": "P16",
+  "group_title": "시모노세키항 출국 → 승선",
+  "step": 1,
+  "label": "터미널 입구→발권",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG07-2",
+  "group_id": "SEG07",
+  "place_id": "P16",
+  "group_title": "시모노세키항 출국 → 승선",
+  "step": 2,
+  "label": "발권→출국심사",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG07-3",
+  "group_id": "SEG07",
+  "place_id": "P16",
+  "group_title": "시모노세키항 출국 → 승선",
+  "step": 3,
+  "label": "출국심사→여객용 EV",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG07-4",
+  "group_id": "SEG07",
+  "place_id": "P16",
+  "group_title": "시모노세키항 출국 → 승선",
+  "step": 4,
+  "label": "EV→승선로",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG08-1",
+  "group_id": "SEG08",
+  "place_id": "P18",
+  "group_title": "부산항 하선 → 입국 → 출구",
+  "step": 1,
+  "label": "하선로",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG08-2",
+  "group_id": "SEG08",
+  "place_id": "P18",
+  "group_title": "부산항 하선 → 입국 → 출구",
+  "step": 2,
+  "label": "입국심사",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG08-3",
+  "group_id": "SEG08",
+  "place_id": "P18",
+  "group_title": "부산항 하선 → 입국 → 출구",
+  "step": 3,
+  "label": "세관→로비",
+  "status": "?",
+  "note": ""
+ },
+ {
+  "segment_id": "SEG08-4",
+  "group_id": "SEG08",
+  "place_id": "P18",
+  "group_title": "부산항 하선 → 입국 → 출구",
+  "step": 4,
+  "label": "로비→차량 승차 위치",
+  "status": "?",
+  "note": ""
+ }
+]

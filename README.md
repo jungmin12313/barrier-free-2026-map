@@ -4,6 +4,30 @@
 
 ---
 
+## v2 현장조사 입력(`/survey/`) & 자동 리플릿(`/guidebook/`)
+
+- **현장조사 입력 PWA (`./survey/`)**
+  - 오프라인(비행기 모드) 지원: `manifest.webmanifest`, Service Worker(`sw.js`), IndexedDB(`outbox` + `cache`) 기반. 외부 CDN 의존성 없이 로컬 캐시만으로 재실행됩니다.
+  - 18개 장소(`seed/places.json`), 77개 조사 항목(`seed/items.json`), 사전조사(`seed/pre_research.json`), 이동 구간(`seed/segments.json`), 일본어 요청 카드(`seed/ja_cards.json`) 내장.
+  - 사진 자동 압축(긴 변 1600px, JPEG 품질 0.75, 400KB 이하, EXIF 회전 보정), 경사각(`°`) → 기울기(`%`) 자동 계산 및 3단계 색상 표시(`<5%` / `5~8.3%` / `>8.3%`), 항목 즉석 추가(`+ 항목 추가`), `오늘 검수` 화면, 다중 작성자 충돌 표시(`⚠ 값 N개`).
+  - Google Apps Script 웹 앱 연동: `src/survey/config.js`의 `WEBAPP_URL` 상수에 배포 URL을 입력합니다. (백엔드 코드: `apps-script/Code.gs`)
+- **A3 3단 롤 접지 자동 리플릿 (`./guidebook/`)**
+  - 420×297mm 양면 1장 (바깥면 `138/141/141mm`, 안쪽면 `141/141/138mm`), 점수 없이 사실·아이콘·실측값(`°` + `%`)·이동 구간 띠·당사자 한마디만 표시.
+  - 지원 쿼리: `?mode=print` (인쇄 모드), `?bleed=1` (3mm 재단 여백), `?snapshot=YYYYMMDD` (`guidebook/data/` 고정본), `?view=read` (큰 글씨·음성 안내판, QR 연결 대상).
+- **고해상도 PNG·PDF 내보내기**
+  ```bash
+  npm run export:guidebook
+  ```
+  Playwright 또는 시스템 Chrome/Edge CDP를 이용해 `dist/guidebook/export/`에 `leaflet_outside.png`(4961×3508), `leaflet_inside.png`(4961×3508), `leaflet_A3_duplex.pdf`(A3 가로 2쪽)를 생성합니다.
+
+### Google Apps Script (`apps-script/Code.gs`) 연결 절차
+1. Google Sheets에서 `무장애코스2026_조사DB` 스프레드시트를 생성하고 **확장 프로그램 → Apps Script**에 `apps-script/Code.gs`를 붙여넣습니다.
+2. `TEAM_CODE_DEFAULT`를 팀 전용 코드로 변경합니다.
+3. GitHub Pages에 `/survey/seed/` JSON이 배포된 상태에서 `setup()`을 1회 실행해 시트·드라이브 폴더·시드를 자동 생성합니다.
+4. **배포 → 새 배포 → 웹 앱**(실행 사용자: `나`, 액세스 권한: `모든 사용자`)으로 배포하고, 발급된 URL을 `src/survey/config.js`의 `WEBAPP_URL`에 반영해 push합니다.
+
+---
+
 ## 주요 기능
 
 - **한일 비교 모드 (`⚖️ 한일 비교` / `#compare`)**

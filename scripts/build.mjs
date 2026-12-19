@@ -45,9 +45,13 @@ loadDotEnv(path.join(rootDir, '.env'));
 
 const srcHtmlPath = path.join(rootDir, 'src', 'index.html');
 const srcAssetsDir = path.join(rootDir, 'src', 'assets');
+const srcSurveyDir = path.join(rootDir, 'src', 'survey');
+const srcGuidebookDir = path.join(rootDir, 'src', 'guidebook');
 const distDir = path.join(rootDir, 'dist');
 const distHtmlPath = path.join(distDir, 'index.html');
 const distAssetsDir = path.join(distDir, 'assets');
+const distSurveyDir = path.join(distDir, 'survey');
+const distGuidebookDir = path.join(distDir, 'guidebook');
 const nojekyllPath = path.join(distDir, '.nojekyll');
 
 if (!fs.existsSync(srcHtmlPath)) {
@@ -71,6 +75,16 @@ fs.writeFileSync(distHtmlPath, html, 'utf8');
 fs.writeFileSync(nojekyllPath, '', 'utf8');
 if (fs.existsSync(srcAssetsDir)) {
   fs.cpSync(srcAssetsDir, distAssetsDir, { recursive: true });
+}
+fs.rmSync(distSurveyDir, { recursive: true, force: true });
+if (fs.existsSync(srcSurveyDir)) {
+  fs.cpSync(srcSurveyDir, distSurveyDir, { recursive: true });
+  console.log('[build] Copied src/survey/ -> dist/survey/.');
+}
+fs.rmSync(distGuidebookDir, { recursive: true, force: true });
+if (fs.existsSync(srcGuidebookDir)) {
+  fs.cpSync(srcGuidebookDir, distGuidebookDir, { recursive: true });
+  console.log('[build] Copied src/guidebook/ -> dist/guidebook/.');
 }
 
 if (apiKey) {

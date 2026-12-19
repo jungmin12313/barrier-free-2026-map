@@ -1,0 +1,1702 @@
+[
+ {
+  "item_id": "actual_minutes",
+  "section": "기본",
+  "label": "실제 체류·소요 시간",
+  "type": "number",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "코스 타임라인",
+  "who": "데이터",
+  "required": false,
+  "order": 50,
+  "origin": "base",
+  "active": true,
+  "unit": "분"
+ },
+ {
+  "item_id": "entry_step_cm",
+  "section": "진입",
+  "label": "주출입구 단차",
+  "type": "number",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "TRANSIT",
+   "CULTURE",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "휠체어 정보",
+  "who": "휠체어 실측",
+  "required": true,
+  "order": 60,
+  "origin": "base",
+  "active": true,
+  "unit": "cm"
+ },
+ {
+  "item_id": "entry_ramp",
+  "section": "진입",
+  "label": "경사로",
+  "type": "choice",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "TRANSIT",
+   "CULTURE",
+   "FOOD",
+   "STAY",
+   "OUTDOOR"
+  ],
+  "leaflet_use": "휠체어 정보",
+  "who": "휠체어 실측",
+  "required": true,
+  "order": 70,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "없음(단차없음)",
+   "있음",
+   "있음-가파름",
+   "없음(계단만)"
+  ]
+ },
+ {
+  "item_id": "max_slope_deg",
+  "section": "진입",
+  "label": "동선 중 최대 경사 (경사계)",
+  "type": "number",
+  "unit": "°",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "실측 칩·경사 단계",
+  "who": "휠체어 실측",
+  "required": true,
+  "order": 75,
+  "origin": "base",
+  "active": true,
+  "derived": {
+   "pct": "tan(deg)*100"
+  }
+ },
+ {
+  "item_id": "entry_ramp_slope",
+  "section": "진입",
+  "label": "경사로 기울기",
+  "type": "number",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "TRANSIT",
+   "CULTURE",
+   "FOOD",
+   "STAY",
+   "OUTDOOR"
+  ],
+  "leaflet_use": "휠체어 정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 80,
+  "origin": "base",
+  "active": true,
+  "unit": "°"
+ },
+ {
+  "item_id": "entry_door_type",
+  "section": "진입",
+  "label": "출입문 형식",
+  "type": "choice",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "TRANSIT",
+   "CULTURE",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "휠체어 정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 90,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "자동문",
+   "미닫이",
+   "여닫이",
+   "회전문",
+   "문없음"
+  ]
+ },
+ {
+  "item_id": "entry_door_width_cm",
+  "section": "진입",
+  "label": "출입문 유효폭",
+  "type": "number",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "TRANSIT",
+   "CULTURE",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "휠체어 정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 100,
+  "origin": "base",
+  "active": true,
+  "unit": "cm"
+ },
+ {
+  "item_id": "elevator",
+  "section": "이동",
+  "label": "엘리베이터",
+  "type": "choice",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "TRANSIT",
+   "CULTURE",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "휠체어 정보",
+  "who": "휠체어 실측",
+  "required": true,
+  "order": 110,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "있음",
+   "없음",
+   "있음-직원호출"
+  ]
+ },
+ {
+  "item_id": "elevator_door_cm",
+  "section": "이동",
+  "label": "EV 문 유효폭",
+  "type": "number",
+  "unit": "cm",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "TRANSIT",
+   "CULTURE",
+   "FOOD",
+   "STAY",
+   "SHIP"
+  ],
+  "leaflet_use": "휠체어 정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 115,
+  "origin": "base",
+  "active": true
+ },
+ {
+  "item_id": "elevator_size",
+  "section": "이동",
+  "label": "EV 내부 폭×깊이",
+  "type": "text",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "TRANSIT",
+   "CULTURE",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "휠체어 정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 120,
+  "origin": "base",
+  "active": true,
+  "hint": "예: 140×150"
+ },
+ {
+  "item_id": "path_min_width_cm",
+  "section": "이동",
+  "label": "동선 중 가장 좁은 폭",
+  "type": "number",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "휠체어 정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 130,
+  "origin": "base",
+  "active": true,
+  "unit": "cm"
+ },
+ {
+  "item_id": "floor_surface",
+  "section": "이동",
+  "label": "바닥 상태",
+  "type": "multi",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "휠체어 정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 140,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "평탄",
+   "경사",
+   "자갈·돌",
+   "보도블록 요철",
+   "미끄러움",
+   "카펫"
+  ]
+ },
+ {
+  "item_id": "stairs_only_zone",
+  "section": "이동",
+  "label": "계단으로만 갈 수 있는 구간",
+  "type": "longtext",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "주의사항",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 150,
+  "origin": "base",
+  "active": true,
+  "hint": "위치·이유"
+ },
+ {
+  "item_id": "toilet_accessible",
+  "section": "화장실",
+  "label": "장애인(다목적) 화장실",
+  "type": "choice",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "TRANSIT",
+   "CULTURE",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "화장실",
+  "who": "휠체어 실측",
+  "required": true,
+  "order": 160,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "있음",
+   "없음",
+   "있음-사용불가"
+  ]
+ },
+ {
+  "item_id": "toilet_location",
+  "section": "화장실",
+  "label": "화장실 위치",
+  "type": "text",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "TRANSIT",
+   "CULTURE",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "화장실",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 170,
+  "origin": "base",
+  "active": true,
+  "hint": "예: 1층 매표소 옆"
+ },
+ {
+  "item_id": "toilet_door_width_cm",
+  "section": "화장실",
+  "label": "화장실 문 유효폭",
+  "type": "number",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "TRANSIT",
+   "CULTURE",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "화장실",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 180,
+  "origin": "base",
+  "active": true,
+  "unit": "cm"
+ },
+ {
+  "item_id": "toilet_turn_150",
+  "section": "화장실",
+  "label": "내부 150cm 회전 가능",
+  "type": "choice",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "TRANSIT",
+   "CULTURE",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "화장실",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 190,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "있음",
+   "없음"
+  ]
+ },
+ {
+  "item_id": "toilet_features",
+  "section": "화장실",
+  "label": "설비",
+  "type": "multi",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "TRANSIT",
+   "CULTURE",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "화장실",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 200,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "손잡이",
+   "비상벨",
+   "오스토메이트",
+   "기저귀교환대",
+   "자동물내림",
+   "점자안내"
+  ]
+ },
+ {
+  "item_id": "tactile_paving",
+  "section": "시각",
+  "label": "점자블록",
+  "type": "choice",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "시각 정보",
+  "who": "시각 안내",
+  "required": true,
+  "order": 210,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "연속",
+   "중간 단절",
+   "일부만",
+   "없음"
+  ]
+ },
+ {
+  "item_id": "audio_guide",
+  "section": "시각",
+  "label": "음성 안내·유도",
+  "type": "multi",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "시각 정보",
+  "who": "시각 안내",
+  "required": false,
+  "order": 220,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "음성유도기",
+   "안내방송",
+   "오디오가이드",
+   "한국어 음성",
+   "없음"
+  ]
+ },
+ {
+  "item_id": "braille_sign",
+  "section": "시각",
+  "label": "점자 표지·촉지도",
+  "type": "multi",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "시각 정보",
+  "who": "시각 안내",
+  "required": false,
+  "order": 230,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "점자 안내판",
+   "촉지도",
+   "EV 점자버튼",
+   "손잡이 점자",
+   "없음"
+  ]
+ },
+ {
+  "item_id": "visual_contrast",
+  "section": "시각",
+  "label": "큰글씨·고대비 표지",
+  "type": "choice",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "시각 정보",
+  "who": "시각 안내",
+  "required": false,
+  "order": 240,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "좋음",
+   "보통",
+   "부족"
+  ]
+ },
+ {
+  "item_id": "local_map_handout",
+  "section": "시각",
+  "label": "현지 배포 지도(점자·BF 지도)",
+  "type": "text",
+  "hint": "어디서 무엇을 받았는지",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "관광안내소 칸",
+  "who": "시각 안내",
+  "required": false,
+  "order": 245,
+  "origin": "base",
+  "active": true
+ },
+ {
+  "item_id": "visual_hazard",
+  "section": "시각",
+  "label": "시각장애인 위험요소",
+  "type": "longtext",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "주의사항",
+  "who": "시각 안내",
+  "required": false,
+  "order": 250,
+  "origin": "base",
+  "active": true,
+  "hint": "돌출물·계단 끝 표시·유리문 등"
+ },
+ {
+  "item_id": "staff_support",
+  "section": "인적지원",
+  "label": "직원 지원 방식",
+  "type": "choice",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "이용 팁",
+  "who": "데이터",
+  "required": true,
+  "order": 260,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "상주",
+   "요청 시",
+   "사전예약 필요",
+   "없음"
+  ]
+ },
+ {
+  "item_id": "staff_wait_min",
+  "section": "인적지원",
+  "label": "요청~지원까지 대기",
+  "type": "number",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "이용 팁",
+  "who": "데이터",
+  "required": false,
+  "order": 270,
+  "origin": "base",
+  "active": true,
+  "unit": "분"
+ },
+ {
+  "item_id": "language",
+  "section": "인적지원",
+  "label": "소통 가능 언어",
+  "type": "multi",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "이용 팁",
+  "who": "데이터",
+  "required": false,
+  "order": 280,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "한국어",
+   "영어",
+   "일본어만",
+   "번역앱 필요"
+  ]
+ },
+ {
+  "item_id": "wheelchair_rental",
+  "section": "인적지원",
+  "label": "휠체어 대여",
+  "type": "choice",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "TRANSIT",
+   "CULTURE",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "이용 팁",
+  "who": "데이터",
+  "required": false,
+  "order": 290,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "있음(무료)",
+   "있음(유료)",
+   "없음",
+   "모름"
+  ]
+ },
+ {
+  "item_id": "charge_available",
+  "section": "인적지원",
+  "label": "전동휠체어 충전 가능",
+  "type": "choice",
+  "options": [
+   "가능",
+   "요청 시 가능",
+   "불가",
+   "모름"
+  ],
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "아이콘(충전)",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 295,
+  "origin": "base",
+  "active": true
+ },
+ {
+  "item_id": "fee_general",
+  "section": "이용정보",
+  "label": "일반 요금",
+  "type": "text",
+  "place_types": [
+   "CULTURE",
+   "TRANSIT",
+   "SHIP",
+   "STAY"
+  ],
+  "leaflet_use": "기본정보",
+  "who": "데이터",
+  "required": false,
+  "order": 300,
+  "origin": "base",
+  "active": true,
+  "hint": "엔·원"
+ },
+ {
+  "item_id": "fee_disabled",
+  "section": "이용정보",
+  "label": "장애인 요금·동반자 할인",
+  "type": "text",
+  "place_types": [
+   "CULTURE",
+   "TRANSIT",
+   "SHIP"
+  ],
+  "leaflet_use": "기본정보",
+  "who": "데이터",
+  "required": true,
+  "order": 310,
+  "origin": "base",
+  "active": true,
+  "hint": "예: 본인·동반1인 50%"
+ },
+ {
+  "item_id": "discount_proof",
+  "section": "이용정보",
+  "label": "할인 시 필요 서류",
+  "type": "choice",
+  "place_types": [
+   "CULTURE",
+   "TRANSIT",
+   "SHIP"
+  ],
+  "leaflet_use": "기본정보",
+  "who": "데이터",
+  "required": false,
+  "order": 320,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "한국 장애인등록증 인정",
+   "여권만",
+   "불인정",
+   "확인못함"
+  ]
+ },
+ {
+  "item_id": "reservation_needed",
+  "section": "이용정보",
+  "label": "사전 예약·연락 필요",
+  "type": "longtext",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "사전 준비",
+  "who": "데이터",
+  "required": false,
+  "order": 330,
+  "origin": "base",
+  "active": true,
+  "hint": "무엇을 언제까지"
+ },
+ {
+  "item_id": "hours",
+  "section": "이용정보",
+  "label": "운영 시간·휴무",
+  "type": "text",
+  "place_types": [
+   "CULTURE",
+   "FOOD"
+  ],
+  "leaflet_use": "기본정보",
+  "who": "데이터",
+  "required": false,
+  "order": 340,
+  "origin": "base",
+  "active": true,
+  "hint": ""
+ },
+ {
+  "item_id": "view_coverage",
+  "section": "관람",
+  "label": "휠체어로 볼 수 있는 범위",
+  "type": "choice",
+  "place_types": [
+   "CULTURE",
+   "OUTDOOR"
+  ],
+  "leaflet_use": "휠체어 정보",
+  "who": "휠체어 실측",
+  "required": true,
+  "order": 350,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "전체",
+   "대부분",
+   "일부",
+   "거의 불가"
+  ]
+ },
+ {
+  "item_id": "view_blocked",
+  "section": "관람",
+  "label": "못 본 구역·이유",
+  "type": "longtext",
+  "place_types": [
+   "CULTURE",
+   "OUTDOOR"
+  ],
+  "leaflet_use": "주의사항",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 360,
+  "origin": "base",
+  "active": true,
+  "hint": ""
+ },
+ {
+  "item_id": "seat_space",
+  "section": "관람",
+  "label": "휠체어석·관람석",
+  "type": "text",
+  "place_types": [
+   "CULTURE"
+  ],
+  "leaflet_use": "휠체어 정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 370,
+  "origin": "base",
+  "active": true,
+  "hint": "예: 돌고래쇼 휠체어석 2석"
+ },
+ {
+  "item_id": "touch_exhibit",
+  "section": "관람",
+  "label": "만져보는 전시·체험",
+  "type": "text",
+  "place_types": [
+   "CULTURE"
+  ],
+  "leaflet_use": "시각 정보",
+  "who": "시각 안내",
+  "required": false,
+  "order": 380,
+  "origin": "base",
+  "active": true,
+  "hint": ""
+ },
+ {
+  "item_id": "rest_spots",
+  "section": "관람",
+  "label": "쉴 곳(벤치·휴게실)",
+  "type": "text",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "이용 팁",
+  "who": "데이터",
+  "required": false,
+  "order": 390,
+  "origin": "base",
+  "active": true,
+  "hint": ""
+ },
+ {
+  "item_id": "ship_boarding",
+  "section": "선박",
+  "label": "승선 방식",
+  "type": "choice",
+  "place_types": [
+   "SHIP"
+  ],
+  "leaflet_use": "여객선 이용정보",
+  "who": "휠체어 실측",
+  "required": true,
+  "order": 400,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "보딩브리지",
+   "경사로",
+   "계단",
+   "직원 보조"
+  ]
+ },
+ {
+  "item_id": "ship_boarding_slope",
+  "section": "선박",
+  "label": "승선로 기울기·단차",
+  "type": "text",
+  "place_types": [
+   "SHIP"
+  ],
+  "leaflet_use": "여객선 이용정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 410,
+  "origin": "base",
+  "active": true,
+  "hint": "도 / cm"
+ },
+ {
+  "item_id": "ship_cabin_type",
+  "section": "선박",
+  "label": "선실 등급·형태",
+  "type": "text",
+  "place_types": [
+   "SHIP"
+  ],
+  "leaflet_use": "여객선 이용정보",
+  "who": "데이터",
+  "required": false,
+  "order": 420,
+  "origin": "base",
+  "active": true,
+  "hint": "예: 2등 다다미, 1등 침대"
+ },
+ {
+  "item_id": "ship_cabin_door_cm",
+  "section": "선박",
+  "label": "선실 문폭·문턱",
+  "type": "text",
+  "place_types": [
+   "SHIP"
+  ],
+  "leaflet_use": "여객선 이용정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 430,
+  "origin": "base",
+  "active": true,
+  "hint": "cm / cm"
+ },
+ {
+  "item_id": "ship_bf_cabin",
+  "section": "선박",
+  "label": "배리어프리 객실",
+  "type": "choice",
+  "place_types": [
+   "SHIP"
+  ],
+  "leaflet_use": "여객선 이용정보",
+  "who": "데이터",
+  "required": false,
+  "order": 440,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "있음",
+   "없음",
+   "모름"
+  ]
+ },
+ {
+  "item_id": "ship_elevator",
+  "section": "선박",
+  "label": "층간 이동(EV)",
+  "type": "text",
+  "place_types": [
+   "SHIP"
+  ],
+  "leaflet_use": "여객선 이용정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 450,
+  "origin": "base",
+  "active": true,
+  "hint": ""
+ },
+ {
+  "item_id": "ship_bath_access",
+  "section": "선박",
+  "label": "대욕장·샤워실 접근",
+  "type": "text",
+  "place_types": [
+   "SHIP"
+  ],
+  "leaflet_use": "여객선 이용정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 460,
+  "origin": "base",
+  "active": true,
+  "hint": ""
+ },
+ {
+  "item_id": "ship_restaurant",
+  "section": "선박",
+  "label": "식당·매점 접근",
+  "type": "text",
+  "place_types": [
+   "SHIP"
+  ],
+  "leaflet_use": "여객선 이용정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 470,
+  "origin": "base",
+  "active": true,
+  "hint": ""
+ },
+ {
+  "item_id": "ship_motion",
+  "section": "선박",
+  "label": "흔들림·안전 메모",
+  "type": "longtext",
+  "place_types": [
+   "SHIP"
+  ],
+  "leaflet_use": "주의사항",
+  "who": "데이터",
+  "required": false,
+  "order": 480,
+  "origin": "base",
+  "active": true,
+  "hint": ""
+ },
+ {
+  "item_id": "term_priority",
+  "section": "터미널",
+  "label": "출입국 심사 우선·보조",
+  "type": "choice",
+  "place_types": [
+   "TERMINAL"
+  ],
+  "leaflet_use": "여객선 이용정보",
+  "who": "데이터",
+  "required": false,
+  "order": 490,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "우선 레인 있음",
+   "요청 시 보조",
+   "없음"
+  ]
+ },
+ {
+  "item_id": "term_flow_min",
+  "section": "터미널",
+  "label": "입구~승선(또는 하선~출구) 소요",
+  "type": "number",
+  "place_types": [
+   "TERMINAL"
+  ],
+  "leaflet_use": "여객선 이용정보",
+  "who": "데이터",
+  "required": false,
+  "order": 500,
+  "origin": "base",
+  "active": true,
+  "unit": "분"
+ },
+ {
+  "item_id": "term_baggage",
+  "section": "터미널",
+  "label": "짐 처리·카트",
+  "type": "text",
+  "place_types": [
+   "TERMINAL"
+  ],
+  "leaflet_use": "여객선 이용정보",
+  "who": "데이터",
+  "required": false,
+  "order": 510,
+  "origin": "base",
+  "active": true,
+  "hint": ""
+ },
+ {
+  "item_id": "tr_gate",
+  "section": "교통",
+  "label": "넓은 개찰구",
+  "type": "choice",
+  "place_types": [
+   "TRANSIT"
+  ],
+  "leaflet_use": "이동 정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 520,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "있음",
+   "없음",
+   "해당없음"
+  ]
+ },
+ {
+  "item_id": "tr_platform_gap",
+  "section": "교통",
+  "label": "승강장↔차량 단차·간격",
+  "type": "text",
+  "place_types": [
+   "TRANSIT"
+  ],
+  "leaflet_use": "이동 정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 530,
+  "origin": "base",
+  "active": true,
+  "hint": "cm / cm"
+ },
+ {
+  "item_id": "tr_ramp_staff",
+  "section": "교통",
+  "label": "역무원 경사판 지원",
+  "type": "choice",
+  "place_types": [
+   "TRANSIT"
+  ],
+  "leaflet_use": "이동 정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 540,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "있음(즉시)",
+   "있음(대기)",
+   "없음"
+  ]
+ },
+ {
+  "item_id": "tr_mode",
+  "section": "교통",
+  "label": "이용 수단",
+  "type": "multi",
+  "place_types": [
+   "TRANSIT",
+   "OUTDOOR"
+  ],
+  "leaflet_use": "이동 정보",
+  "who": "데이터",
+  "required": false,
+  "order": 550,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "JR",
+   "지하철",
+   "버스(저상)",
+   "택시",
+   "연락선",
+   "도보"
+  ]
+ },
+ {
+  "item_id": "stay_universal_room",
+  "section": "숙박",
+  "label": "유니버설룸",
+  "type": "choice",
+  "place_types": [
+   "STAY"
+  ],
+  "leaflet_use": "숙박 정보",
+  "who": "데이터",
+  "required": true,
+  "order": 560,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "있음(배정됨)",
+   "있음(미배정)",
+   "없음"
+  ]
+ },
+ {
+  "item_id": "stay_room_door_cm",
+  "section": "숙박",
+  "label": "객실 문폭",
+  "type": "number",
+  "place_types": [
+   "STAY"
+  ],
+  "leaflet_use": "숙박 정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 570,
+  "origin": "base",
+  "active": true,
+  "unit": "cm"
+ },
+ {
+  "item_id": "stay_bath_step_cm",
+  "section": "숙박",
+  "label": "욕실 문턱",
+  "type": "number",
+  "place_types": [
+   "STAY"
+  ],
+  "leaflet_use": "숙박 정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 580,
+  "origin": "base",
+  "active": true,
+  "unit": "cm"
+ },
+ {
+  "item_id": "stay_bed_height_cm",
+  "section": "숙박",
+  "label": "침대 높이",
+  "type": "number",
+  "place_types": [
+   "STAY"
+  ],
+  "leaflet_use": "숙박 정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 590,
+  "origin": "base",
+  "active": true,
+  "unit": "cm"
+ },
+ {
+  "item_id": "stay_front_counter",
+  "section": "숙박",
+  "label": "프런트 낮은 카운터",
+  "type": "choice",
+  "place_types": [
+   "STAY"
+  ],
+  "leaflet_use": "숙박 정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 600,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "있음",
+   "없음"
+  ]
+ },
+ {
+  "item_id": "food_name",
+  "section": "식당",
+  "label": "식당 이름",
+  "type": "text",
+  "place_types": [
+   "FOOD"
+  ],
+  "leaflet_use": "기본정보",
+  "who": "데이터",
+  "required": true,
+  "order": 610,
+  "origin": "base",
+  "active": true,
+  "hint": ""
+ },
+ {
+  "item_id": "food_table",
+  "section": "식당",
+  "label": "좌석 형태",
+  "type": "multi",
+  "place_types": [
+   "FOOD"
+  ],
+  "leaflet_use": "휠체어 정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 620,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "이동식 의자",
+   "고정 의자",
+   "좌식",
+   "높은 테이블"
+  ]
+ },
+ {
+  "item_id": "food_table_wheelchair",
+  "section": "식당",
+  "label": "휠체어로 쓸 수 있는 테이블",
+  "type": "choice",
+  "options": [
+   "있음",
+   "없음"
+  ],
+  "place_types": [
+   "FOOD",
+   "SHIP",
+   "STAY",
+   "CULTURE"
+  ],
+  "leaflet_use": "휠체어 정보",
+  "who": "휠체어 실측",
+  "required": false,
+  "order": 625,
+  "origin": "base",
+  "active": true
+ },
+ {
+  "item_id": "food_menu",
+  "section": "식당",
+  "label": "메뉴 접근",
+  "type": "multi",
+  "place_types": [
+   "FOOD"
+  ],
+  "leaflet_use": "시각 정보",
+  "who": "시각 안내",
+  "required": false,
+  "order": 630,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "사진메뉴",
+   "한국어 메뉴",
+   "점자메뉴",
+   "키오스크만"
+  ]
+ },
+ {
+  "item_id": "icon_step_free",
+  "section": "리플릿 아이콘",
+  "label": "아이콘: 단차 없는 진입",
+  "type": "choice",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "리플릿 아이콘",
+  "who": "전원 합의",
+  "required": true,
+  "order": 640,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "yes",
+   "partial",
+   "no",
+   "unknown"
+  ]
+ },
+ {
+  "item_id": "icon_elevator",
+  "section": "리플릿 아이콘",
+  "label": "아이콘: 엘리베이터",
+  "type": "choice",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "리플릿 아이콘",
+  "who": "전원 합의",
+  "required": true,
+  "order": 650,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "yes",
+   "partial",
+   "no",
+   "unknown"
+  ]
+ },
+ {
+  "item_id": "icon_toilet",
+  "section": "리플릿 아이콘",
+  "label": "아이콘: 장애인 화장실",
+  "type": "choice",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "리플릿 아이콘",
+  "who": "전원 합의",
+  "required": true,
+  "order": 660,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "yes",
+   "partial",
+   "no",
+   "unknown"
+  ]
+ },
+ {
+  "item_id": "icon_tactile",
+  "section": "리플릿 아이콘",
+  "label": "아이콘: 점자블록·촉지",
+  "type": "choice",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "리플릿 아이콘",
+  "who": "전원 합의",
+  "required": true,
+  "order": 670,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "yes",
+   "partial",
+   "no",
+   "unknown"
+  ]
+ },
+ {
+  "item_id": "icon_rental",
+  "section": "리플릿 아이콘",
+  "label": "아이콘: 휠체어 대여",
+  "type": "choice",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "리플릿 아이콘",
+  "who": "전원 합의",
+  "required": true,
+  "order": 680,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "yes",
+   "partial",
+   "no",
+   "unknown"
+  ]
+ },
+ {
+  "item_id": "icon_discount",
+  "section": "리플릿 아이콘",
+  "label": "아이콘: 장애인 할인(한국 등록증 기준)",
+  "type": "choice",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "리플릿 아이콘",
+  "who": "전원 합의",
+  "required": true,
+  "order": 690,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "yes",
+   "partial",
+   "no",
+   "unknown"
+  ]
+ },
+ {
+  "item_id": "pre_verified",
+  "section": "리플릿 아이콘",
+  "label": "사전조사 내용 확인 결과",
+  "type": "choice",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "공식·웹 정보",
+  "who": "데이터",
+  "required": true,
+  "order": 700,
+  "origin": "base",
+  "active": true,
+  "options": [
+   "모두 맞음",
+   "일부 다름",
+   "다름"
+  ]
+ },
+ {
+  "item_id": "pre_diff_note",
+  "section": "리플릿 아이콘",
+  "label": "사전조사와 다른 점",
+  "type": "longtext",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "공식·웹 정보",
+  "who": "데이터",
+  "required": false,
+  "order": 710,
+  "origin": "base",
+  "active": true,
+  "hint": ""
+ },
+ {
+  "item_id": "one_line",
+  "section": "종합",
+  "label": "가이드북 한 줄 요약",
+  "type": "text",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "장소 제목 아래",
+  "who": "데이터",
+  "required": true,
+  "order": 720,
+  "origin": "base",
+  "active": true,
+  "hint": "40자 이내"
+ },
+ {
+  "item_id": "tips",
+  "section": "종합",
+  "label": "꿀팁 (이렇게 하면 편해요)",
+  "type": "longtext",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "이용 팁",
+  "who": "전원",
+  "required": false,
+  "order": 730,
+  "origin": "base",
+  "active": true,
+  "hint": "줄바꿈으로 여러 개"
+ },
+ {
+  "item_id": "cautions",
+  "section": "종합",
+  "label": "주의사항",
+  "type": "longtext",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "주의사항",
+  "who": "전원",
+  "required": false,
+  "order": 740,
+  "origin": "base",
+  "active": true,
+  "hint": "줄바꿈으로 여러 개"
+ },
+ {
+  "item_id": "voice_wheelchair",
+  "section": "종합",
+  "label": "당사자 한마디 (휠체어)",
+  "type": "longtext",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "당사자 한마디",
+  "who": "데이터",
+  "required": false,
+  "order": 750,
+  "origin": "base",
+  "active": true,
+  "hint": "들은 그대로"
+ },
+ {
+  "item_id": "voice_visual",
+  "section": "종합",
+  "label": "당사자 한마디 (시각)",
+  "type": "longtext",
+  "place_types": [
+   "ASSEMBLY",
+   "TERMINAL",
+   "SHIP",
+   "TRANSIT",
+   "CULTURE",
+   "OUTDOOR",
+   "FOOD",
+   "STAY"
+  ],
+  "leaflet_use": "당사자 한마디",
+  "who": "데이터",
+  "required": false,
+  "order": 760,
+  "origin": "base",
+  "active": true,
+  "hint": "들은 그대로"
+ }
+]

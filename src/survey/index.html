@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1c3561" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="무장애조사" />
+  <title>무장애코스 2026 현장조사</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Status Bar -->
+  <header id="statusBar" class="status-bar hidden">
+    <div class="status-row">
+      <div class="status-info">
+        <div id="statusMain" class="status-main">🟢 온라인 · 대기 0건</div>
+        <div id="statusSub" class="status-sub">마지막 동기화: 미동기화</div>
+      </div>
+      <div class="status-actions">
+        <button id="btnSyncNow" type="button" class="btn-sync">지금 올리기</button>
+        <button id="btnSettings" type="button" class="btn-icon" aria-label="설정 열기">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="alertContainer" class="hidden" style="padding: 0 12px;"></div>
+
+  <!-- First-run Onboarding -->
+  <main id="onboardingView" class="onboarding-wrap hidden">
+    <div class="onboarding-card">
+      <span class="brand-badge">장애인재활협회 × 모두의 내일</span>
+      <h1>현장조사 앱 시작하기</h1>
+      <p class="desc">팀 코드와 이름을 한 번 입력하면 오프라인(비행기 모드)에서도 계속 기록할 수 있습니다. 인터넷이 연결되면 자동으로 올라갑니다.</p>
+
+      <div class="field-group">
+        <label class="field-label" for="setupTeamCode">팀 코드</label>
+        <input id="setupTeamCode" type="password" placeholder="단톡방에 공유된 팀 코드 입력" autocomplete="off" />
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">내 이름 선택</span>
+        <div id="setupAuthorGrid" class="author-grid"></div>
+        <div id="setupCustomAuthorWrap" class="hidden" style="margin-top: 8px;">
+          <input id="setupCustomAuthor" type="text" placeholder="이름을 직접 입력하세요" />
+        </div>
+      </div>
+
+      <details style="margin-bottom: 16px;">
+        <summary style="cursor:pointer; font-size:14px; font-weight:700; color:#475569; min-height:44px; display:flex; align-items:center;">
+          고급 설정 (Apps Script 웹 앱 URL)
+        </summary>
+        <div style="padding-top: 8px;">
+          <input id="setupWebappUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          <div style="margin-top: 8px; display:flex; gap:8px; align-items:center;">
+            <button id="btnTestPing" type="button" class="btn-secondary">연결 테스트</button>
+            <span id="pingResult" style="font-size:13px; font-weight:700; color:#475569;"></span>
+          </div>
+        </div>
+      </details>
+
+      <button id="btnSaveSetup" type="button" class="btn-primary">조사 시작하기</button>
+      <p style="font-size:12px; color:#64748b; margin:12px 0 0; text-align:center;">
+        출장 중 브라우저 기록·캐시를 지우지 마세요.
+      </p>
+    </div>
+  </main>
+
+  <!-- App Content -->
+  <main id="mainContainer" class="container hidden"></main>
+
+  <!-- Sticky Save Bar (Place Detail only) -->
+  <div id="stickySaveBar" class="sticky-save-bar hidden">
+    <div class="sticky-save-inner">
+      <div id="saveHint" class="save-hint">변경 사항 자동 저장 (1초)</div>
+      <button id="btnFlushSave" type="button" class="btn-save">저장</button>
+    </div>
+  </div>
+
+  <!-- Bottom Tab Navigation -->
+  <nav id="bottomNav" class="bottom-nav hidden" aria-label="하단 메뉴">
+    <div class="bottom-nav-inner">
+      <button id="navHome" type="button" class="nav-btn active">
+        <span class="ico">📋</span>
+        <span>일정</span>
+      </button>
+      <button id="navAudit" type="button" class="nav-btn">
+        <span class="ico">✅</span>
+        <span>오늘 검수</span>
+      </button>
+      <button id="navAddItem" type="button" class="nav-btn">
+        <span class="ico">➕</span>
+        <span>항목 추가</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Add Item Modal -->
+  <div id="addItemModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="addItemTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="addItemTitle">현장 조사 항목 추가</h2>
+        <button id="btnCloseAddItem" type="button" class="btn-secondary" style="min-width:44px;padding:0 10px;">✕</button>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="newItemLabel">항목 이름 *</label>
+        <input id="newItemLabel" type="text" placeholder="예: 벤치 높이, 점자 메뉴판 유무" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="newItemType">입력 유형</label>
+        <select id="newItemType">
+          <option value="number">숫자 (단위 포함)</option>
+          <option value="choice">선택 (하나 선택)</option>
+          <option value="multi">여러 선택 (복수 칩)</option>
+          <option value="text">짧은 글</option>
+          <option value="longtext">긴 글</option>
+        </select>
+      </div>
+      <div id="newItemUnitGroup" class="field-group">
+        <label class="field-label" for="newItemUnit">단위</label>
+        <input id="newItemUnit" type="text" placeholder="예: cm, °, 분, 엔" />
+      </div>
+      <div id="newItemOptionsGroup" class="field-group hidden">
+        <label class="field-label" for="newItemOptions">선택지 (쉼표 또는 줄바꿈으로 구분)</label>
+        <textarea id="newItemOptions" placeholder="예: 있음, 일부, 없음"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="newItemScope">적용 범위</label>
+        <select id="newItemScope">
+          <option value="all">전체 장소</option>
+          <option value="type">같은 유형 전체</option>
+          <option value="place">현재 장소만</option>
+        </select>
+      </div>
+      <button id="btnSubmitNewItem" type="button" class="btn-primary">항목 추가하기</button>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="settingsTitle">앱 설정</h2>
+        <button id="btnCloseSettings" type="button" class="btn-secondary" style="min-width:44px;padding:0 10px;">✕</button>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="cfgAuthor">내 이름</label>
+        <input id="cfgAuthor" type="text" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="cfgTeamCode">팀 코드</label>
+        <input id="cfgTeamCode" type="password" autocomplete="off" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="cfgWebappUrl">Google Apps Script 웹 앱 URL</label>
+        <input id="cfgWebappUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+        <small style="display:block; margin-top:4px; color:#64748b; font-size:12px;">
+          비워두면 기기 내 로컬 저장만 유지되며, URL을 입력하면 구글 시트·드라이브와 동기화됩니다.
+        </small>
+      </div>
+      <div class="field-group" style="display:flex; gap:8px;">
+        <button id="btnCfgPing" type="button" class="btn-secondary" style="flex:1;">연결 테스트</button>
+        <button id="btnCfgReloadSeed" type="button" class="btn-secondary" style="flex:1;">시드 새로고침</button>
+      </div>
+      <button id="btnSaveSettings" type="button" class="btn-primary">설정 저장</button>
+      <div id="cfgStatusInfo" style="margin-top:12px; font-size:12px; color:#64748b; line-height:1.5;"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

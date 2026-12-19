@@ -211,6 +211,12 @@
               <button id="navTabMethod" onclick="navigateView('method')" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition flex items-center gap-1 shrink-0">
                 <span>📐 개발 방법론</span>
               </button>
+              <a href="./survey/" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition flex items-center gap-1 shrink-0 bg-emerald-600/90 hover:bg-emerald-500 text-white">
+                <span>📋 현장조사</span>
+              </a>
+              <a href="./guidebook/" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition flex items-center gap-1 shrink-0 bg-amber-400 hover:bg-amber-300 text-slate-950">
+                <span>📖 리플릿</span>
+              </a>
             </nav>
 
             <!-- Mobile Sidebar Toggle Button -->
@@ -299,10 +305,10 @@
       <!-- Center/Right Interactive 3D Map Viewport -->
       <main class="relative flex-1 h-full overflow-hidden bg-slate-200">
         <!-- MapLibre GL / 3D Canvas Fallback Container -->
-        <div id="map" class="w-full h-full"></div>
+        <div id="map" class="relative z-0 w-full h-full" style="isolation: isolate;"></div>
 
         <!-- Google Maps 3D Primary Container -->
-        <div id="googleMapContainer" class="hidden w-full h-full"></div>
+        <div id="googleMapContainer" class="hidden relative z-0 w-full h-full" style="isolation: isolate;"></div>
 
         <!-- Top-Left Floating 3D Camera & Route Simulation HUD -->
         <div class="absolute top-3 left-3 z-10 flex flex-wrap items-center gap-1.5 max-w-[calc(100%-24px)]">
@@ -361,7 +367,7 @@
         </div>
 
         <!-- Right Floating Detail Drawer (Barrier-Free Specs + Live Google Maps / 360° Street View) -->
-        <section id="detailDrawer" class="hidden absolute top-3 right-3 bottom-3 z-30 w-[calc(100%-24px)] sm:w-[430px] lg:w-[460px] glass-panel rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden transition-all duration-300">
+        <section id="detailDrawer" class="hidden absolute top-3 right-3 bottom-3 z-40 w-[calc(100%-24px)] sm:w-[430px] lg:w-[460px] glass-panel rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden transition-all duration-300">
           <!-- Drawer Header -->
           <div id="drawerHeader" class="p-4 bg-slate-900 text-white shrink-0">
             <!-- Dynamically populated -->
@@ -394,7 +400,7 @@
         </section>
 
         <!-- Right Floating Korea-Japan Comparison Panel -->
-        <section id="compareDrawer" class="hidden absolute top-2 right-2 left-2 bottom-2 sm:left-auto sm:top-3 sm:right-3 sm:bottom-3 z-30 sm:w-[450px] lg:w-[490px] glass-panel rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden transition-all duration-300">
+        <section id="compareDrawer" class="hidden absolute top-2 right-2 left-2 bottom-2 sm:left-auto sm:top-3 sm:right-3 sm:bottom-3 z-40 sm:w-[450px] lg:w-[490px] glass-panel rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden transition-all duration-300">
           <!-- Pair Selector Chips -->
           <div id="comparePairChips" class="p-2.5 bg-slate-950 text-white border-b border-slate-800 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
             <!-- Dynamically populated -->
@@ -442,8 +448,8 @@
             <p class="mt-1 text-xs text-amber-950">08:30 시모노세키 하선 후 15:30 고쿠라 체크인 전까지 8명의 짐 보관(시모노세키역 코인락커 또는 택시 선배송) 동선이 필수이며, 일본 JR 전철 승하차 시 역무원 휴대용 경사로 설치에 10~15분 여유를 두어야 합니다.</p>
           </div>
           <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200">
-            <h3 class="font-extrabold text-blue-900 flex items-center gap-1.5">🏨 3. 아파 호텔 유니버설 룸 & 가라토 연락선 플랜 B</h3>
-            <p class="mt-1 text-xs text-blue-950">아파 호텔 고쿠라 에키마에 일반 객실은 욕실 단차가 높으므로 <strong>배리어프리(유니버설) 객실</strong> 확보가 필수입니다. 또한 가라토→모지코 소형 연락선은 조수 간만 차에 따라 휠체어 승선이 제한될 수 있어 <strong>JR 전철 우회 루트</strong>를 플랜 B로 준비합니다.</p>
+            <h3 class="font-extrabold text-blue-900 flex items-center gap-1.5">🏨 3. 니시테츠 인 고쿠라 배리어프리룸 & 가라토 연락선 플랜 B</h3>
+            <p class="mt-1 text-xs text-blue-950">니시테츠 인 고쿠라 신관 <strong>배리어프리 트윈룸</strong> 확보 여부와 욕실 문턱·문폭을 확인합니다. 또한 가라토→모지코 소형 연락선은 조수 간만 차에 따라 휠체어 승선이 제한될 수 있어 <strong>JR 전철 우회 루트</strong>를 플랜 B로 준비합니다.</p>
           </div>
           <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
             <h3 class="font-extrabold text-emerald-900 flex items-center gap-1.5">📱 4. 내일팀 이원화 조사표 & QR 연동 웹 무장애 코스 맵</h3>
@@ -537,7 +543,7 @@
         theme: '관문해협 양안 핵심 관광지 및 대중교통·숙박 배리어프리 검증',
         transportSummary: '도보 · 관문기선(플랜B: JR전철) · JR 가고시마본선',
         badgeColor: '#10b981',
-        caution: '08:30 하선~15:30 체크인 전 캐리어 보관 & 아파호텔 유니버설룸 확인'
+        caution: '07:10 하선~17:10 체크인 전 캐리어 보관 & 니시테츠 인 고쿠라 배리어프리룸 확인'
       },
       DAY3: {
         id: 'DAY3',
@@ -565,9 +571,10 @@
       // --- DAY 1: 12/20 (일) ---
       {
         id: 1,
+        placeId: 'P01',
         day: 'DAY1',
         dayColor: '#52a5ff',
-        time: '12:50 ~ 13:00',
+        time: '12:30 ~ 13:00',
         name: '광주장애인재활협회',
         jpName: '집결 및 사전 오리엔테이션',
         category: '집결·안전교육',
@@ -670,6 +677,7 @@
       },
       {
         id: 4,
+        placeId: 'P02',
         day: 'DAY1',
         dayColor: '#52a5ff',
         time: '16:30 ~ 22:00',
@@ -708,15 +716,16 @@
       // --- DAY 2: 12/21 (월) ---
       {
         id: 5,
+        placeId: 'P04',
         day: 'DAY2',
         dayColor: '#10b981',
-        time: '07:30 ~ 09:10',
+        time: '07:10 ~ 09:10',
         name: '시모노세키항 국제여객터미널',
         jpName: '下関港国際ターミナル',
         category: '일본 입국·터미널',
         lat: 33.9478,
         lng: 130.9245,
-        nextTransport: '도보 이동 → 카이쿄 유메타워 (약 10~15분)',
+        nextTransport: '도보 이동 → 카이쿄칸 수족관',
         tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
         summary: '07:30 하선 및 일본 입국심사 후 시모노세키항 국제여객터미널 내 무장애 이동경로 및 편의시설 조사.',
         wheelchairSpecs: [
@@ -735,62 +744,28 @@
         checklist: [
           '하선 브리지 경사로 안전성 및 승무원 지원 수준 평가',
           '8명 캐리어 보관 방법 실행 (코인락커 위치/요금 기록)',
-          '터미널→유메타워 보행로 횡단보도 음향신호기 및 경계석 턱 조사'
+          '터미널→카이쿄칸 보행로 횡단보도 음향신호기 및 경계석 턱 조사'
         ],
         // 현장 장벽 기록: { type: '대기'|'단차'|'경사'|'안내', label: '...', waitMin: 15, note: '...' }
         barriers: []
       },
       {
         id: 6,
+        placeId: 'P05',
         day: 'DAY2',
         dayColor: '#10b981',
-        time: '09:10 ~ 10:30',
-        name: '카이쿄 유메타워 (해협 유메타워)',
-        jpName: '海峡ゆめタワー (Kaikyo Yume Tower)',
-        category: '전망대·문화시설',
-        lat: 33.9499,
-        lng: 130.9289,
-        nextTransport: '해안 산책로 도보 이동 → 카이쿄칸 수족관 (약 20~25분)',
-        tags: ['WHEELCHAIR', 'VISUAL'],
-        summary: '높이 153m(전망실 143m)의 관문해협 랜드마크 전망대. 엘리베이터 접근성, 전망층 단차, 장애인 할인 및 다목적 화장실 조사.',
-        wheelchairSpecs: [
-          '1층 매표소에서 28~30층 전망실까지 직통 대형 엘리베이터 완비',
-          '전망실 내부 전 구간 단차 없는 평탄 바닥 및 휠체어 눈높이 유리창 확보',
-          '1층 및 전망층 다목적 화장실 완비, 장애인 수첩(복지카드) 제시 시 입장료 할인'
-        ],
-        visualSpecs: [
-          '엘리베이터 층수 점자 버튼 및 음성 층수 안내 작동',
-          '전망실 내 촉각 모형·음성 가이드 제공 여부 확인',
-          '유리창 반사광으로 인한 저시력자 눈부심 및 동선 안전 체크'
-        ],
-        cautions: [
-          '입장료 감면 적용을 위해 한국 장애인복지카드(영문 병기 또는 사본) 지참 필수',
-          '유메타워→수족관 도보 20분 구간 해안 바람 대비'
-        ],
-        checklist: [
-          '매표소 장애인 할인 적용 기준 및 응대 친절도 기록',
-          '전망층 다목적 화장실 내부 공간 및 비상버튼 확인',
-          '관문해협 조망 위치에서의 휠체어 시야각 촬영'
-        ],
-        // 현장 장벽 기록: { type: '대기'|'단차'|'경사'|'안내', label: '...', waitMin: 15, note: '...' }
-        barriers: []
-      },
-      {
-        id: 7,
-        day: 'DAY2',
-        dayColor: '#10b981',
-        time: '10:30 ~ 13:30',
+        time: '09:50 ~ 11:50',
         name: '시모노세키 시립 수족관 카이쿄칸',
         jpName: 'しものせき水族館 海響館 (Kaikyokan)',
-        category: '수족관·점심식사',
+        category: '수족관·전시관람',
         lat: 33.9557,
         lng: 130.9383,
-        nextTransport: '도보 5분 이동 → 가라토항 승선장',
+        nextTransport: '도보 이동 → 점심 식당 (가라토 인근)',
         tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
-        summary: '돌고래·펭귄 전시로 유명한 대형 수족관 관람 및 수족관 내 식당 점심식사. 경사로 동선과 저조도 구역 시각장애 접근성 집중 조사.',
+        summary: '돌고래·펭귄 전시로 유명한 대형 수족관 관람. 경사로 동선과 저조도 구역 시각장애 접근성, 다목적 화장실 5곳 집중 조사.',
         wheelchairSpecs: [
           '4층→1층까지 이어지는 완만한 나선형 슬로프(경사로) 및 대형 엘리베이터 완비',
-          '관내 휠체어 무료 대여 서비스 및 각 층 다목적 화장실 구비',
+          '관내 휠체어 무료 대여 서비스(4대) 및 관내 화장실 5곳 모두 다목적 화장실 구비',
           '돌고래 풀(아쿠아시어터) 휠체어 전용 관람석 위치 및 시야 확보 양호'
         ],
         visualSpecs: [
@@ -799,22 +774,57 @@
           '전시 수조 앞 난간 거리 및 돌출물 유무 점검'
         ],
         cautions: [
-          '12:30~13:30 수족관 내 식당 이용 시 휠체어 테이블 진입 가능 여부 및 점자/그림 메뉴판 확인',
+          '한국 장애인등록증 할인 인정 여부 현장 확인 필수 (일본 수첩 기준 1,000엔, 개호자 1명 무료)',
           '수조 구역 이동 시 시각장애 청년 전담 안내자가 단차·경사로 시작점을 사전 고지'
         ],
         checklist: [
           '전시관 슬로프 경사도 체감 및 휴식 벤치 간격 조사',
           '어두운 수조 구역 내 시각장애인 보행 안전성 평가',
-          '점심 식당 휠체어 착석 동선 및 결제 카운터 높이 확인'
+          '관내 화장실 문폭 및 내부 설비 실측'
+        ],
+        // 현장 장벽 기록: { type: '대기'|'단차'|'경사'|'안내', label: '...', waitMin: 15, note: '...' }
+        barriers: []
+      },
+      {
+        id: 7,
+        placeId: 'P06',
+        day: 'DAY2',
+        dayColor: '#10b981',
+        time: '11:50 ~ 13:00',
+        name: '점심 식당 (카이쿄칸·가라토 인근)',
+        jpName: '昼食 (海響館・唐戸周辺)',
+        category: '점심식사·식당조사',
+        lat: 33.9560,
+        lng: 130.9400,
+        nextTransport: '도보 이동 → 가라토항 연락선 승선장',
+        tags: ['WHEELCHAIR', 'VISUAL'],
+        summary: '카이쿄칸·가라토 시장 인근 점심식사. 식당명·입구 단차·휠체어 착석 테이블·메뉴 접근성을 현장에서 직접 기록합니다.',
+        wheelchairSpecs: [
+          '식당 주출입구 단차(cm) 및 출입문 형식·유효폭 실측',
+          '휠체어 진입 가능한 테이블 높이 및 통로 유효폭 확인',
+          '매장 내 또는 인근 다목적 화장실 위치 점검'
+        ],
+        visualSpecs: [
+          '메뉴 접근성(큰글씨·그림·직원 구두 안내 여부) 확인',
+          '계산대 위치 및 결제 동선 안내 점검'
+        ],
+        cautions: [
+          '현장 이용 식당명은 /survey/ 현장조사 앱에서 food_name 항목으로 기록합니다'
+        ],
+        checklist: [
+          '식당 이름 및 입구 단차 실측 기록',
+          '휠체어 착석 가능 테이블 유무 확인',
+          '점심 메뉴 접근 방식 기록'
         ],
         // 현장 장벽 기록: { type: '대기'|'단차'|'경사'|'안내', label: '...', waitMin: 15, note: '...' }
         barriers: []
       },
       {
         id: 8,
+        placeId: 'P07',
         day: 'DAY2',
         dayColor: '#10b981',
-        time: '13:30 ~ 14:00',
+        time: '13:00 ~ 13:20',
         name: '가라토항 → 모지코항 관문기선',
         jpName: '唐戸桟橋 → 門司港桟橋 (関門汽船)',
         category: '소형연락선·해상교통',
@@ -846,34 +856,35 @@
       },
       {
         id: 9,
+        placeId: 'P08',
         day: 'DAY2',
         dayColor: '#10b981',
-        time: '14:00 ~ 15:00',
+        time: '13:20 ~ 14:30',
         name: '모지코 레트로 & 바나나맨 동상',
         jpName: '門司港レトロ・バナナの叩き売り発祥の地',
         category: '역사거리·관광스팟',
         lat: 33.9458,
         lng: 130.9621,
-        nextTransport: 'JR 모지코역 출발 → JR 고쿠라역 이동 (전철 약 15분+대기 15분)',
+        nextTransport: '복귀 이동 → 카이쿄 유메타워',
         tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
-        summary: '근대 건축물이 보존된 항구 거리 및 바나나맨 동상 기념촬영(선택). 광장 바닥 포장 재질과 JR 모지코역 접근성 조사.',
+        summary: '근대 건축물이 보존된 항구 거리 및 바나나맨 동상 기념촬영(선택). 광장 바닥 포장 재질과 JR 모지코역 관광안내소 점자 지도 확인.',
         wheelchairSpecs: [
           '해안 보행 데크는 평탄하나, 광장 일부 화강암·벽돌 블록 구간에서 휠체어 진동 발생',
-          '해협 플라자 및 JR 모지코역(국가중요문화재) 내 엘리베이터·다목적 화장실 완비',
-          '역사 내 Starbucks 등 주요 상업시설 출입구 경사로 확인'
+          '미나토하우스·구 모지세관·JR 모지코역 내 엘리베이터·다목적 화장실·휠체어 대여 확인',
+          '광장 내 도개교(블루윙 모지) 통행 가능 여부 점검'
         ],
         visualSpecs: [
-          'JR 모지코역 승강장 및 역사 내 점자블록 정비 상태 양호',
+          'JR 모지코역 관광안내소 시각장애인용 점자 지도 수령 확인',
           '광장 내 도개교(블루윙 모지) 개폐 시간대 안전 차단바 및 경보음 확인',
           '노면 요철 및 선로 흔적(구 철도 노선) 흰지팡이 걸림 주의'
         ],
         cautions: [
-          '15:00 모지코역 출발 시 역무원에게 고쿠라역 하차용 휴대용 경사로 신청 시간(10~15분) 반드시 확보',
+          '유메타워 이동 전 연락선 또는 JR 우회 소요시간 여유 확보',
           '기존 기획안 오탈자("바바나 동상") → "바나나맨 동상"으로 정식 표기 수정'
         ],
         checklist: [
           '모지코 광장 바닥 포장재별 휠체어 주행감 평가',
-          'JR 모지코역 역무원 경사로 지원 접수 및 탑승 소요시간 측정',
+          'JR 모지코역 관광안내소 점자 지도 배포 여부 확인 및 수령',
           '바나나맨 동상 앞 단체 기념사진 촬영'
         ],
         // 현장 장벽 기록: { type: '대기'|'단차'|'경사'|'안내', label: '...', waitMin: 15, note: '...' }
@@ -881,69 +892,72 @@
       },
       {
         id: 10,
+        placeId: 'P09',
         day: 'DAY2',
         dayColor: '#10b981',
-        time: '15:00 ~ 17:00',
-        name: '아파 호텔 고쿠라 에키마에',
-        jpName: 'アパホテル〈小倉駅前〉(APA Hotel Kokura Ekimae)',
-        category: '숙박시설·체크인',
-        lat: 33.8878,
-        lng: 130.8842,
-        nextTransport: '호텔 앞 보행데크 도보 이동 → 기타큐슈 만화박물관 (약 3분)',
-        tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
-        summary: 'JR 고쿠라역 북구(신칸센 출구) 도보 2~3분 거리의 숙소 체크인 및 객실·욕실 배리어프리 구조 점검.',
+        time: '15:00 ~ 16:00',
+        name: '카이쿄 유메타워 (해협 유메타워)',
+        jpName: '海峡ゆめタワー (Kaikyo Yume Tower)',
+        category: '전망대·문화시설',
+        lat: 33.9499,
+        lng: 130.9289,
+        nextTransport: '시모노세키역 이동 → JR 고쿠라역 → 니시테츠 인 고쿠라',
+        tags: ['WHEELCHAIR', 'VISUAL'],
+        summary: '높이 153m(전망실 143m)의 관문해협 랜드마크 전망대. 엘리베이터 접근성, 전망층 단차, 장애인 할인 및 다목적 화장실 조사.',
         wheelchairSpecs: [
-          '고쿠라역 북구 엘리베이터 하차 후 호텔 정문까지 단차 없는 평탄 보도 연결',
-          '⚠️ 일본 비즈니스호텔 일반 객실은 폭이 좁고 욕실(유닛배스) 턱이 15~20cm로 매우 높음',
-          '반드시 "유니버설 룸(배리어프리 객실)" 배정 및 욕실 슬라이딩 도어·샤워체어 유무 확인 필수'
+          '1층 매표소에서 전망실까지 직통 대형 엘리베이터 완비',
+          '전망실 내부 전 구간 단차 없는 평탄 바닥 및 휠체어 눈높이 유리창 확보',
+          '해협메세 1층 다목적 화장실 완비, 장애인 수첩 제시 시 반액(380엔)·개호인 1명 무료'
         ],
         visualSpecs: [
-          '호텔 로비·엘리베이터 점자 버튼 및 음성 안내 작동 여부',
-          '객실 내 카드키 투입구, 조명 스위치, 에어컨 리모컨 촉각 식별성 점검',
-          '조식당(1층) 이동 동선 및 테이블 간격 확인'
+          '엘리베이터 층수 점자 버튼 및 음성 층수 안내 작동 여부 확인',
+          '전망실 내 촉각 모형·음성 가이드 제공 여부 확인',
+          '유리창 반사광으로 인한 저시력자 눈부심 및 동선 안전 체크'
         ],
         cautions: [
-          '⚠️ [사전확인 최우선] 여행사/호텔 측에 유니버설 룸 확보 여부 및 일반실 배정 시 입욕 대안 사전 확정 필수',
-          '15:30 체크인 시 별도 발송·보관한 캐리어 수령 확인'
+          '입장료 감면 적용을 위해 한국 장애인등록증 지참 및 인정 여부 현장 확인 필수',
+          '관람 후 시모노세키역→고쿠라역 JR 역무원 경사판 지원 대기(10~15분) 반영'
         ],
         checklist: [
-          '객실 출입문 폭 및 욕실 입구 단차(cm) 실측',
-          '휠체어 객실 내 회전 가능 공간 및 침대 높이 확인',
-          '비상 대피로 안내도 위치 및 호텔 주변 편의점 접근성 체크'
+          '매표소 한국 장애인등록증 할인 인정 여부 기록',
+          '전망층 창 높이(앉은 시선) 및 EV 크기 실측',
+          '관문해협 조망 위치에서의 휠체어 시야각 촬영'
         ],
         // 현장 장벽 기록: { type: '대기'|'단차'|'경사'|'안내', label: '...', waitMin: 15, note: '...' }
         barriers: []
       },
       {
         id: 11,
+        placeId: 'P11',
         day: 'DAY2',
         dayColor: '#10b981',
-        time: '17:00 ~ 18:00',
-        name: '기타큐슈 만화박물관 (아루아루 City)',
-        jpName: '北九州市漫画ミュージアム (あるあるCity 5F·6F)',
-        category: '박물관·문화시설',
-        lat: 33.8875,
-        lng: 130.8856,
-        nextTransport: '도보 3분 복귀 → 고쿠라역 인근 저녁식사 및 숙소 휴식',
+        time: '17:10 ~',
+        name: '니시테츠 인 고쿠라',
+        jpName: '西鉄イン小倉 (Nishitetsu Inn Kokura)',
+        category: '숙박시설·체크인',
+        lat: 33.8857,
+        lng: 130.8818,
+        nextTransport: '익일 09:30 체크아웃 후 도보 이동 → 고쿠라성',
         tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
-        summary: '호텔 도보 3분 거리 복합문화빌딩 5~6층 위치. 고쿠라역 2층 페데스트리안 데크와 직결되어 비가 와도 단차 없이 이동 가능.',
+        summary: 'JR 고쿠라역 남쪽 출구(고쿠라성 출구)에서 도보 약 5분 거리 숙소 체크인 및 신관 배리어프리 트윈룸·욕실 문턱·프런트 높이 조사.',
         wheelchairSpecs: [
-          '고쿠라역 2층 보행데크와 건물 2층이 무단차 직결, 대형 엘리베이터로 5·6층 이동',
-          '전시실 및 열람 코너 통로 폭이 넓어 휠체어 교행 가능, 층별 다목적 화장실 완비',
-          '장애인 수첩 소지자 및 보호자 1인 관람료 감면 혜택 제공'
+          'JR 고쿠라역 남쪽 출구에서 호텔 정문까지 보행 동선 및 단차 점검',
+          '신관 배리어프리 트윈룸 배정 여부 및 객실 문폭·욕실 문턱(cm) 실측',
+          '침대 높이 및 신관 2층 대욕장 접근 가능 여부 확인'
         ],
         visualSpecs: [
-          '건물 입구부터 엘리베이터 홀까지 점자블록 및 층별 촉각 안내도 설치',
-          '전시 패널 글자 크기 및 조명 밝기 양호 (일부 원화 보호 구역 조도 주의)'
+          '호텔 로비·엘리베이터 점자 버튼 및 음성 안내 작동 여부',
+          '객실 내 카드키 투입구, 조명 스위치, 에어컨 리모컨 촉각 식별성 점검',
+          '프런트 낮은 카운터 유무 확인'
         ],
         cautions: [
-          '⚠️ 운영시간이 11:00~19:00(최종 입장 18:30)이므로 17:00 정각에 바로 입장해야 여유 있게 조사 가능',
-          '18:00~19:30 저녁식사 식당 선정 시 고쿠라역 아뮤플라자 또는 1층 평탄 출입 식당 우선 고려'
+          '⚠️ 배리어프리룸 배정 여부와 욕실 문턱·회전공간을 체크인 직후 실측합니다',
+          '고쿠라역→호텔 좌표는 현장 도착 시 재확인 필요'
         ],
         checklist: [
-          '보행데크 직결 출입구 및 엘리베이터 대기 시간 체크',
-          '5·6층 다목적 화장실 내부 설비 및 열람실 책상 높이 확인',
-          '19:30~20:00 호텔 로비/객실에서 2일차 평가 및 3일차 일정 공유'
+          '객실 출입문 폭 및 욕실 입구 문턱(cm) 실측',
+          '휠체어 객실 내 회전 가능 공간 및 침대 높이 확인',
+          '19:30 이후 2일차 오늘 검수 및 대기 0건 확인'
         ],
         // 현장 장벽 기록: { type: '대기'|'단차'|'경사'|'안내', label: '...', waitMin: 15, note: '...' }
         barriers: []
@@ -952,9 +966,10 @@
       // --- DAY 3: 12/22 (화) ---
       {
         id: 12,
+        placeId: 'P12',
         day: 'DAY3',
         dayColor: '#a855f7',
-        time: '10:00 ~ 12:00',
+        time: '09:30 ~ 12:00',
         name: '고쿠라성 & 고쿠라성 정원',
         jpName: '小倉城・小倉城庭園 (Kokura Castle)',
         category: '역사유적·정원',
@@ -962,93 +977,94 @@
         lng: 130.8743,
         nextTransport: '평탄 보행로 도보 이동 → 리버워크 기타큐슈 (약 6분)',
         tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
-        summary: '호텔 체크아웃 및 짐 보관 후 도보 이동. 리뉴얼을 통해 천수각 내부에 엘리베이터가 설치된 일본 대표 배리어프리 성곽 사례 조사.',
+        summary: '호텔 체크아웃 및 짐 보관 후 도보 이동. 천수각 승강 수단(EV/계단승강기), 휠체어 최고 도달 층수, 정원 단차·자갈길 조사.',
         wheelchairSpecs: [
-          '고쿠라성 천수각 내부 엘리베이터 완비로 1층~5층 전망층까지 휠체어 단독 이동 가능',
-          '성곽 진입 우회 완만 경사로 및 천수각 1층 다목적 화장실 구비',
-          '⚠️ 고쿠라성 정원(다이묘 저택)은 전통 자갈길·마사토 구간과 다다미(실내 휠체어 환승 필요) 구간 존재'
+          '천수각 내부 이동 수단(엘리베이터 vs 의자식 계단승강기) 현장 확정 및 최고 층수 확인',
+          '성곽 진입 경사로 및 천수각 1층 다목적 화장실·휠체어 대여 구비',
+          '⚠️ 고쿠라성 정원 전통 자갈길·마사토 구간과 정원 건물 단차 점검'
         ],
         visualSpecs: [
-          '천수각 내 전시 체험물(가마, 촉각 전시 모형, 음성 해설) 풍부하여 시각장애 체험 만족도 높음',
+          '천수각 내 전시 체험물(촉각 전시, 음성 해설) 확인',
           '성곽 외곽 해자 주변 및 정원 연못가 난간 없는 구간 보행 시 동행자 밀착 안내 필수'
         ],
         cautions: [
-          '호텔→고쿠라성 도보 이동 시 비장애인 15~20분, 휠체어 동행 시 25~30분 소요되므로 10:00 정각 출발 준수',
+          '장애인 우대는 기타큐슈 시민 한정으로 사전 안내됨 — 한국 등록증 인정 여부 현장 확인',
           '정원 자갈길 구간에서 수동휠체어 앞바퀴 빠짐 주의 및 보조 인력 지원'
         ],
         checklist: [
-          '천수각 진입 경사로 위치 안내 표지판 시인성 평가',
-          '천수각 엘리베이터 내부 크기 및 전망층 휠체어 시야 확인',
-          '고쿠라성 정원 실내 휠체어 대여 및 이동 가능 범위 기록'
+          '천수각 승강 수단(EV/계단승강기) 및 최고 층수 확정 기록',
+          '성 주변 자갈·경사각 실측',
+          '고쿠라성 정원 실내 접근 가능 범위 기록'
         ],
         // 현장 장벽 기록: { type: '대기'|'단차'|'경사'|'안내', label: '...', waitMin: 15, note: '...' }
         barriers: []
       },
       {
         id: 13,
+        placeId: 'P13',
         day: 'DAY3',
         dayColor: '#a855f7',
-        time: '12:00 ~ 15:30',
+        time: '12:10 ~ 15:30',
         name: '리버워크 기타큐슈',
         jpName: 'リバーウォーク北九州 (Riverwalk Kitakyushu)',
         category: '복합문화쇼핑몰·점심',
         lat: 33.8853,
         lng: 130.8768,
-        nextTransport: '호텔 짐 수령 후 JR 고쿠라역 이동 (도보 15분)',
+        nextTransport: '호텔 짐 수령 후 JR 고쿠라역 이동 (도보 10~15분)',
         tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
-        summary: '고쿠라성 바로 옆 대형 복합문화시설에서 점심식사 및 쇼핑몰·극장·문화공간의 선진 배리어프리 설계 조사.',
+        summary: '고쿠라성 바로 옆 대형 복합문화시설에서 점심식사 및 다목적 화장실 앞 촉지 안내도·입구 색 구분 등 선진 배리어프리 설계 조사.',
         wheelchairSpecs: [
           '전 층 대형 엘리베이터 다수 배치, 완만한 실내 경사로 및 단차 없는 넓은 통로 확보',
-          '각 층별 다목적 화장실(오스토메이트, 성인용 베드 구비 구역 포함) 완비',
-          '식당가 입구 문턱이 없고 테이블 이동이 용이한 매장 다수 입점'
+          '각 층별 다목적 화장실 설비 및 문폭 실측',
+          '식당가 입구 문턱 및 휠체어 착석 가능 좌석 확인'
         ],
         visualSpecs: [
-          '주요 출입구 및 엘리베이터 앞 점자블록, 촉각 층별 안내도 설치',
+          '다목적 화장실 입구 옆 내부 설비 촉지 안내도 및 입구 색 구분 현장 확인',
           '복합몰 내 오픈형 보이드(난간) 구조가 많으므로 흰지팡이 보행 시 내측 동선 유도'
         ],
         cautions: [
-          '⚠️ [시간 조정 권장] 귀국 여객선 발권·출국심사 마감을 고려해 리버워크 조사는 15:00경 마무리하고 15:30에는 고쿠라역으로 출발해야 안전함',
-          '점심식사 시간(12:10~13:30) 피크타임 휠체어 좌석 대기 시간 감안'
+          '⚠️ 귀국 여객선 발권(17:30 전) 마감을 고려해 15:30 전후 JR 고쿠라역 출발 준수',
+          '고쿠라성↔리버워크 연결 경로 경사각 실측'
         ],
         checklist: [
-          '리버워크 다목적 화장실 설비 수준(국내 시설과 비교 포인트) 기록',
-          '점심 식당 키오스크/메뉴판 시각장애 접근성 점검',
-          '15:00 조사 종료 후 아파 호텔에서 보관 캐리어 회수'
+          '리버워크 다목적 화장실 촉지 안내도 사진 촬영 및 설비 기록',
+          '휠체어 대여 여부 및 안내 데스크 위치 확인',
+          '15:30 니시테츠 인 고쿠라에서 보관 캐리어 회수'
         ],
         // 현장 장벽 기록: { type: '대기'|'단차'|'경사'|'안내', label: '...', waitMin: 15, note: '...' }
         barriers: []
       },
       {
         id: 14,
+        placeId: 'P16',
         day: 'DAY3',
         dayColor: '#a855f7',
-        time: '15:30 ~ 21:00',
+        time: '16:00 ~ 21:00',
         name: 'JR 고쿠라역 → 시모노세키 귀국 승선',
         jpName: 'JR小倉駅 → 下関港国際ターミナル (帰国便)',
         category: '철도이동·귀국승선',
         lat: 33.9502,
         lng: 130.9222,
-        nextTransport: '부관훼리 귀국 항해 → 부산항 (익일 07:30 하선)',
+        nextTransport: '부관훼리 귀국 항해 → 부산항 (익일 07:10 하선)',
         tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
-        summary: 'JR 재래선으로 고쿠라역에서 시모노세키역까지 이동 후 터미널 발권·출국심사·승선 및 선내 종합 평가회의 진행.',
+        summary: 'JR 고쿠라역 3층 종합관광안내소(BF 지도 수령) 확인 후 JR 재래선으로 시모노세키 이동, 발권·출국심사·귀국선 승선.',
         wheelchairSpecs: [
           'JR 고쿠라역 개찰구 역무원에게 하차역(시모노세키역) 경사로 설치 사전 요청 필수',
           '시모노세키역 하차 후 엘리베이터 및 연결 보행데크를 통해 국제여객터미널까지 단차 없이 이동',
           '귀국편 선내 승선 브리지 경사각(출국편과 조위 차이 비교) 실측'
         ],
         visualSpecs: [
-          '고쿠라역·시모노세키역 환승 통로 점자블록 및 열차 출발 안내방송 청취',
-          '터미널 출국심사 및 면세점 구역 보행 안전 확인'
+          'JR 고쿠라역 3층 종합관광안내소 필담 대응 및 역 배리어프리 설비 지도 수령',
+          '터미널 출국심사 및 승선 대기 장소 보행 안전 확인'
         ],
         cautions: [
-          '⚠️ 기획안 내 "지하철 30분" 표기는 오기이며, 실제는 **JR 재래선(산요본선)** 구간임',
-          '17:00 탑승권 발권 마감 전 터미널 도착을 위해 늦어도 15:30~15:40 고쿠라역 열차 탑승 필수',
-          '20:00~21:00 선내 휴게공간에서 3박 4일 무장애 이동경로 종합 평가회의 진행'
+          '17:30 전 발권 마감을 위해 16:00 고쿠라역 열차 탑승 권장 (경사판 대기 10~15분 반영)',
+          '출국편과 다른 선박(하마유/성희)일 경우 귀국편 선실·EV 별도 기록'
         ],
         checklist: [
-          '고쿠라역→시모노세키역 JR 경사로 지원 소요시간 실측',
+          '고쿠라역 3층 BF 설비 지도 수령 및 사진 기록',
           '출국편 대비 귀국편 보딩브리지 경사 변화 비교 기록',
-          '20:00 종합 평가회의 핵심 개선안 및 우수사례 도출'
+          '20:00 종합 평가 및 오늘 검수 대기 0건 확인'
         ],
         // 현장 장벽 기록: { type: '대기'|'단차'|'경사'|'안내', label: '...', waitMin: 15, note: '...' }
         barriers: []
@@ -1057,9 +1073,10 @@
       // --- DAY 4: 12/23 (수) ---
       {
         id: 15,
+        placeId: 'P18',
         day: 'DAY4',
         dayColor: '#F5471C',
-        time: '07:30 ~ 13:00',
+        time: '07:10 ~ 13:00',
         name: '부산국제여객터미널 입국 → 광주 복귀',
         jpName: '釜山港入国 → 光州障害者リハビリ協会 帰着',
         category: '입국심사·최종복귀',
@@ -1067,7 +1084,7 @@
         lng: 129.0493,
         nextTransport: 'KTX / 협회차량 복귀 이동 (점심 포함) → 13:00 광주 마무리',
         tags: ['WHEELCHAIR', 'VISUAL', 'CAUTION'],
-        summary: '06:00 기상 및 선내 조식 후 07:30 부산항 하선·입국심사, 부산→광주 복귀 이동 및 13:00 최종 해단.',
+        summary: '07:10 부산항 하선·입국심사, 부산→광주 복귀 이동 및 13:00 최종 해단.',
         wheelchairSpecs: [
           '부산항 하선 보딩브리지 및 입국심사장·세관 구역 휠체어 동선 확인',
           '터미널→부산역 공중보행데크 또는 터미널 1층 승하차장(협회차량 탑승) 무장애 동선 점검',
@@ -1079,12 +1096,12 @@
         ],
         cautions: [
           '08:30~13:00 부산→광주 복귀 이동 시 KTX 환승 조와 협회차량 조의 도착 시각 조율 필수',
-          '귀국 직후 12월 4~5주 내일팀·협회 공동 무장애 가이드북 및 QR 웹 코스 맵 제작 일정 확정'
+          '귀국 직후 12/27 리플릿 자동 조판 검수 및 12/31 최종 PDF·PNG 확정'
         ],
         checklist: [
           '참가자 전원 및 휠체어·보조기기 무사 귀국 확인',
-          '4일간 수집된 현장 사진·실측 데이터·조사표 클라우드 통합 업로드',
-          '가이드북 및 웹 무장애 맵 편집 담당자 배정 완료'
+          '/survey/ 모든 기기 대기 0건 최종 확인',
+          '/guidebook/ 자동 조판 데이터 검토 착수'
         ],
         // 현장 장벽 기록: { type: '대기'|'단차'|'경사'|'안내', label: '...', waitMin: 15, note: '...' }
         barriers: []
@@ -1388,7 +1405,7 @@
         jpIds: [6, 7, 11, 12, 13],
         type: 'JP_ONLY',
         krLabel: null,
-        jpLabel: '유메타워 · 카이쿄칸 · 만화박물관 · 고쿠라성 · 리버워크',
+        jpLabel: '카이쿄칸 · 모지코 · 유메타워 · 고쿠라성 · 리버워크',
         photoAngles: ['entrance', 'ramp', 'toilet', 'braille'],
         arcFromId: null,
         arcToId: null,
@@ -1402,7 +1419,7 @@
         jpIds: [10],
         type: 'JP_ONLY',
         krLabel: null,
-        jpLabel: '아파 호텔 고쿠라 에키마에 (유니버설룸)',
+        jpLabel: '니시테츠 인 고쿠라 (배리어프리 트윈룸)',
         photoAngles: ['entrance', 'toilet', 'braille'],
         arcFromId: null,
         arcToId: null,
@@ -3026,6 +3043,50 @@
       });
     }
 
+    function updateSurveyProgressBadge(placeId) {
+      const el = document.getElementById(`surveyLinkStatus-${placeId}`);
+      if (!el || !('indexedDB' in window)) return;
+      try {
+        const req = indexedDB.open('bf2026_survey_db');
+        req.onupgradeneeded = (ev) => { ev.target.transaction.abort(); };
+        req.onerror = () => {};
+        req.onsuccess = () => {
+          const idb = req.result;
+          if (!idb.objectStoreNames.contains('cache')) { idb.close(); return; }
+          const tx = idb.transaction('cache', 'readonly');
+          const store = tx.objectStore('cache');
+          let localRec = {};
+          let bundle = null;
+          let seed = null;
+          store.get('local_records').onsuccess = (e) => { if (e.target.result) localRec = e.target.result.value || {}; };
+          store.get('bundle').onsuccess = (e) => { if (e.target.result) bundle = e.target.result.value || null; };
+          store.get('seed').onsuccess = (e) => { if (e.target.result) seed = e.target.result.value || null; };
+          tx.oncomplete = () => {
+            idb.close();
+            const places = (bundle && bundle.places) || (seed && seed.places) || [];
+            const items = (bundle && bundle.items) || (seed && seed.items) || [];
+            const p = places.find((x) => x.place_id === placeId);
+            if (!p) return;
+            const reqItems = items.filter((it) => it.required && Array.isArray(it.place_types) && (it.place_types.includes(p.type) || it.place_types.includes(placeId)));
+            if (!reqItems.length) return;
+            const srvMap = (bundle && bundle.records && bundle.records[placeId]) || {};
+            const locMap = localRec[placeId] || {};
+            const done = reqItems.filter((it) => {
+              const r = locMap[it.item_id] || srvMap[it.item_id];
+              return r && r.value !== '' && r.value !== null && r.value !== undefined && (!Array.isArray(r.value) || r.value.length > 0);
+            }).length;
+            const targetEl = document.getElementById(`surveyLinkStatus-${placeId}`);
+            if (targetEl) {
+              targetEl.textContent = `필수 ${done}/${reqItems.length}`;
+              if (done === reqItems.length) {
+                targetEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-white';
+              }
+            }
+          };
+        };
+      } catch (_e) {}
+    }
+
     function openDetailDrawer(wp) {
       const compareDrawer = document.getElementById('compareDrawer');
       if (compareDrawer) compareDrawer.classList.add('hidden');
@@ -3055,6 +3116,7 @@
 
       renderDrawerSpecsTab(wp);
       renderDrawerGoogleTab(wp);
+      if (wp.placeId) updateSurveyProgressBadge(wp.placeId);
 
       const visibleList = getFilteredWaypoints();
       const idx = visibleList.findIndex((w) => w.id === wp.id);
@@ -3090,6 +3152,17 @@
       const nextTiming = getLegTiming(getLeg(wp, nextWp));
 
       container.innerHTML = `
+        ${wp.placeId ? `
+        <div class="p-3 rounded-xl bg-slate-900 text-white space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold text-[#d1fa0b]">현장조사 · 리플릿 연동 (${escapeHTML(wp.placeId)})</span>
+            <span id="surveyLinkStatus-${escapeHTML(wp.placeId)}" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-200">조사 준비</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <a href="./survey/#place=${escapeHTML(wp.placeId)}" class="py-1.5 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold text-center transition">📋 현장조사 입력</a>
+            <a href="./guidebook/?view=read#${escapeHTML(wp.placeId)}" class="py-1.5 px-2.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold text-center transition">📖 리플릿 보기</a>
+          </div>
+        </div>` : ''}
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
           <p class="text-xs text-slate-700 leading-relaxed font-medium">${escapeHTML(wp.summary)}</p>
           <div class="pt-1.5 border-t border-slate-200/70 flex items-center gap-1.5 text-[11px] font-bold text-blue-700">
@@ -4262,8 +4335,8 @@
       const returnIds = [13, 14, 15];
       const shortLabels = {
         1: '협회', 2: '송정역', 3: '부산역', 4: '부산항', 5: '시모노',
-        6: '유메', 7: '수족관', 8: '관문선', 9: '모지코', 10: '아파',
-        11: '만화관', 12: '고쿠라성', 13: '리버워크', 14: '고쿠라역', 15: '귀국'
+        6: '카이쿄칸', 7: '점심', 8: '연락선', 9: '모지코', 10: '유메타워',
+        11: '니시테츠', 12: '고쿠라성', 13: '리버워크', 14: '고쿠라역', 15: '귀국'
       };
 
       const outboundWps = outboundIds.map((id) => WAYPOINTS.find((w) => w.id === id)).filter(Boolean);

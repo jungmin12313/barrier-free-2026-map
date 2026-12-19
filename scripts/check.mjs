@@ -41,17 +41,28 @@ const trackedFilesToCheck = [
   '.github/workflows/deploy.yml',
   '.env.example',
   'README.md',
-  'package.json'
+  'package.json',
+  'apps-script/Code.gs',
+  'src/survey/config.js',
+  'src/survey/app.js',
+  'src/survey/sw.js',
+  'src/survey/index.html',
+  'src/guidebook/app.js',
+  'src/guidebook/index.html'
 ];
 const apiKeyLeakRegex = /AIza[0-9A-Za-z\-_]{35}/;
 
 for (const relPath of trackedFilesToCheck) {
   const fullPath = path.join(rootDir, relPath);
-  assert(fs.existsSync(fullPath), `Missing expected file: ${relPath}`);
-  if (fs.existsSync(fullPath)) {
-    const content = fs.readFileSync(fullPath, 'utf8');
-    assert(!apiKeyLeakRegex.test(content), `Potential plaintext Google Maps API key detected in ${relPath}`);
+  if (!fs.existsSync(fullPath)) {
+    if (relPath.startsWith('src/survey/') || relPath.startsWith('src/guidebook/') || relPath.startsWith('apps-script/')) {
+      continue;
+    }
+    assert(false, `Missing expected file: ${relPath}`);
+    continue;
   }
+  const content = fs.readFileSync(fullPath, 'utf8');
+  assert(!apiKeyLeakRegex.test(content), `Potential plaintext Google Maps API key detected in ${relPath}`);
 }
 
 // 2. Verify src/index.html requirements
@@ -97,6 +108,70 @@ if (fs.existsSync(distHtmlPath)) {
   validateInlineScripts(distHtmlPath, 'dist/index.html');
 }
 
+// 4. Validate survey seed JSONs, manifest, and survey/guidebook JS syntax
+function validateJsFile(relPath) {
+  const fullPath = path.join(rootDir, relPath);
+  if (!fs.existsSync(fullPath)) return false;
+  const code = fs.readFileSync(fullPath, 'utf8');
+  try {
+    new vm.Script(code, { filename: relPath });
+  } catch (err) {
+    errors.push(`[${relPath}] JS syntax error: ${err.message}`);
+  }
+  return true;
+}
+
+function validateJsonFile(relPath) {
+  const fullPath = path.join(rootDir, relPath);
+  if (!fs.existsSync(fullPath)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+  } catch (err) {
+    errors.push(`[${relPath}] JSON parse error: ${err.message}`);
+    return null;
+  }
+}
+
+const seedFiles = ['places.json', 'items.json', 'pre_research.json', 'segments.json', 'ja_cards.json'];
+for (const prefix of ['src/survey/seed', 'dist/survey/seed']) {
+  for (const f of seedFiles) {
+    const rel = `${prefix}/${f}`;
+    const full = path.join(rootDir, rel);
+    assert(fs.existsSync(full), `Missing seed JSON: ${rel}`);
+    const data = validateJsonFile(rel);
+    if (data !== null) {
+      if (f === 'places.json') assert(Array.isArray(data) && data.length === 18, `${rel} must contain 18 places`);
+      if (f === 'items.json') assert(Array.isArray(data) && data.length === 77, `${rel} must contain 77 items`);
+      if (f === 'ja_cards.json') assert(Array.isArray(data) && data.length === 6, `${rel} must contain 6 cards`);
+      if (f === 'segments.json') assert(Array.isArray(data) && data.length > 0, `${rel} must be a non-empty array`);
+      if (f === 'pre_research.json') assert(typeof data === 'object' && !Array.isArray(data) && Object.keys(data).length >= 18, `${rel} must contain >=18 place keys`);
+    }
+  }
+}
+
+for (const manifestRel of ['src/survey/manifest.webmanifest', 'dist/survey/manifest.webmanifest']) {
+  if (fs.existsSync(path.join(rootDir, manifestRel))) {
+    const m = validateJsonFile(manifestRel);
+    if (m) {
+      assert(m.display === 'standalone', `${manifestRel} display should be standalone`);
+      assert(m.start_url === './', `${manifestRel} start_url must be relative "./"`);
+    }
+  }
+}
+
+for (const jsRel of [
+  'src/survey/config.js',
+  'src/survey/app.js',
+  'src/survey/sw.js',
+  'src/guidebook/app.js',
+  'dist/survey/config.js',
+  'dist/survey/app.js',
+  'dist/survey/sw.js',
+  'dist/guidebook/app.js'
+]) {
+  validateJsFile(jsRel);
+}
+
 if (errors.length > 0) {
   console.error('[check] Verification failed:');
   for (const err of errors) {
@@ -105,4 +180,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('[check] All security, structural, waypoint (1..15), and JS syntax checks passed.');
+console.log('[check] All security, structural, waypoint (1..15), seed JSON, and JS syntax checks passed.');
