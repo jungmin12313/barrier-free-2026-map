@@ -65,7 +65,7 @@
 
   const FLAP_PLACES = [
     [1, 'P02', '부산항 국제여객터미널'],
-    [1, 'P03', '관부페리 (선내)'],
+    [1, 'P03', '부관훼리 (선내)'],
     [2, 'P04', '시모노세키항 국제터미널'],
     [2, 'P05', '카이쿄칸 수족관'],
     [2, 'P07', '가라토 → 모지코 연락선'],
@@ -583,18 +583,19 @@
   function getCardCopy(bundle, p) {
     const pre = (bundle.pre_research && bundle.pre_research[p.place_id]) || {};
     const facts = Array.isArray(pre.facts) ? pre.facts : [];
-    const checks = Array.isArray(pre.field_check) ? pre.field_check : [];
 
     const tipsRaw = String(getVal(bundle, p.place_id, 'tips') || '').trim();
+    const usedFactIdx = tipsRaw ? -1 : 0;
     const tips = tipsRaw
       ? tipsRaw.split(/\r?\n/).filter(Boolean).join(' · ')
-      : (facts[0] && facts[0].text ? facts[0].text : '현장 확인 예정');
+      : (facts[0] && facts[0].text ? facts[0].text : '현장 기록 예정');
 
     const cautionsRaw = String(getVal(bundle, p.place_id, 'cautions') || '').trim();
     const oneLineRaw = String(getVal(bundle, p.place_id, 'one_line') || '').trim();
+    const unusedFact = facts.find((f, idx) => idx !== usedFactIdx && f && f.text);
     const info = cautionsRaw
       ? cautionsRaw.split(/\r?\n/).filter(Boolean).join(' · ')
-      : (oneLineRaw || (facts[1] && facts[1].text) || checks[0] || '현장 확인 예정');
+      : (oneLineRaw || (unusedFact ? unusedFact.text : '현장 기록 예정'));
 
     const voice = getPlaceVoice(bundle, p.place_id);
     return { tips, info, voice };
@@ -727,10 +728,13 @@
     const meta = dayMeta[String(dayNum)];
     const places = (bundle.places || []).slice().sort((a, b) => (Number(a.day) - Number(b.day)) || (Number(a.seq) - Number(b.seq)));
     const stops = getDayStops(places, dayNum);
+    const miniOverrides = meta.mini_overrides || {};
     let n = 0;
     const cardsHtml = stops.map((s) => {
-      if (!(s.type === 'FOOD' || s.type === 'TRANSIT' || s.isMini)) n += 1;
-      return renderStopCard(bundle, s, n, pw, ph);
+      const ov = s.place_id && miniOverrides[s.place_id];
+      const item = ov ? Object.assign({}, s, ov) : s;
+      if (!(item.type === 'FOOD' || item.type === 'TRANSIT' || item.isMini)) n += 1;
+      return renderStopCard(bundle, item, n, pw, ph);
     }).join('');
 
     const tipsHtml = (meta.tipboxes || []).map(renderTipBox).join('');
@@ -766,7 +770,7 @@
     }).join('');
 
     const discData = [
-      ['관부페리', 'P03', '본인 + 동반 1명 운임 20% · 전화 예약만'],
+      ['부관훼리', 'P03', '본인 + 동반 1명 운임 20% · 전화 예약만'],
       ['카이쿄칸', 'P05', '수첩 제시 1,000엔(일반 2,500엔) · 개호자 1명 무료'],
       ['유메타워', 'P09', '수첩 제시 반액 380엔 · 개호인 1명 무료'],
       ['고쿠라성', 'P12', '장애인 우대는 기타큐슈 시민 한정 · 일반 요금']
@@ -963,7 +967,7 @@
     ].map((t) => `<div style="display:flex;gap:1.6mm;padding:.5mm 0"><b style="color:${OR}">·</b><span>${t}</span></div>`).join('');
 
     const dayCards = [
-      [1, '12.20', '부산항 · 관부페리'],
+      [1, '12.20', '부산항 · 부관훼리'],
       [2, '12.21', '시모노세키 · 모지코'],
       [3, '12.22', '고쿠라 · 귀국 배']
     ].map(([d, dt, t]) => `
