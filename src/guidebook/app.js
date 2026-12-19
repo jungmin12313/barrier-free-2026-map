@@ -445,9 +445,14 @@
     const webappUrl = (params.get('webapp') || (local && local.meta && local.meta.webapp_url_override) || CONFIG.WEBAPP_URL || '').trim();
 
     if (webappUrl) {
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 10000) : null;
       try {
         const sep = webappUrl.includes('?') ? '&' : '?';
-        const res = await fetch(`${webappUrl}${sep}action=bundle`, { redirect: 'follow' });
+        const res = await fetch(`${webappUrl}${sep}action=bundle`, {
+          redirect: 'follow',
+          signal: ctrl ? ctrl.signal : undefined
+        });
         if (res.ok) {
           const remote = await res.json();
           if (remote && Array.isArray(remote.places)) {
@@ -457,7 +462,9 @@
           }
         }
       } catch (_err) {
-        // Fallback to cache
+        // Fallback to cache or seed on timeout/network failure
+      } finally {
+        if (timer) clearTimeout(timer);
       }
       try {
         const cached = JSON.parse(localStorage.getItem(BUNDLE_CACHE_KEY) || 'null');
@@ -584,18 +591,19 @@
     const pre = (bundle.pre_research && bundle.pre_research[p.place_id]) || {};
     const facts = Array.isArray(pre.facts) ? pre.facts : [];
 
+    const normalizeFerry = (s) => String(s || '').replace(/관부페리/g, '부관훼리');
     const tipsRaw = String(getVal(bundle, p.place_id, 'tips') || '').trim();
     const usedFactIdx = tipsRaw ? -1 : 0;
     const tips = tipsRaw
       ? tipsRaw.split(/\r?\n/).filter(Boolean).join(' · ')
-      : (facts[0] && facts[0].text ? facts[0].text : '현장 기록 예정');
+      : (facts[0] && facts[0].text ? normalizeFerry(facts[0].text) : '현장 기록 예정');
 
     const cautionsRaw = String(getVal(bundle, p.place_id, 'cautions') || '').trim();
     const oneLineRaw = String(getVal(bundle, p.place_id, 'one_line') || '').trim();
     const unusedFact = facts.find((f, idx) => idx !== usedFactIdx && f && f.text);
     const info = cautionsRaw
       ? cautionsRaw.split(/\r?\n/).filter(Boolean).join(' · ')
-      : (oneLineRaw || (unusedFact ? unusedFact.text : '현장 기록 예정'));
+      : (oneLineRaw || (unusedFact ? normalizeFerry(unusedFact.text) : '현장 기록 예정'));
 
     const voice = getPlaceVoice(bundle, p.place_id);
     return { tips, info, voice };
