@@ -1008,10 +1008,11 @@
         </div>
 
         <div style="margin-top:3mm;display:grid;grid-template-columns:1fr 25mm;gap:3mm;align-items:center">
-          <div style="font-size:7.4pt;line-height:1.68">
-            <b style="font-size:9.2pt">긴급 연락처</b><br>
+          <div style="font-size:7.2pt;line-height:1.58">
+            <b style="font-size:9pt">긴급 연락처</b><br>
             <strong>일본 구급·소방</strong> 119　<strong>경찰</strong> 110<br>
-            <strong>주후쿠오카 대한민국 총영사관</strong><br>092-771-0461<br>
+            <strong>주후쿠오카 대한민국 총영사관</strong> 092-771-0461<br>
+            <strong>영사안전콜센터(24시간)</strong> +82-2-3210-0404<br>
             <strong>협회 인솔자</strong> 현장 배포본 기재
           </div>
           <div style="text-align:center;font-size:7pt;line-height:1.3">
@@ -1249,7 +1250,7 @@
 
         <section class="reader-section">
           <h2>긴급 연락처</h2>
-          <p><strong>일본 구급·소방:</strong> 119<br><strong>경찰:</strong> 110<br><strong>주후쿠오카 대한민국 총영사관:</strong> 092-771-0461</p>
+          <p><strong>일본 구급·소방:</strong> 119<br><strong>경찰:</strong> 110<br><strong>주후쿠오카 대한민국 총영사관:</strong> 092-771-0461<br><strong>영사안전콜센터(24시간):</strong> +82-2-3210-0404</p>
         </section>
       </main>
     `;

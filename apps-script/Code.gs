@@ -7,7 +7,7 @@
  * 팀 공용 입력 코드: 아래 TEAM_CODE_DEFAULT 를 바꾸거나 [프로젝트 설정 > 스크립트 속성] TEAM_CODE 로 지정.
  */
 
-const TEAM_CODE_DEFAULT = 'naeil2026';            // ← 배포 전에 반드시 바꾸기
+const TEAM_CODE_DEFAULT = 'CHANGE_ME_BEFORE_SETUP'; // ← 배포 전에 반드시 팀 전용 코드로 바꾸기
 const SEED_BASE = 'https://jungmin12313.github.io/barrier-free-2026-map/survey/seed/'; // 시드 JSON 위치
 
 const SHEETS = {
@@ -34,7 +34,12 @@ function setup() {
     }
   });
   const props = PropertiesService.getScriptProperties();
-  if (!props.getProperty('TEAM_CODE')) props.setProperty('TEAM_CODE', TEAM_CODE_DEFAULT);
+  if (!props.getProperty('TEAM_CODE')) {
+    if (TEAM_CODE_DEFAULT === 'CHANGE_ME_BEFORE_SETUP') {
+      throw new Error('TEAM_CODE_DEFAULT를 팀 전용 코드로 바꾼 뒤(또는 프로젝트 설정 > 스크립트 속성 TEAM_CODE 지정 후) setup()을 다시 실행하세요.');
+    }
+    props.setProperty('TEAM_CODE', TEAM_CODE_DEFAULT);
+  }
   if (!props.getProperty('PHOTO_FOLDER_ID')) {
     const folder = DriveApp.createFolder('무장애코스2026_현장사진');
     props.setProperty('PHOTO_FOLDER_ID', folder.getId());

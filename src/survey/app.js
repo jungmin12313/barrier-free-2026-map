@@ -1607,6 +1607,18 @@
   async function init() {
     // 1. Register Service Worker for offline PWA
     if ('serviceWorker' in navigator) {
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      let swReloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController || swReloading) return;
+        swReloading = true;
+        if (pendingFlushes.size > 0) {
+          showToast('새 버전이 준비되었습니다. 저장 후 다시 열면 반영됩니다.');
+          return;
+        }
+        showToast('새 버전이 적용되었습니다. 잠시 후 새로고침됩니다.');
+        setTimeout(() => window.location.reload(), 1200);
+      });
       navigator.serviceWorker.register('./sw.js').catch((err) => {
         console.warn('[survey] SW registration failed:', err);
       });

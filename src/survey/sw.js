@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bf2026-survey-v2-1';
+const CACHE_NAME = 'bf2026-survey-v2-2';
 const BUNDLE_CACHE_NAME = 'bf2026-survey-bundle-v1';
 
 const PRECACHE_URLS = [
