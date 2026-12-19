@@ -172,6 +172,26 @@ for (const jsRel of [
   validateJsFile(jsRel);
 }
 
+// 5. Validate guidebook v3 data JSONs and SVG map assets
+const mapAssets = ['day1_sea_route.svg', 'day2_kanmon.svg', 'day3_kokura.svg', 'back_tourmap.svg'];
+for (const prefix of ['src/guidebook', 'dist/guidebook']) {
+  for (const dataRel of ['data/day_meta.json', 'data/contacts.json']) {
+    const rel = `${prefix}/${dataRel}`;
+    assert(fs.existsSync(path.join(rootDir, rel)), `Missing guidebook data JSON: ${rel}`);
+    const parsed = validateJsonFile(rel);
+    if (parsed && dataRel === 'data/day_meta.json') {
+      assert(parsed['1'] && parsed['2'] && parsed['3'], `${rel} must define keys "1", "2", "3"`);
+    }
+    if (parsed && dataRel === 'data/contacts.json') {
+      assert(Array.isArray(parsed.qrs) && parsed.qrs.length === 2, `${rel} must define 2 QR entries`);
+    }
+  }
+  for (const m of mapAssets) {
+    const rel = `${prefix}/assets/maps/${m}`;
+    assert(fs.existsSync(path.join(rootDir, rel)), `Missing guidebook map SVG: ${rel}`);
+  }
+}
+
 if (errors.length > 0) {
   console.error('[check] Verification failed:');
   for (const err of errors) {

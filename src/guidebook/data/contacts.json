@@ -1,0 +1,24 @@
+{
+  "emergency": {
+    "fire_ambulance": "119",
+    "police": "110",
+    "consulate_name": "주후쿠오카 총영사관",
+    "consulate_phone": "092-771-0461",
+    "callcenter_name": "영사콜센터(24시간)",
+    "callcenter_phone": "+82-2-3210-0404",
+    "leader_label": "협회 인솔자",
+    "leader_phone": "○○○-○○○○-○○○○"
+  },
+  "qrs": [
+    {
+      "title": "내일맵",
+      "sub": "무장애 지도",
+      "url": "https://naeilmap.com"
+    },
+    {
+      "title": "주관",
+      "sub": "전남광주통합특별시\n장애인재활협회",
+      "url": "https://jhac.cafe24.com/welfarezone/"
+    }
+  ]
+}

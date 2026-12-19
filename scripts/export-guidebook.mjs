@@ -91,13 +91,18 @@ async function tryPlaywrightExport(url) {
     const page = await context.newPage();
     await page.goto(url, { waitUntil: 'networkidle' });
     await page.waitForSelector('.sheet', { timeout: 15000 });
-    await page.evaluate(() => document.fonts && document.fonts.ready);
+    await page.evaluate(async () => {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      await Promise.all(Array.from(document.images).map((img) => (
+        img.complete ? Promise.resolve() : new Promise((r) => { img.onload = r; img.onerror = r; })
+      )));
+    });
     await page.waitForTimeout(300);
 
-    const sheets = await page.locator('.sheet').all();
-    if (sheets.length < 2) throw new Error(`Expected 2 .sheet elements, found ${sheets.length}`);
-    await sheets[0].screenshot({ path: path.join(exportDir, 'leaflet_outside.png') });
-    await sheets[1].screenshot({ path: path.join(exportDir, 'leaflet_inside.png') });
+    const outSheet = page.locator('.sheet[data-side="outside"]');
+    const inSheet = page.locator('.sheet[data-side="inside"]');
+    await outSheet.screenshot({ path: path.join(exportDir, 'leaflet_outside.png') });
+    await inSheet.screenshot({ path: path.join(exportDir, 'leaflet_inside.png') });
     await page.pdf({
       path: path.join(exportDir, 'leaflet_A3_duplex.pdf'),
       width: '420mm',
@@ -203,21 +208,27 @@ async function cdpExport(url) {
       await new Promise((r) => setTimeout(r, 200));
     }
     await send('Runtime.evaluate', {
-      expression: 'Promise.all([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 500))])',
+      expression: 'Promise.all([document.fonts ? document.fonts.ready : Promise.resolve(), ...Array.from(document.images).map(img => img.complete ? Promise.resolve() : new Promise(r => { img.onload = r; img.onerror = r; })), new Promise(r => setTimeout(r, 500))])',
       awaitPromise: true
     });
 
-    // Measure exact sheet bounding rects in document coordinates
+    // Log per-panel overflow check (mm beyond 297mm)
+    const ovRes = await send('Runtime.evaluate', {
+      expression: 'Array.from(document.querySelectorAll(".pnl")).map((p, idx) => { const r = p.getBoundingClientRect(); let mx = r.top; p.querySelectorAll("*").forEach(e => { const b = e.getBoundingClientRect(); if (b.height > 0 && b.width > 0 && getComputedStyle(e).position !== "absolute") mx = Math.max(mx, b.bottom); }); return { idx: idx + 1, overflowMM: Math.round(((mx - r.bottom) * 25.4) / 96 * 10) / 10 }; })',
+      returnByValue: true
+    });
+    console.log('[export] Panel overflow check (mm):', JSON.stringify(ovRes.result.value));
+
+    // Measure exact sheet bounding rects mapped by data-side
     const rectRes = await send('Runtime.evaluate', {
-      expression: 'Array.from(document.querySelectorAll(".sheet")).map(el => { const r = el.getBoundingClientRect(); return { x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height }; })',
+      expression: 'Array.from(document.querySelectorAll(".sheet")).map(el => { const r = el.getBoundingClientRect(); return { side: el.getAttribute("data-side") || "", x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height }; })',
       returnByValue: true
     });
     const rects = rectRes.result.value || [];
     if (rects.length < 2) throw new Error(`Expected 2 .sheet elements, got ${rects.length}`);
 
-    const files = ['leaflet_outside.png', 'leaflet_inside.png'];
-    for (let i = 0; i < 2; i++) {
-      const r = rects[i];
+    for (const r of rects) {
+      const outName = r.side === 'outside' ? 'leaflet_outside.png' : 'leaflet_inside.png';
       const shot = await send('Page.captureScreenshot', {
         format: 'png',
         captureBeyondViewport: true,
@@ -229,7 +240,7 @@ async function cdpExport(url) {
           scale: 1
         }
       });
-      fs.writeFileSync(path.join(exportDir, files[i]), Buffer.from(shot.data, 'base64'));
+      fs.writeFileSync(path.join(exportDir, outName), Buffer.from(shot.data, 'base64'));
     }
 
     const pdfRes = await send('Page.printToPDF', {
