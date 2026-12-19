@@ -446,7 +446,7 @@
 
     if (webappUrl) {
       const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
-      const timer = ctrl ? setTimeout(() => ctrl.abort(), 10000) : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
       try {
         const sep = webappUrl.includes('?') ? '&' : '?';
         const res = await fetch(`${webappUrl}${sep}action=bundle`, {
@@ -1074,26 +1074,51 @@
     const em = (meta.contacts && meta.contacts.emergency) || {};
 
     const placeSection = (day, title) => {
-      const list = places.filter((p) => Number(p.day) === day);
+      const rawList = day === 4 ? places.filter((p) => Number(p.day) === 4) : getDayStops(places, day);
+      const dayMetaObj = (meta.dayMeta && meta.dayMeta[String(day)]) || {};
+      const miniOverrides = dayMetaObj.mini_overrides || {};
+      const list = rawList.map((s) => {
+        const ov = s.place_id && miniOverrides[s.place_id];
+        return ov ? Object.assign({}, s, ov) : s;
+      });
       if (!list.length) return '';
+      const norm = (s) => String(s || '').replace(/관부페리/g, '부관훼리');
       return `
         <section class="reader-section">
           <h2 style="color:${NAVY}">${title}</h2>
           ${list.map((p) => {
+            const pName = norm(p.name);
+            if (p.isMini || p.type === 'FOOD' || p.type === 'TRANSIT') {
+              const desc = norm(p.memo || p.name_ja || '');
+              const speechMini = `${pName}. ${p.time || ''}. ${desc}`;
+              return `
+                <article class="reader-place" ${p.place_id ? `id="${esc(p.place_id)}"` : ''}>
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                    <div>
+                      <div style="font-size:0.85em;font-weight:800;color:${OR}">${esc(p.time || '')}</div>
+                      <h3 style="margin:2px 0;">${esc(pName)}</h3>
+                      ${desc ? `<p style="margin:4px 0;color:#334155">${esc(desc)}</p>` : ''}
+                    </div>
+                    <button type="button" class="reader-btn" data-speak="${esc(speechMini)}" aria-label="${esc(pName)} 읽어주기">🔊 듣기</button>
+                  </div>
+                  ${p.place_id ? `<div style="margin-top:6px"><a href="../survey/#place=${esc(p.place_id)}" style="font-size:0.85em;font-weight:800;color:${NAVY}">이 장소 현장조사 열기 →</a></div>` : ''}
+                </article>
+              `;
+            }
             const { tips, info, voice } = getCardCopy(bundle, p);
             const step = getVal(bundle, p.place_id, 'entry_step_cm');
             const slope = getVal(bundle, p.place_id, 'max_slope_deg');
             const door = getVal(bundle, p.place_id, 'entry_door_width_cm');
             const iconSummary = IKEY.map(([k, , lbl]) => `${lbl}: ${statusText[resolveIconStatus(bundle, p.place_id, k)]}`).join(', ');
-            const speech = `${p.name}. ${p.time || ''}. 이렇게 하면 편해요: ${tips}. 알아두면 좋아요: ${info}. ${iconSummary}.`;
+            const speech = `${pName}. ${p.time || ''}. 이렇게 하면 편해요: ${tips}. 알아두면 좋아요: ${info}. ${iconSummary}.`;
             return `
               <article class="reader-place" id="${esc(p.place_id)}">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
                   <div>
                     <div style="font-size:0.85em;font-weight:800;color:${OR}">${esc(p.time || '')}</div>
-                    <h3 style="margin:2px 0;">${esc(p.name)} ${p.name_ja ? `<span class="ja" style="font-size:0.8em;color:#64748b">(${esc(p.name_ja)})</span>` : ''}</h3>
+                    <h3 style="margin:2px 0;">${esc(pName)} ${p.name_ja ? `<span class="ja" style="font-size:0.8em;color:#64748b">(${esc(p.name_ja)})</span>` : ''}</h3>
                   </div>
-                  <button type="button" class="reader-btn" data-speak="${esc(speech)}" aria-label="${esc(p.name)} 읽어주기">🔊 듣기</button>
+                  <button type="button" class="reader-btn" data-speak="${esc(speech)}" aria-label="${esc(pName)} 읽어주기">🔊 듣기</button>
                 </div>
                 <p style="margin:6px 0"><strong>✔ 이렇게 하면 편해요:</strong> ${esc(tips)}</p>
                 <p style="margin:6px 0"><strong>ⓘ 알아두면 좋아요:</strong> ${esc(info)}</p>
