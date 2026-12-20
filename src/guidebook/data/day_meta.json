@@ -1,19 +1,27 @@
 {
   "1": {
+    "badge": "DAY 1",
+    "bigNum": "1",
     "title": "부산에서 배 타고, 자고 나면 일본",
     "mapFile": "day1_sea_route.svg",
     "mapTitle": "부산 → 시모노세키 · 바닷길",
-    "mapHeightMM": 74,
+    "startLabel": "START",
     "goal": "시모노세키항 도착 → DAY 2",
-    "legs": {
-      "P02": {
-        "mode": "ship",
-        "label": "부관훼리 · 약 12시간",
-        "stage": "부산항 국제여객터미널 → 출국심사 → 부관훼리 승선 → 시모노세키 입국심사",
-        "photoPlaceId": "P03",
-        "segmentGroupId": "SEG02"
-      }
+    "stops": ["P02", "P03"],
+    "stopNotes": {
+      "P02": "여행사 미팅 · 탑승권 수령",
+      "P03": "배에서 하룻밤"
     },
+    "stopTitles": {
+      "P02": "부산항 국제여객터미널",
+      "P03": "부관훼리 승선"
+    },
+    "moves": {
+      "P02": { "mode": "walk", "label": "출국심사" }
+    },
+    "routeLegend": [
+      { "type": "ferry", "label": "배 (부관훼리)" }
+    ],
     "tipboxes": [
       {
         "title": "부관훼리, 휠체어로 타려면",
@@ -35,64 +43,72 @@
     ]
   },
   "2": {
-    "title": "해협 건너 모지코까지, 바닷길 산책",
+    "badge": "DAY 2",
+    "bigNum": "2",
+    "title": "해협 건너 모지코·고쿠라까지",
     "mapFile": "day2_kanmon.svg",
-    "mapTitle": "간몬해협 · 오늘의 길",
-    "mapHeightMM": 45,
-    "goal": "고쿠라 숙소 체크인 → DAY 3",
-    "mini_overrides": {
-      "P10": {
-        "name": "JR 시모노세키 → 고쿠라",
-        "memo": "출발 10~15분 전 개찰구에서 경사판 요청"
-      }
+    "mapTitle": "시모노세키 · 모지코 + 고쿠라 인셋",
+    "startLabel": "START · 하선 · 입국심사",
+    "goal": "숙소 복귀 · 휴식 → DAY 3–4",
+    "stops": ["P04", "P09", "P05", "P08", "P11", "P19"],
+    "stopNotes": {
+      "P05": "관내 식당에서 점심",
+      "P08": "바나나맨 사진 · 선택",
+      "P19": "아루아루City 5~6층"
     },
-    "legs": {
-      "P04": {
-        "mode": "walk",
-        "label": "도보 이동",
-        "stage": "시모노세키항 입국 → 카이쿄칸",
-        "photoPlaceId": "P04",
-        "segmentGroupId": "SEG03"
-      },
-      "P07": {
-        "mode": "ship",
-        "label": "연락선 5분",
-        "stage": "가라토 잔교 → 모지코항",
-        "photoPlaceId": "P07",
-        "segmentGroupId": "SEG04"
-      },
-      "P08": {
-        "mode": "ship",
-        "label": "연락선 5분 · 돌아옴",
-        "stage": "모지코 → 가라토 → 유메타워",
-        "photoPlaceId": "P08",
-        "segmentGroupId": "SEG04"
-      }
+    "stopTitles": {
+      "P04": "시모노세키항 국제터미널",
+      "P09": "카이쿄 유메타워",
+      "P05": "카이쿄칸 수족관",
+      "P08": "모지코 레트로",
+      "P11": "니시테츠 인 고쿠라",
+      "P19": "기타큐슈 만화박물관"
     },
+    "moves": {
+      "P04": { "mode": "walk", "label": "도보 10분" },
+      "P09": { "mode": "walk", "label": "도보 20분" },
+      "P05": { "mode": "ship", "label": "가라토 잔교 도보 · 연락선 5분" },
+      "P08": { "mode": "train", "label": "JR 모지코 → 고쿠라 약 15분" },
+      "P11": { "mode": "walk", "label": "도보 약 8분" }
+    },
+    "routeLegend": [
+      { "type": "walk", "label": "도보" },
+      { "type": "ferry", "label": "연락선" },
+      { "type": "jr", "label": "JR" }
+    ],
     "tipboxes": []
   },
   "3": {
+    "badge": "DAY 3–4",
+    "bigNum": "3–4",
     "title": "고쿠라성 한 바퀴, 그리고 집으로",
     "mapFile": "day3_kokura.svg",
     "mapTitle": "고쿠라 · 오늘의 길",
-    "mapHeightMM": 59,
-    "goal": "부산항 도착 → 광주 복귀",
-    "legs": {
-      "P12": {
-        "mode": "walk",
-        "label": "도보 약 5분",
-        "stage": "고쿠라성·정원 → 리버워크 기타큐슈",
-        "photoPlaceId": "P12",
-        "segmentGroupId": ""
-      },
-      "P16": {
-        "mode": "ship",
-        "label": "부관훼리 · 약 12시간",
-        "stage": "시모노세키항 출국심사 → 부관훼리 승선 → 부산항 입국",
-        "photoPlaceId": "P16",
-        "segmentGroupId": "SEG07"
-      }
+    "startLabel": "START · 니시테츠 인 고쿠라 출발",
+    "startMove": { "mode": "walk", "label": "도보 약 17분" },
+    "goal": "GOAL · 광주 복귀",
+    "stops": ["P12", "P13", "P16", "P18"],
+    "stopNotes": {
+      "P13": "관내에서 점심",
+      "P16": "발권 · 출국심사",
+      "P18": "다음 날 아침"
     },
+    "stopTitles": {
+      "P12": "고쿠라성 · 정원",
+      "P13": "리버워크 기타큐슈",
+      "P16": "시모노세키항 국제터미널",
+      "P18": "부산항 도착 · 입국심사"
+    },
+    "moves": {
+      "P12": { "mode": "walk", "label": "도보 6분" },
+      "P13": { "mode": "train", "label": "도보 약 13분 · 숙소 짐 찾기 · JR 약 15분" },
+      "P16": { "mode": "ship", "label": "부관훼리 · 배에서 하룻밤" }
+    },
+    "routeLegend": [
+      { "type": "walk_out", "label": "갈 때" },
+      { "type": "walk_ret", "label": "올 때" },
+      { "type": "jr", "label": "JR" }
+    ],
     "tipboxes": [
       {
         "title": "귀국편 체크",

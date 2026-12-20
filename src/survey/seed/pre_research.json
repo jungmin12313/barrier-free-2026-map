@@ -485,5 +485,38 @@
    "하선→입국심사 동선",
    "입국 후 차량·KTX 승차 위치까지 경로"
   ]
+ },
+ "P19": {
+  "icons": {
+   "step_free": "yes",
+   "elevator": "yes",
+   "toilet": "yes",
+   "tactile": "unknown",
+   "rental": "unknown",
+   "discount": "yes"
+  },
+  "facts": [
+   {
+    "text": "아루아루City 5~6층 위치, 관내 동일 층 단차 없음 및 장애인 대응 엘리베이터로 층간 이동",
+    "source_title": "기타큐슈시 만화박물관 공식",
+    "source_url": "https://www.ktqmm.jp/"
+   },
+   {
+    "text": "일본 장애인 수첩 제시 시 상설·기획전 무료 및 보호자 1명 무료(한국 등록증 현장 확인)",
+    "source_title": "기타큐슈시 만화박물관 이용 안내",
+    "source_url": "https://www.ktqmm.jp/"
+   },
+   {
+    "text": "아루아루City 건물 내 장애인 화장실 갖춤(층별 위치 현장 확인)",
+    "source_title": "あるあるCity 공식 시설 안내",
+    "source_url": "https://aruarucity.com/"
+   }
+  ],
+  "field_check": [
+   "5~6층 엘리베이터 위치·내부 크기",
+   "층별 장애인 화장실 위치·문폭",
+   "한국 장애인등록증 할인 적용 여부",
+   "고쿠라역 북출구 연결 통로 경사"
+  ]
  }
 }

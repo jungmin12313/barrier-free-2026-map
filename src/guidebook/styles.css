@@ -140,7 +140,7 @@ body {
 }
 
 .pnl-pad {
-  padding: 5.5mm 6.5mm 4.5mm;
+  padding: 4.5mm 6.5mm 3.5mm;
 }
 
 /* Bleed Mode (?bleed=1): +3mm each side -> 426x303mm */
@@ -170,12 +170,12 @@ body.bleed .sheet-outer .sheet {
   pointer-events: none;
 }
 
-/* v11: NO ellipsis / NO line-clamp anywhere */
-.v11-copy-line {
+/* v12: NO ellipsis / NO line-clamp anywhere */
+.v12-copy-line {
   display: flex;
-  gap: 1.2mm;
+  gap: 1mm;
   align-items: flex-start;
-  line-height: 1.24;
+  line-height: 1.22;
   overflow-wrap: break-word;
 }
 
@@ -203,77 +203,87 @@ body.bleed .sheet-outer .sheet {
 }
 
 .v10-photo svg.cam {
-  width: 5.5mm;
-  height: 5.5mm;
+  width: 5.8mm;
+  height: 5.8mm;
   opacity: 0.85;
   flex: none;
 }
 
-/* v11 Movement connector strip & segment photo */
-.v11-leg {
+/* v12: Unified inside map container (strictly identical WxH across DAY 1, 2, 3-4) */
+.v12-mapbox {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: 1.4mm;
-  margin: 0.6mm 0;
-  padding: 0.5mm 1.6mm;
-  background: #f8fafc;
-  border: 0.25mm solid #cbd5e1;
-  border-radius: 1.2mm;
-  font-size: 5.4pt;
-  color: #334155;
-}
-
-.v11-leg-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.9mm;
-  background: #fff3c4;
-  color: #1c3561;
-  border: 0.25mm solid #f08a00;
-  border-radius: 2mm;
-  padding: 0.25mm 1.4mm;
-  font-weight: 900;
-  white-space: nowrap;
-  flex: none;
-}
-
-.v11-leg-stage {
-  flex: 1;
-  line-height: 1.2;
-  color: #334155;
-  font-weight: 600;
-}
-
-.v11-seg-photo {
-  width: 14mm;
-  height: 8.5mm;
-  border-radius: 0.8mm;
+  width: 125mm;
+  height: 55mm;
+  margin-top: 1.4mm;
+  border-radius: 1.4mm;
   overflow: hidden;
-  border: 0.25mm dashed #94a3b8;
-  background: #e2e8f0;
+  border: 0.4mm solid #1c3561;
+  background: #cfe3f0;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 4.5pt;
-  font-weight: 700;
-  color: #475569;
-  text-align: center;
-  line-height: 1.1;
-  flex: none;
+  flex-direction: column;
 }
 
-.v11-seg-photo img {
+.v12-map-canvas {
+  position: relative;
+  width: 100%;
+  height: 44.5mm;
+  flex: none;
+  background: #cfe3f0;
+  overflow: hidden;
+}
+
+.v12-map-canvas img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
   display: block;
+  object-fit: contain;
+  background: #cfe3f0;
 }
 
-/* Map frames */
+.v12-map-legend {
+  height: 10.5mm;
+  flex: none;
+  background: #f8fafc;
+  border-top: 0.3mm solid #1c3561;
+  padding: 0.7mm 1.6mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.65mm;
+}
+
+.v12-map-legend-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5mm;
+  font-size: 4.9pt;
+  font-weight: 800;
+  color: #1c3561;
+  line-height: 1;
+}
+
+.v12-map-legend-icons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1mm;
+  font-size: 4.6pt;
+  font-weight: 700;
+  color: #334155;
+  line-height: 1;
+}
+
+.v12-map-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65mm;
+  white-space: nowrap;
+}
+
+/* Back cover tourmap box */
 .v10-mapbox {
   position: relative;
-  margin-top: 1.8mm;
   border-radius: 1.4mm;
   overflow: hidden;
   border: 0.4mm solid #1c3561;
@@ -294,24 +304,146 @@ body.bleed .sheet-outer .sheet {
   top: 0;
   background: #1c3561;
   color: #ffffff;
-  font-size: 6.2pt;
+  font-size: 5.9pt;
   font-weight: 900;
-  padding: 0.45mm 1.9mm;
+  padding: 0.4mm 1.8mm;
   border-radius: 0 0 1.2mm 0;
   z-index: 2;
 }
 
-/* Card separation divider */
-.v11-stop-card {
+/* v12 Timeline: thin 1.2mm spine, non-overlapping Navy circle + right-offset movement pill */
+.v12-timeline {
   position: relative;
-  margin: 0.45mm 0;
-  padding-bottom: 0.45mm;
-  border-bottom: 0.25mm dashed #cbd5e1;
+  padding-left: 8.6mm;
+  margin-top: 1.2mm;
 }
 
-.v11-stop-card:last-of-type {
-  border-bottom: none;
-  padding-bottom: 0;
+.v12-spine {
+  position: absolute;
+  left: 2.8mm;
+  top: 1.5mm;
+  bottom: 1.8mm;
+  width: 1.2mm;
+  background: #f08a00;
+  border-radius: 0.6mm;
+}
+
+.v12-num-circle {
+  position: absolute;
+  left: -8.4mm;
+  top: 0.25mm;
+  width: 6.4mm;
+  height: 6.4mm;
+  border-radius: 50%;
+  background: #1c3561;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 8.1pt;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 0.55mm #ffffff;
+  z-index: 3;
+}
+
+.v12-move-row {
+  position: relative;
+  margin: 0.55mm 0;
+  display: flex;
+  align-items: center;
+}
+
+.v12-move-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9mm;
+  background: #ffffff;
+  border: 0.32mm solid #f08a00;
+  border-radius: 999px;
+  padding: 0.28mm 1.8mm;
+  font-size: 5.0pt;
+  font-weight: 800;
+  color: #1c3561;
+  line-height: 1.15;
+}
+
+/* v12 Photo-first Card */
+.v12-stop-card {
+  position: relative;
+  margin: 0;
+}
+
+.v12-card-frame {
+  border: 0.38mm solid #1c3561;
+  border-radius: 1.2mm;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.v12-card-head {
+  background: #1c3561;
+  color: #ffffff;
+  padding: 0.35mm 1.6mm;
+  display: flex;
+  align-items: center;
+  gap: 1.2mm;
+  line-height: 1.15;
+}
+
+.v12-card-note {
+  margin-left: auto;
+  background: #fff3c4;
+  color: #1c3561;
+  font-size: 4.8pt;
+  font-weight: 900;
+  padding: 0.15mm 1.2mm;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.v12-card-stay {
+  background: #f08a00;
+  color: #ffffff;
+  font-size: 4.8pt;
+  font-weight: 900;
+  padding: 0.15mm 1.2mm;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.v12-card-body {
+  display: grid;
+  grid-template-columns: 62mm 1fr;
+  gap: 1.3mm;
+  padding: 0.6mm 1.1mm 0.6mm 0.6mm;
+  align-items: stretch;
+}
+
+.v12-card-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7mm;
+  min-width: 0;
+}
+
+.v12-card-icons-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65mm;
+  flex-wrap: nowrap;
+}
+
+.v12-card-meas {
+  background: #fff3c4;
+  border-radius: 0.7mm;
+  padding: 0.25mm 1mm;
+  font-size: 4.9pt;
+  color: #1d2026;
+  display: flex;
+  justify-content: space-between;
+  gap: 1mm;
+  white-space: nowrap;
 }
 
 /* Print mode (?mode=print or browser print) */
@@ -322,7 +454,6 @@ body.print-mode {
 body.print-mode .toolbar,
 body.print-mode .print-guide-bar,
 body.print-mode .cap,
-body.print-mode .seg-photo-empty,
 body.print-mode .voices-empty-box {
   display: none !important;
 }
@@ -353,7 +484,6 @@ body.print-mode.show-guides .fold {
   .toolbar,
   .print-guide-bar,
   .cap,
-  .seg-photo-empty,
   .voices-empty-box {
     display: none !important;
   }

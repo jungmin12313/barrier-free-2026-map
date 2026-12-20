@@ -220,36 +220,62 @@ async function cdpExport(url) {
     const overflows = ovRes.result.value || [];
     console.log('[export] Panel overflow check (mm):', JSON.stringify(overflows));
 
-    // Automated v11 acceptance checks (DOM text, CSS ellipsis, dates, banned terms, print-hidden placeholders)
+    // Automated v12 acceptance checks (DOM text, CSS ellipsis, dates, banned terms, unified map size, circle/pill overlap)
     const qaRes = await send('Runtime.evaluate', {
       expression: `(() => {
         const text = document.body.innerText || '';
         const ellipsisTextHits = (text.match(/…|\\.\\.\\./g) || []).length;
         const dateHits = text.match(/12\\.2[0-3]|12월|\\([일월화수목금토]\\)|\\d{1,2}\\.\\d{2}\\s+[일월화수목금토]/g) || [];
-        const bannedHits = text.match(/다목적\\s*화장실|간몬해협\\s*무장애\\s*코스|in KANMON|현장 인터뷰 기록 예정|관부페리/g) || [];
-        const segEmptyVisible = Array.from(document.querySelectorAll('.seg-photo-empty')).filter(el => getComputedStyle(el).display !== 'none').length;
+        const bannedHits = text.match(/2박\\s*3일|아파호텔|다목적\\s*화장실|간몬해협\\s*무장애\\s*코스|in KANMON|현장 인터뷰 기록 예정|관부페리/g) || [];
         const voicesEmptyVisible = Array.from(document.querySelectorAll('.voices-empty-box')).filter(el => getComputedStyle(el).display !== 'none').length;
+        const day2Panel = document.querySelectorAll('.sheet[data-side="inside"] .pnl')[1];
+        const hasMangaInDay2 = !!(day2Panel && day2Panel.innerText.includes('기타큐슈 만화박물관'));
         let cssEllipsisCount = 0;
         document.querySelectorAll('.pnl *').forEach(el => {
           const st = getComputedStyle(el);
           if (st.textOverflow === 'ellipsis' || (st.webkitLineClamp && st.webkitLineClamp !== 'none')) cssEllipsisCount++;
         });
-        return { ellipsisTextHits, cssEllipsisCount, dateHits, bannedHits, segEmptyVisible, voicesEmptyVisible };
+        // Unified inside mapbox dimensions (B5)
+        const mapBoxes = Array.from(document.querySelectorAll('.v12-mapbox')).map(el => {
+          const r = el.getBoundingClientRect();
+          return { w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10 };
+        });
+        const brokenImages = Array.from(document.images).filter(img => !img.complete || img.naturalWidth === 0).map(img => img.getAttribute('src'));
+        let mapSizeDiffPx = 0;
+        if (mapBoxes.length === 3) {
+          const ws = mapBoxes.map(b => b.w);
+          const hs = mapBoxes.map(b => b.h);
+          mapSizeDiffPx = Math.max(Math.max(...ws) - Math.min(...ws), Math.max(...hs) - Math.min(...hs));
+        }
+        // Check overlap between .v12-num-circle and .v12-move-pill (B3)
+        let circlePillOverlaps = 0;
+        const circles = Array.from(document.querySelectorAll('.v12-num-circle')).map(el => el.getBoundingClientRect());
+        const pills = Array.from(document.querySelectorAll('.v12-move-pill')).map(el => el.getBoundingClientRect());
+        for (const c of circles) {
+          for (const p of pills) {
+            if (c.right > p.left && c.left < p.right && c.bottom > p.top && c.top < p.bottom) circlePillOverlaps++;
+          }
+        }
+        return {
+          ellipsisTextHits, cssEllipsisCount, dateHits, bannedHits,
+          voicesEmptyVisible, hasMangaInDay2, mapBoxes, mapSizeDiffPx: Math.round(mapSizeDiffPx * 10) / 10,
+          circlePillOverlaps, brokenImages
+        };
       })()`,
       returnByValue: true
     });
     const qa = qaRes.result.value || {};
-    console.log('[export] v11 DOM QA:', JSON.stringify(qa));
+    console.log('[export] v12 DOM QA:', JSON.stringify(qa));
 
     // Check all 4 SVG map files for banned terms
     const svgDir = path.join(distDir, 'guidebook', 'assets', 'maps');
     const svgBanned = [];
     for (const f of ['day1_sea_route.svg', 'day2_kanmon.svg', 'day3_kokura.svg', 'back_tourmap.svg']) {
       const s = fs.readFileSync(path.join(svgDir, f), 'utf8');
-      const m = s.match(/다목적\s*화장실|간몬해협\s*무장애\s*코스|in KANMON|현장 인터뷰 기록 예정|관부페리|…|\.\.\./g);
+      const m = s.match(/2박\s*3일|아파호텔|다목적\s*화장실|간몬해협\s*무장애\s*코스|in KANMON|현장 인터뷰 기록 예정|관부페리|…|\.\.\./g);
       if (m) svgBanned.push({ file: f, hits: m });
     }
-    console.log('[export] v11 SVG QA:', JSON.stringify(svgBanned));
+    console.log('[export] v12 SVG QA:', JSON.stringify(svgBanned));
 
     const maxOv = Math.max(...overflows.map((o) => o.overflowMM), 0);
     if (
@@ -258,13 +284,17 @@ async function cdpExport(url) {
       qa.cssEllipsisCount > 0 ||
       (qa.dateHits && qa.dateHits.length > 0) ||
       (qa.bannedHits && qa.bannedHits.length > 0) ||
-      qa.segEmptyVisible > 0 ||
       qa.voicesEmptyVisible > 0 ||
+      !qa.hasMangaInDay2 ||
+      (qa.mapBoxes || []).length !== 3 ||
+      qa.mapSizeDiffPx > 1 ||
+      qa.circlePillOverlaps > 0 ||
+      (qa.brokenImages && qa.brokenImages.length > 0) ||
       svgBanned.length > 0
     ) {
-      console.warn('[export] WARNING: One or more v11 checks flagged issues!');
+      console.warn('[export] WARNING: One or more v12 checks flagged issues!');
     } else {
-      console.log('[export] ALL v11 automated checks PASSED (overflow <= 0, zero ellipsis, zero dates, zero banned terms, print placeholders hidden).');
+      console.log('[export] ALL v12 automated checks PASSED.');
     }
 
     // Measure exact sheet bounding rects mapped by data-side

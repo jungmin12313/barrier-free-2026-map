@@ -140,11 +140,14 @@ for (const prefix of ['src/survey/seed', 'dist/survey/seed']) {
     assert(fs.existsSync(full), `Missing seed JSON: ${rel}`);
     const data = validateJsonFile(rel);
     if (data !== null) {
-      if (f === 'places.json') assert(Array.isArray(data) && data.length === 18, `${rel} must contain 18 places`);
+      if (f === 'places.json') {
+        assert(Array.isArray(data) && data.length === 19, `${rel} must contain 19 places`);
+        assert(data.some((p) => p.place_id === 'P19'), `${rel} must contain P19 (기타큐슈 만화박물관)`);
+      }
       if (f === 'items.json') assert(Array.isArray(data) && data.length === 77, `${rel} must contain 77 items`);
       if (f === 'ja_cards.json') assert(Array.isArray(data) && data.length === 6, `${rel} must contain 6 cards`);
       if (f === 'segments.json') assert(Array.isArray(data) && data.length > 0, `${rel} must be a non-empty array`);
-      if (f === 'pre_research.json') assert(typeof data === 'object' && !Array.isArray(data) && Object.keys(data).length >= 18, `${rel} must contain >=18 place keys`);
+      if (f === 'pre_research.json') assert(typeof data === 'object' && !Array.isArray(data) && Object.keys(data).length >= 19, `${rel} must contain >=19 place keys`);
     }
   }
 }

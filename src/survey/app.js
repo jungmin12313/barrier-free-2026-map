@@ -226,10 +226,35 @@
 
   /* -------------------- Merged Data Accessors -------------------- */
   function getPlaces() {
-    const list = (state.bundle && Array.isArray(state.bundle.places) && state.bundle.places.length)
+    const map = new Map();
+    const seedList = Array.isArray(state.seed.places) ? state.seed.places : [];
+    const remoteList = (state.bundle && Array.isArray(state.bundle.places) && state.bundle.places.length)
       ? state.bundle.places
-      : state.seed.places;
-    return list.slice().sort((a, b) => (Number(a.day) - Number(b.day)) || (Number(a.seq) - Number(b.seq)));
+      : [];
+    // Keep every existing remote place_id (data safety), append new seed place_ids (e.g. P19),
+    // and reconcile updated day/seq/time/lat/lng from seed so v12 order shows immediately.
+    remoteList.forEach((p) => {
+      if (p && p.place_id) map.set(p.place_id, Object.assign({}, p));
+    });
+    seedList.forEach((sp) => {
+      if (!sp || !sp.place_id) return;
+      if (map.has(sp.place_id)) {
+        const cur = map.get(sp.place_id);
+        map.set(sp.place_id, Object.assign({}, cur, {
+          day: sp.day,
+          seq: sp.seq,
+          time: sp.time,
+          lat: sp.lat,
+          lng: sp.lng,
+          name: sp.name,
+          name_ja: sp.name_ja || cur.name_ja || '',
+          memo: sp.memo || cur.memo || ''
+        }));
+      } else {
+        map.set(sp.place_id, Object.assign({}, sp));
+      }
+    });
+    return Array.from(map.values()).sort((a, b) => (Number(a.day) - Number(b.day)) || (Number(a.seq) - Number(b.seq)));
   }
 
   function getPlace(placeId) {
