@@ -327,6 +327,49 @@ body.bleed .sheet-outer .sheet {
   white-space: nowrap;
 }
 
+/* v14: Always-visible 4-slot speech-bubble cards for VOICES */
+.v14-voice-slot {
+  position: relative;
+  background: #ffffff;
+  border: 0.35mm solid #cbd5e1;
+  border-radius: 2mm;
+  padding: 2mm 2.4mm;
+  min-height: 14.5mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.v14-voice-slot::after {
+  content: "";
+  position: absolute;
+  left: 3.5mm;
+  bottom: -1.4mm;
+  width: 2.2mm;
+  height: 2.2mm;
+  background: #ffffff;
+  border-right: 0.35mm solid #cbd5e1;
+  border-bottom: 0.35mm solid #cbd5e1;
+  transform: rotate(45deg);
+}
+
+.v14-voice-slot-empty {
+  border-style: dashed;
+  border-color: #94a3b8;
+  align-items: center;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 6.4pt;
+  font-weight: 700;
+}
+
+.v14-voice-slot-empty::after {
+  border-right-style: dashed;
+  border-bottom-style: dashed;
+  border-right-color: #94a3b8;
+  border-bottom-color: #94a3b8;
+}
+
 /* Timeline: thin 1.2mm spine, non-overlapping Navy circle + right-offset movement pill */
 .v12-timeline {
   position: relative;
@@ -470,7 +513,7 @@ body.print-mode {
 body.print-mode .toolbar,
 body.print-mode .print-guide-bar,
 body.print-mode .cap,
-body.print-mode .voices-empty-box {
+body.print-mode .voices-screen-only {
   display: none !important;
 }
 
@@ -500,7 +543,7 @@ body.print-mode.show-guides .fold {
   .toolbar,
   .print-guide-bar,
   .cap,
-  .voices-empty-box {
+  .voices-screen-only {
     display: none !important;
   }
   .sheet-wrap {

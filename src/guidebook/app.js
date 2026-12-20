@@ -728,6 +728,24 @@
     `;
   }
 
+  // v14: Consolidated pictogram legend block — rendered ONLY at the bottom of inside DAY 1 panel
+  function renderPictogramLegend() {
+    const pictoCells = IKEY.map(([, g, label]) => `<div class="v13-picto-cell">${ic(g, 5)}<span>${esc(label)}</span></div>`).join('');
+    return `
+      <div id="pictogramLegendBlock" class="v13-picto-legend" style="margin-top:auto">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;border-bottom:.45mm solid ${NAVY};padding-bottom:.6mm">
+          <b style="font-size:8.4pt;color:${NAVY}">무장애 픽토그램 안내</b>
+          <span style="font-size:5.3pt;color:${SUB};font-weight:700">카드 아이콘과 동일 크기 (5mm)</span>
+        </div>
+        <div class="v13-picto-grid">${pictoCells}</div>
+        <div style="margin-top:1.8mm;padding-top:1.3mm;border-top:.25mm dashed #cbd5e1;font-size:5.8pt;line-height:1.45;color:${INK}">
+          <b>상태 기호:</b> <span style="color:#1e7a4c;font-weight:900">○</span> 있음 · <span style="color:${OR};font-weight:900">△</span> 일부 · <span style="color:#c23a54;font-weight:900">×</span> 없음 · <span style="color:#64748b;font-weight:900">?</span> 현장 확인<br>
+          <b>회색 표시 규칙:</b> <span style="display:inline-flex;align-items:center;gap:.8mm;vertical-align:middle"><span style="opacity:.26;filter:grayscale(1);display:inline-flex;line-height:0">${ic('wc', 5)}</span> 흐린 회색 아이콘 = 없음 또는 미확인</span>
+        </div>
+      </div>
+    `;
+  }
+
   function renderDayPanel(bundle, dayMeta, dayKey, widthMM, photoH, maxChars) {
     const meta = dayMeta[dayKey];
     const places = bundle.places || [];
@@ -742,9 +760,13 @@
     });
 
     const tipsHtml = (meta.tipboxes || []).map(renderTipBox).join('');
+    const legendHtml = dayKey === '1' ? renderPictogramLegend() : '';
+    const panelStyle = dayKey === '1'
+      ? `width:${widthMM}mm;display:flex;flex-direction:column`
+      : `width:${widthMM}mm`;
 
     return `
-      <div class="pnl pnl-pad" style="width:${widthMM}mm">
+      <div class="pnl pnl-pad" style="${panelStyle}">
         ${renderDayHead(meta)}
         ${renderUnifiedMap(meta)}
         <div class="v12-timeline">
@@ -754,6 +776,7 @@
           <span style="position:relative;left:-8.6mm;display:inline-block;background:${NAVY};color:#fff;font-weight:900;font-size:5.6pt;padding:.22mm 1.8mm;border-radius:2mm;margin-top:.5mm;z-index:3">${esc(normalizeTerm(meta.goal || 'GOAL'))}</span>
         </div>
         ${tipsHtml}
+        ${legendHtml}
       </div>
     `;
   }
@@ -769,7 +792,7 @@
       ['고쿠라 거리 산책', '#b9a6c9']
     ];
     const peopleGrid = peopleDefs.map(([cap, tone], i) => `
-      <div style="height:26mm;border-radius:1.4mm;overflow:hidden;border:.35mm solid #cbd5e1">
+      <div style="height:33mm;border-radius:1.4mm;overflow:hidden;border:.35mm solid #cbd5e1">
         ${photoBox(peopleUrls[i] || '', cap, tone)}
       </div>
     `).join('');
@@ -792,51 +815,34 @@
     `;
 
     const jaRows = FLAP_JA_PHRASES.map(([ko, ja]) => `
-      <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:2mm;align-items:center;padding:2.05mm 0;border-bottom:.26mm dashed #c9cfd9">
-        <span style="font-size:7.4pt;font-weight:700;color:${SUB}">${esc(ko)}</span>
-        <span class="ja" style="font-size:9.9pt;font-weight:900;color:${INK};line-height:1.2">${esc(ja)}</span>
+      <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:2mm;align-items:center;padding:2.65mm 0;border-bottom:.26mm dashed #c9cfd9">
+        <span style="font-size:7.6pt;font-weight:700;color:${SUB}">${esc(ko)}</span>
+        <span class="ja" style="font-size:10.1pt;font-weight:900;color:${INK};line-height:1.2">${esc(ja)}</span>
       </div>
     `).join('');
 
     const em = (contacts && contacts.emergency) || {};
     const qrs = (contacts && contacts.qrs) || [];
     const qrHtml = qrs.map((q) => `
-      <div style="text-align:center;font-size:5.3pt;line-height:1.28;color:${SUB}">
-        ${qrSVG(q.url, 20)}
-        <b style="display:block;margin-top:.6mm;font-size:6.4pt;color:${NAVY}">${esc(q.title)}</b>
+      <div style="text-align:center;font-size:5.5pt;line-height:1.3;color:${SUB}">
+        ${qrSVG(q.url, 23)}
+        <b style="display:block;margin-top:.7mm;font-size:6.6pt;color:${NAVY}">${esc(q.title)}</b>
         ${esc(q.sub).replace(/\n/g, '<br>')}
       </div>
     `).join('');
-
-    // C1: Single consolidated pictogram explanation block at the bottom of the outside left panel
-    const pictoCells = IKEY.map(([, g, label]) => `<div class="v13-picto-cell">${ic(g, 5)}<span>${esc(label)}</span></div>`).join('');
-    const pictoLegend = `
-      <div id="pictogramLegendBlock" class="v13-picto-legend" style="margin-top:3mm">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;border-bottom:.45mm solid ${NAVY};padding-bottom:.6mm">
-          <b style="font-size:8.4pt;color:${NAVY}">무장애 픽토그램 안내</b>
-          <span style="font-size:5.3pt;color:${SUB};font-weight:700">카드 아이콘과 동일 크기 (5mm)</span>
-        </div>
-        <div class="v13-picto-grid">${pictoCells}</div>
-        <div style="margin-top:1.8mm;padding-top:1.3mm;border-top:.25mm dashed #cbd5e1;font-size:5.8pt;line-height:1.45;color:${INK}">
-          <b>상태 기호:</b> <span style="color:#1e7a4c;font-weight:900">○</span> 있음 · <span style="color:${OR};font-weight:900">△</span> 일부 · <span style="color:#c23a54;font-weight:900">×</span> 없음 · <span style="color:#64748b;font-weight:900">?</span> 현장 확인<br>
-          <b>회색 표시 규칙:</b> <span style="display:inline-flex;align-items:center;gap:.8mm;vertical-align:middle"><span style="opacity:.26;filter:grayscale(1);display:inline-flex;line-height:0">${ic('wc', 5)}</span> 흐린 회색 아이콘 = 없음 또는 미확인</span>
-        </div>
-        <div style="margin-top:1mm;font-size:4.8pt;color:#64748b">가리키는 손 아이콘: Google Noto Color Emoji (Apache License 2.0)</div>
-      </div>
-    `;
 
     return `
       <div class="pnl pnl-pad" style="width:${w}mm;display:flex;flex-direction:column;justify-content:space-between">
         <div>
           ${peopleBox}
-          <div style="margin-bottom:3mm">
+          <div style="margin-bottom:3.4mm">
             ${h2('손가락으로 가리키세요', '일본어 도움 문장 (9)', NOTO_HAND_IMG)}
             ${jaRows}
           </div>
           <div>
             ${h2('긴급 연락처 · 더 알아보기')}
-            <div style="display:grid;grid-template-columns:1fr 22mm 22mm;gap:2.2mm;align-items:start;margin-top:1mm">
-              <div style="font-size:7pt;line-height:1.68">
+            <div style="display:grid;grid-template-columns:1fr 25mm 25mm;gap:2.4mm;align-items:start;margin-top:1.2mm">
+              <div style="font-size:7.2pt;line-height:1.72">
                 <b>일본 구급·소방</b> ${esc(em.fire_ambulance || '119')} · <b>경찰</b> ${esc(em.police || '110')}<br>
                 <b>${esc(em.consulate_name || '주후쿠오카 총영사관')}</b> ${esc(em.consulate_phone || '092-771-0461')}<br>
                 <b>${esc(em.callcenter_name || '영사콜센터(24시간)')}</b><br>${esc(em.callcenter_phone || '+82-2-3210-0404')}<br>
@@ -846,7 +852,7 @@
             </div>
           </div>
         </div>
-        ${pictoLegend}
+        <div style="font-size:4.9pt;color:#64748b;text-align:right">가리키는 손 아이콘: Google Noto Color Emoji (Apache License 2.0)</div>
       </div>
     `;
   }
@@ -860,6 +866,7 @@
     `;
   }
 
+  // v14: Always visible on screen AND ?mode=print with 4 speech-bubble slots
   function renderVoicesBlock(bundle) {
     const voices = (bundle.voices || [])
       .filter((v) => v && v.text && String(v.text).trim())
@@ -871,27 +878,34 @@
       })
       .slice(0, 4);
 
-    if (!voices.length) {
-      return renderBackBox(
-        '함께 간 참가자 한마디',
-        `<div style="padding:7mm 3mm;text-align:center;border:.4mm dashed #94a3b8;border-radius:1.6mm;background:#ffffff;color:${SUB};font-size:7.6pt;font-weight:700">현장 소감 수집 중</div>`,
-        '#eef3fa',
-        'voices-empty-box'
-      );
+    const slots = [];
+    for (let i = 0; i < 4; i++) {
+      if (i < voices.length) {
+        const v = voices[i];
+        slots.push(`
+          <div class="v14-voice-slot">
+            <div style="font-size:6.8pt;line-height:1.42;color:${INK}">“${esc(normalizeTerm(v.text))}”</div>
+            <div style="margin-top:.8mm;font-size:5.6pt;font-weight:800;color:${NAVY}">${esc(roleLabel(v.persona || v.role))}</div>
+          </div>
+        `);
+      } else {
+        slots.push(`<div class="v14-voice-slot v14-voice-slot-empty"><span>참가자 소감</span></div>`);
+      }
     }
 
-    const cards = voices.map((v) => `
-      <div style="background:#ffffff;border:.35mm solid #cbd5e1;border-radius:1.8mm;padding:2mm 2.4mm">
-        <div style="font-size:6.8pt;line-height:1.42;color:${INK}">“${esc(normalizeTerm(v.text))}”</div>
-        <div style="margin-top:.8mm;font-size:5.6pt;font-weight:800;color:${NAVY}">${esc(roleLabel(v.persona || v.role))}</div>
-      </div>
-    `).join('');
+    const screenHint = voices.length === 0
+      ? `<span class="voices-screen-only" style="font-size:6pt;font-weight:700;color:${SUB}">현장 소감 수집 중</span>`
+      : '';
 
-    return renderBackBox(
-      '함께 간 참가자 한마디',
-      `<div style="display:grid;grid-template-columns:1fr 1fr;gap:2mm">${cards}</div>`,
-      '#eef3fa'
-    );
+    return `
+      <div id="voicesBlock" style="background:#eef3fa;border-radius:2mm;padding:2.6mm 3mm 3.4mm;margin-bottom:2.8mm">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1.8mm">
+          <div style="display:inline-block;font-size:10.4pt;font-weight:900;color:${NAVY};border-bottom:.8mm solid ${NAVY};padding:0 1mm .45mm 0">함께 간 참가자 한마디</div>
+          ${screenHint}
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3mm 2.2mm">${slots.join('')}</div>
+      </div>
+    `;
   }
 
   // ■ 0: Back cover schedule matches the latest association timetable verbatim (DAY + time ONLY, NO dates!)
