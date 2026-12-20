@@ -16,12 +16,12 @@
   const SUB = '#4a5060';
 
   const IKEY = [
-    ['step_free', 'step', '단차없음'],
+    ['step_free', 'step', '단차 없음'],
     ['elevator', 'ev', '엘리베이터'],
-    ['toilet', 'wc', '장애인화장실'],
+    ['toilet', 'wc', '장애인 화장실'],
     ['tactile', 'tactile', '점자블록'],
-    ['rental', 'rent', '휠체어대여'],
-    ['discount', 'disc', '장애인할인']
+    ['rental', 'rent', '휠체어 대여'],
+    ['discount', 'disc', '장애인 할인']
   ];
 
   // Category colors preserved for the 6 pictograms (uniform 5mm rounded square everywhere)
@@ -43,22 +43,22 @@
     disc: '<path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M10 15l4-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
   };
 
-  // Monochrome 5mm rounded-square pointing-hand pictogram matching ic() style (C3 — NO emoji)
-  const POINT_ICON_5MM = `<svg viewBox="0 0 24 24" style="width:5mm;height:5mm;display:inline-block;vertical-align:middle;flex:none;margin-left:1.2mm" aria-hidden="true"><rect width="24" height="24" rx="3.6" fill="${NAVY}"/><path d="M5 10.5h7.2l-1-3.2a1.4 1.4 0 0 1 2.5-1.2l3.8 5.2c.6.8.9 1.7.9 2.7v1.2a3.4 3.4 0 0 1-3.4 3.4H8.8A2.8 2.8 0 0 1 6 15.8v-2.6" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 10.5h5.2a1.4 1.4 0 0 1 0 2.8H14" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  // C2: Official Google Noto Color Emoji 👉 (U+1F449) SVG file — Apache 2.0, NO background box, NO emoji font dependency
+  const NOTO_HAND_IMG = '<img src="./assets/icons/emoji_u1f449.svg" alt="" class="v13-hand-svg" />';
 
   const DEFAULT_TONE = {
     P02: '#9fc4dc', P03: '#7f9fc0', P04: '#9fc4dc', P05: '#7fb6d4',
     P08: '#c98f6f', P09: '#a9b9cf', P11: '#bfae92', P12: '#9fb08a',
-    P13: '#b9a6c9', P16: '#9fc4dc', P18: '#7f9fc0', P19: '#95b2a8'
+    P13: '#b9a6c9', P16: '#9fc4dc', P18: '#7f9fc0'
   };
 
   const DEFAULT_STAY = {
-    P02: '90분', P03: '1박', P04: '120분', P05: '150분',
-    P08: '115분', P09: '60분', P11: '1박', P12: '150분',
-    P13: '200분', P16: '30분', P18: '입국', P19: '90분'
+    P02: '90분', P03: '1박', P04: '120분', P05: '120분',
+    P08: '70분', P09: '60분', P11: '1박', P12: '120분',
+    P13: '200분', P16: '30분', P18: '입국'
   };
 
-  // C3: Existing 4 phrases + 5 newly added urgent/help phrases
+  // C3: 9 Korean/Japanese phrases (existing 4 + 5 emergency/help phrases)
   const FLAP_JA_PHRASES = [
     ['경사판을 부탁드립니다', 'スロープをお願いします'],
     ['엘리베이터는 어디예요?', 'エレベーターはどこですか？'],
@@ -71,10 +71,10 @@
     ['휠체어가 고장 났습니다.', '車いすが故障しました。']
   ];
 
-  // Inline SVG icons (print-safe, no emoji fonts)
+  // Inline SVG icons (print-safe)
   const CHK_ICON = `<svg viewBox="0 0 12 12" style="width:2.9mm;height:2.9mm;flex:none;margin-top:.18mm"><circle cx="6" cy="6" r="6" fill="${NAVY}"/><path d="M3.2 6.2l1.9 1.9 3.8-4" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const WARN_ICON = `<svg viewBox="0 0 12 12" style="width:2.9mm;height:2.9mm;flex:none;margin-top:.18mm"><circle cx="6" cy="6" r="6" fill="${OR}"/><circle cx="6" cy="3.3" r=".9" fill="#fff"/><path d="M6 5.3v3.8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>`;
-  const WCH_ICON = '<svg viewBox="0 0 24 24" style="width:12mm;height:12mm;flex:none"><circle cx="11" cy="3.6" r="2.2" fill="#1f63b0"/><path d="M10.5 7v6.5h6l2.6 6" fill="none" stroke="#1f63b0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.6 10.6a5.6 5.6 0 1 0 7 7" fill="none" stroke="#1f63b0" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  const WCH_ICON = '<svg viewBox="0 0 24 24" style="width:11.5mm;height:11.5mm;flex:none"><circle cx="11" cy="3.6" r="2.2" fill="#1f63b0"/><path d="M10.5 7v6.5h6l2.6 6" fill="none" stroke="#1f63b0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.6 10.6a5.6 5.6 0 1 0 7 7" fill="none" stroke="#1f63b0" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const CAM_GLYPH = '<svg class="cam" viewBox="0 0 24 24"><path d="M4 8h3l2-2.6h6L17 8h3v11H4z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="#fff" stroke-width="1.5"/></svg>';
   const MODE_SVG = {
     ship: `<svg viewBox="0 0 24 24" style="width:2.8mm;height:2.8mm;flex:none" aria-hidden="true"><path d="M4 13l8-4 8 4-2 5H6l-2-5z" fill="${NAVY}"/><path d="M8 9V6h8v3M3 19.5c2 1.2 4 1.2 6 0s4-1.2 6 0 4 1.2 6 0" fill="none" stroke="${NAVY}" stroke-width="1.8" stroke-linecap="round"/></svg>`,
@@ -127,7 +127,7 @@
     return cleanTail(wOut || clean.slice(0, maxChars));
   }
 
-  // Uniform 5mm rounded-square pictogram everywhere (B6)
+  // Uniform 5mm rounded-square pictogram everywhere (cards + consolidated legend)
   function ic(k, s = 5) {
     const c = ICOL[k] || '#64748b';
     return `<svg viewBox="0 0 24 24" style="width:${s}mm;height:${s}mm;display:inline-block;vertical-align:middle;flex:none"><rect width="24" height="24" rx="3.6" fill="${c}"/>${GLY[k] || ''}</svg>`;
@@ -151,12 +151,7 @@
   }
 
   function h2(title, sub = '', iconHtml = '') {
-    return `<div style="display:flex;align-items:flex-end;justify-content:space-between;border-bottom:.65mm solid ${NAVY};padding-bottom:1mm;margin-bottom:1.8mm"><b style="font-size:10.6pt;color:${NAVY};display:inline-flex;align-items:center">${esc(title)}${iconHtml}</b><span style="font-size:5.6pt;color:${SUB}">${esc(sub)}</span></div>`;
-  }
-
-  function schedTag(t) {
-    if (!t) return '';
-    return `<b style="display:inline-block;background:#ffe14d;color:${INK};border:.25mm solid #e0b800;font-size:5.4pt;padding:0 .9mm;border-radius:.5mm;margin-right:.5mm">${esc(t)}</b>`;
+    return `<div style="display:flex;align-items:flex-end;justify-content:space-between;border-bottom:.65mm solid ${NAVY};padding-bottom:.9mm;margin-bottom:1.4mm"><b style="font-size:10.4pt;color:${NAVY};display:inline-flex;align-items:center">${esc(title)}${iconHtml}</b><span style="font-size:5.4pt;color:${SUB}">${esc(sub)}</span></div>`;
   }
 
   /* -------------------- Compact Pure-JS QR Matrix Encoder -------------------- */
@@ -331,7 +326,7 @@
     return mat;
   }
 
-  function qrSVG(url, sizeMM = 22) {
+  function qrSVG(url, sizeMM = 20) {
     const mat = encodeQR(url);
     const n = mat.length;
     const border = 1;
@@ -341,11 +336,9 @@
     return `<svg viewBox="0 0 ${total} ${total}" style="width:${sizeMM}mm;height:${sizeMM}mm;display:block;margin:0 auto" shape-rendering="crispEdges" role="img" aria-label="${esc(url)} QR 코드"><rect width="${total}" height="${total}" fill="#fff"/><path d="${d}" fill="${INK}"/></svg>`;
   }
 
-  /* -------------------- Data Loading + v12 Safe Place Reconciliation -------------------- */
+  /* -------------------- Data Loading + v13 Safe Place Reconciliation -------------------- */
   function reconcileWithSeed(remote, seed) {
     const merged = Object.assign({}, seed, remote || {});
-    // Keep EVERY existing remote place_id & data, append new seed place_ids (P19),
-    // and apply updated v12 day/seq/lat/lng/time from seed.
     const placeMap = new Map();
     (remote && Array.isArray(remote.places) ? remote.places : []).forEach((p) => {
       if (p && p.place_id) placeMap.set(p.place_id, Object.assign({}, p));
@@ -361,14 +354,16 @@
           lng: sp.lng,
           name: sp.name,
           name_ja: sp.name_ja || cur.name_ja || '',
-          memo: sp.memo || cur.memo || ''
+          memo: sp.memo || cur.memo || '',
+          hidden: Boolean(sp.hidden)
         }));
       } else {
         placeMap.set(sp.place_id, Object.assign({}, sp));
       }
     });
-    merged.places = Array.from(placeMap.values()).sort((a, b) => (Number(a.day) - Number(b.day)) || (Number(a.seq) - Number(b.seq)));
-    // Merge pre_research so P19 facts/icons always resolve even before Sheet PRE tab is edited
+    merged.places = Array.from(placeMap.values())
+      .filter((p) => !p.hidden)
+      .sort((a, b) => (Number(a.day) - Number(b.day)) || (Number(a.seq) - Number(b.seq)));
     merged.pre_research = Object.assign({}, seed.pre_research || {}, (remote && remote.pre_research) || {});
     return merged;
   }
@@ -497,7 +492,7 @@
       (Array.isArray(local.local_voices) && local.local_voices.length > 0)
     );
     return {
-      bundle: mergeLocalIntoBundle(seed, local),
+      bundle: mergeLocalIntoBundle(reconcileWithSeed(null, seed), local),
       sourceLabel: hasLocal ? '사전조사 + 이 기기 입력값' : '사전조사 시드 데이터'
     };
   }
@@ -581,7 +576,7 @@
     return list.length ? (list[0].dataUrl || list[0].url || '') : '';
   }
 
-  function getCardCopy(bundle, p, maxChars = 40) {
+  function getCardCopy(bundle, p, maxChars = 44) {
     const pre = (bundle.pre_research && bundle.pre_research[p.place_id]) || {};
     const facts = Array.isArray(pre.facts) ? pre.facts : [];
 
@@ -629,7 +624,7 @@
     return places.find((p) => p.place_id === pid) || { place_id: pid, name: pid, name_ja: '', type: 'CULTURE', time: '' };
   }
 
-  /* -------------------- Inside Sheet: DAY 1 · DAY 2 · DAY 3–4 (v12) -------------------- */
+  /* -------------------- Inside Sheet: DAY 1 · DAY 2 · DAY 3–4 (v13) -------------------- */
   function renderDayHead(meta) {
     const bigFs = String(meta.bigNum || '').length > 1 ? '22pt' : '29pt';
     return `
@@ -646,41 +641,35 @@
   function routeLegendChip(item) {
     let svg = '';
     if (item.type === 'ferry') {
-      svg = `<svg width="7mm" height="2mm" viewBox="0 0 14 4"><path d="M0,2H14" stroke="${OR}" stroke-width="1.3" stroke-dasharray="2.4 1.3"/></svg>`;
+      svg = `<svg width="7.2mm" height="2mm" viewBox="0 0 14 4"><path d="M0,2H14" stroke="${OR}" stroke-width="1.3" stroke-dasharray="2.4 1.3"/></svg>`;
+    } else if (item.type === 'ferry_ret') {
+      svg = `<svg width="7.2mm" height="2mm" viewBox="0 0 14 4"><path d="M0,2H14" stroke="#d96b00" stroke-width="1.3" stroke-dasharray="2.0 1.2"/></svg>`;
     } else if (item.type === 'jr') {
-      svg = `<svg width="7mm" height="2mm" viewBox="0 0 14 4"><path d="M0,2H14" stroke="${NAVY}" stroke-width="1.2" stroke-dasharray="2.2 1.2"/></svg>`;
+      svg = `<svg width="7.2mm" height="2mm" viewBox="0 0 14 4"><path d="M0,2H14" stroke="${NAVY}" stroke-width="1.2" stroke-dasharray="2.2 1.2"/></svg>`;
     } else if (item.type === 'walk_out') {
-      svg = `<svg width="7mm" height="2mm" viewBox="0 0 14 4"><path d="M0,2H14" stroke="#d96b00" stroke-width="1.4"/></svg>`;
+      svg = `<svg width="7.2mm" height="2mm" viewBox="0 0 14 4"><path d="M0,2H14" stroke="#d96b00" stroke-width="1.4"/></svg>`;
     } else if (item.type === 'walk_ret') {
-      svg = `<svg width="7mm" height="2mm" viewBox="0 0 14 4"><path d="M0,2H14" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="2.2 1.2"/></svg>`;
+      svg = `<svg width="7.2mm" height="2mm" viewBox="0 0 14 4"><path d="M0,2H14" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="2.2 1.2"/></svg>`;
     } else {
-      svg = `<svg width="7mm" height="2mm" viewBox="0 0 14 4"><path d="M0,2H14" stroke="${OR}" stroke-width="1.4"/></svg>`;
+      svg = `<svg width="7.2mm" height="2mm" viewBox="0 0 14 4"><path d="M0,2H14" stroke="${OR}" stroke-width="1.4"/></svg>`;
     }
     return `<span class="v12-map-legend-item">${svg}<span>${esc(item.label)}</span></span>`;
   }
 
-  // B5: Unified identical mapbox (125×55mm) with route legend + ○△×? + 5mm pictograms
+  // B5: Unified identical mapbox (125×50mm) — ROUTE SYMBOLS ONLY (0 pictograms, 0 ○△×?)
   function renderUnifiedMap(meta) {
     const routeChips = (meta.routeLegend || []).map(routeLegendChip).join('');
-    const iconItems = IKEY.map(([, g, label]) => `<span class="v12-map-legend-item">${ic(g, 5)}<span>${esc(label)}</span></span>`).join('');
     return `
       <div class="v12-mapbox">
         <div class="v12-map-canvas">
           <img src="./assets/maps/${esc(meta.mapFile)}" alt="${esc(normalizeTerm(meta.mapTitle))}" />
           <span class="v10-map-tag">${esc(normalizeTerm(meta.mapTitle))}</span>
         </div>
-        <div class="v12-map-legend">
-          <div class="v12-map-legend-top">
-            <span style="display:inline-flex;align-items:center;gap:2.2mm">${routeChips}</span>
-            <span style="color:${SUB};font-weight:700">○ 있음 · △ 일부 · × 없음 · ? 현장 확인</span>
-          </div>
-          <div class="v12-map-legend-icons">${iconItems}</div>
-        </div>
+        <div class="v12-map-legend">${routeChips}</div>
       </div>
     `;
   }
 
-  // B3 + B4: Right-offset movement pill (never overlaps Navy number circle) with thin icon + chevron ›
   function renderMovePill(move) {
     if (!move) return '';
     const icon = MODE_SVG[move.mode] || MODE_SVG.walk;
@@ -691,7 +680,6 @@
     `;
   }
 
-  // B6: Photo-first card (left 62mm photo ~55%, right copy + 5mm pictograms + meas strip)
   function renderPhotoCard(bundle, p, num, meta, photoH, maxChars) {
     const title = (meta.stopTitles && meta.stopTitles[p.place_id]) || normalizeTerm(p.name);
     const note = (meta.stopNotes && meta.stopNotes[p.place_id]) || '';
@@ -699,16 +687,14 @@
     const photoUrl = getCoverPhotoUrl(bundle, p.place_id);
     const tone = DEFAULT_TONE[p.place_id] || '#8ea6bd';
     const { tips, info } = getCardCopy(bundle, p, maxChars);
-    const isCompact = photoH <= 26;
-    const copyFs = isCompact ? '5.2pt' : '5.9pt';
 
     return `
-      <div class="v12-stop-card" id="${esc(p.place_id)}">
+      <div class="v12-stop-card" data-pid="${esc(p.place_id)}" id="${esc(p.place_id)}">
         <span class="v12-num-circle">${num}</span>
         <div class="v12-card-frame">
           <div class="v12-card-head">
-            <b style="font-size:${isCompact ? '7.2pt' : '8.2pt'};white-space:nowrap">${esc(title)}</b>
-            ${p.name_ja ? `<span class="ja" style="font-size:4.9pt;opacity:.78;white-space:nowrap">${esc(p.name_ja)}</span>` : ''}
+            <b style="font-size:8pt;white-space:nowrap">${esc(title)}</b>
+            ${p.name_ja ? `<span class="ja" style="font-size:5pt;opacity:.78;white-space:nowrap">${esc(p.name_ja)}</span>` : ''}
             ${note ? `<span class="v12-card-note">${esc(note)}</span>` : ''}
             ${stay && !note ? `<span class="v12-card-stay" style="margin-left:auto">${esc(stay)}</span>` : (stay ? `<span class="v12-card-stay">${esc(stay)}</span>` : '')}
           </div>
@@ -717,7 +703,7 @@
               ${photoBox(photoUrl, title, tone)}
             </div>
             <div class="v12-card-right">
-              <div style="font-size:${copyFs};color:${INK};display:flex;flex-direction:column;gap:${isCompact ? '.5mm' : '1.1mm'}">
+              <div style="font-size:5.75pt;color:${INK};display:flex;flex-direction:column;gap:1mm">
                 <div class="v12-copy-line">${CHK_ICON}<span><b style="color:${NAVY}">이렇게 하면 편해요</b> · ${esc(tips)}</span></div>
                 <div class="v12-copy-line">${WARN_ICON}<span><b style="color:#b56400">알아두면 좋아요</b> · ${esc(info)}</span></div>
               </div>
@@ -735,7 +721,7 @@
   function renderTipBox(tb) {
     const st = tb.dashed ? `border:.4mm dashed ${NAVY}` : `background:${YEL}`;
     return `
-      <div style="margin-top:2.2mm;${st};border-radius:1.4mm;padding:1.8mm 2.5mm;font-size:6.5pt;line-height:1.5;color:${INK}">
+      <div style="margin-top:2.4mm;${st};border-radius:1.4mm;padding:2mm 2.6mm;font-size:6.5pt;line-height:1.5;color:${INK}">
         <b style="color:${NAVY};font-size:7.6pt">${esc(normalizeTerm(tb.title))}</b><br>
         ${(tb.lines || []).map((l) => `· ${normalizeTerm(l)}`).join('<br>')}
       </div>
@@ -772,8 +758,8 @@
     `;
   }
 
-  /* -------------------- Outside Sheet: Flap (138) | Back (141) | Cover (141) -------------------- */
-  // C1 + C2 + C3: Table & yellow discount box deleted; large 2x2 photos + 9 phrases w/ 5mm hand SVG + contacts/QR
+  /* -------------------- Outside Sheet: Left Flap (138) | Back (141) | Cover (141) -------------------- */
+  // C1 + C2 + C3 + C4: 2x2 photos + 9 phrases w/ official Noto 👉 SVG + contacts/QR + SINGLE pictogram legend at bottom
   function renderFlap(bundle, contacts, w = 138) {
     const peopleUrls = getLatestPhotosByRole(bundle, 'people', 4);
     const peopleDefs = [
@@ -783,73 +769,92 @@
       ['고쿠라 거리 산책', '#b9a6c9']
     ];
     const peopleGrid = peopleDefs.map(([cap, tone], i) => `
-      <div style="height:36mm;border-radius:1.4mm;overflow:hidden;border:.35mm solid #cbd5e1">
+      <div style="height:26mm;border-radius:1.4mm;overflow:hidden;border:.35mm solid #cbd5e1">
         ${photoBox(peopleUrls[i] || '', cap, tone)}
       </div>
     `).join('');
 
     const dot = (html) => `<div style="display:flex;gap:1.4mm;align-items:baseline"><span style="width:2mm;height:2mm;border-radius:50%;background:#1f63b0;flex:none"></span><span>${html}</span></div>`;
     const peopleBox = `
-      <div style="background:#fdf8e1;border-radius:2mm;padding:2.6mm 3mm 3mm;margin-bottom:3.4mm">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:2mm;margin-bottom:1.8mm">
+      <div style="background:#fdf8e1;border-radius:2mm;padding:2.2mm 2.8mm 2.6mm;margin-bottom:3mm">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:2mm;margin-bottom:1.5mm">
           <div>
-            <div style="display:inline-block;font-size:10.6pt;font-weight:900;color:${NAVY};border-bottom:.8mm solid ${NAVY};padding-bottom:.4mm;margin-bottom:1.4mm">함께 간 사람들</div>
-            <div style="font-size:6.8pt;line-height:1.5;color:${INK}">
+            <div style="display:inline-block;font-size:10.4pt;font-weight:900;color:${NAVY};border-bottom:.8mm solid ${NAVY};padding-bottom:.35mm;margin-bottom:1.2mm">함께 간 사람들</div>
+            <div style="font-size:6.6pt;line-height:1.45;color:${INK}">
               ${dot(`<b style="color:#1f63b0">${esc(CONFIG.HOST_ORG_NAME || '전남광주통합특별시 장애인재활협회')}</b> · 당사자 참가·인솔`)}
               ${dot(`<b style="color:#1f63b0">${esc(CONFIG.TEAM_NAME || '전남대학교 ‘내일’ 팀')}</b> · 조사·실측·지도 제작`)}
             </div>
           </div>
           ${WCH_ICON}
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2mm">${peopleGrid}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.8mm">${peopleGrid}</div>
       </div>
     `;
 
-    // C3: 9 Korean/Japanese phrases (existing 4 + 5 new emergency/help phrases)
     const jaRows = FLAP_JA_PHRASES.map(([ko, ja]) => `
-      <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:2mm;align-items:center;padding:2.8mm 0;border-bottom:.28mm dashed #c9cfd9">
-        <span style="font-size:7.6pt;font-weight:700;color:${SUB}">${esc(ko)}</span>
-        <span class="ja" style="font-size:10.3pt;font-weight:900;color:${INK};line-height:1.22">${esc(ja)}</span>
+      <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:2mm;align-items:center;padding:2.05mm 0;border-bottom:.26mm dashed #c9cfd9">
+        <span style="font-size:7.4pt;font-weight:700;color:${SUB}">${esc(ko)}</span>
+        <span class="ja" style="font-size:9.9pt;font-weight:900;color:${INK};line-height:1.2">${esc(ja)}</span>
       </div>
     `).join('');
 
     const em = (contacts && contacts.emergency) || {};
     const qrs = (contacts && contacts.qrs) || [];
     const qrHtml = qrs.map((q) => `
-      <div style="text-align:center;font-size:5.7pt;line-height:1.32;color:${SUB}">
-        ${qrSVG(q.url, 25)}
-        <b style="display:block;margin-top:.9mm;font-size:6.9pt;color:${NAVY}">${esc(q.title)}</b>
+      <div style="text-align:center;font-size:5.3pt;line-height:1.28;color:${SUB}">
+        ${qrSVG(q.url, 20)}
+        <b style="display:block;margin-top:.6mm;font-size:6.4pt;color:${NAVY}">${esc(q.title)}</b>
         ${esc(q.sub).replace(/\n/g, '<br>')}
       </div>
     `).join('');
 
-    return `
-      <div class="pnl pnl-pad" style="width:${w}mm">
-        ${peopleBox}
-        <div style="margin-bottom:3.8mm">
-          ${h2('손가락으로 가리키세요', '일본어 도움 문장 (9)', POINT_ICON_5MM)}
-          ${jaRows}
+    // C1: Single consolidated pictogram explanation block at the bottom of the outside left panel
+    const pictoCells = IKEY.map(([, g, label]) => `<div class="v13-picto-cell">${ic(g, 5)}<span>${esc(label)}</span></div>`).join('');
+    const pictoLegend = `
+      <div id="pictogramLegendBlock" class="v13-picto-legend" style="margin-top:3mm">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;border-bottom:.45mm solid ${NAVY};padding-bottom:.6mm">
+          <b style="font-size:8.4pt;color:${NAVY}">무장애 픽토그램 안내</b>
+          <span style="font-size:5.3pt;color:${SUB};font-weight:700">카드 아이콘과 동일 크기 (5mm)</span>
         </div>
+        <div class="v13-picto-grid">${pictoCells}</div>
+        <div style="margin-top:1.8mm;padding-top:1.3mm;border-top:.25mm dashed #cbd5e1;font-size:5.8pt;line-height:1.45;color:${INK}">
+          <b>상태 기호:</b> <span style="color:#1e7a4c;font-weight:900">○</span> 있음 · <span style="color:${OR};font-weight:900">△</span> 일부 · <span style="color:#c23a54;font-weight:900">×</span> 없음 · <span style="color:#64748b;font-weight:900">?</span> 현장 확인<br>
+          <b>회색 표시 규칙:</b> <span style="display:inline-flex;align-items:center;gap:.8mm;vertical-align:middle"><span style="opacity:.26;filter:grayscale(1);display:inline-flex;line-height:0">${ic('wc', 5)}</span> 흐린 회색 아이콘 = 없음 또는 미확인</span>
+        </div>
+        <div style="margin-top:1mm;font-size:4.8pt;color:#64748b">가리키는 손 아이콘: Google Noto Color Emoji (Apache License 2.0)</div>
+      </div>
+    `;
+
+    return `
+      <div class="pnl pnl-pad" style="width:${w}mm;display:flex;flex-direction:column;justify-content:space-between">
         <div>
-          ${h2('긴급 연락처 · 더 알아보기')}
-          <div style="display:grid;grid-template-columns:1fr 27mm 27mm;gap:2.4mm;align-items:start;margin-top:1.5mm">
-            <div style="font-size:7.6pt;line-height:1.78">
-              <b>일본 구급·소방</b> ${esc(em.fire_ambulance || '119')} · <b>경찰</b> ${esc(em.police || '110')}<br>
-              <b>${esc(em.consulate_name || '주후쿠오카 총영사관')}</b><br>${esc(em.consulate_phone || '092-771-0461')}<br>
-              <b>${esc(em.callcenter_name || '영사콜센터(24시간)')}</b><br>${esc(em.callcenter_phone || '+82-2-3210-0404')}<br>
-              <b>${esc(em.leader_label || '협회 인솔자')}</b> ${esc(em.leader_phone || '○○○-○○○○-○○○○')}
+          ${peopleBox}
+          <div style="margin-bottom:3mm">
+            ${h2('손가락으로 가리키세요', '일본어 도움 문장 (9)', NOTO_HAND_IMG)}
+            ${jaRows}
+          </div>
+          <div>
+            ${h2('긴급 연락처 · 더 알아보기')}
+            <div style="display:grid;grid-template-columns:1fr 22mm 22mm;gap:2.2mm;align-items:start;margin-top:1mm">
+              <div style="font-size:7pt;line-height:1.68">
+                <b>일본 구급·소방</b> ${esc(em.fire_ambulance || '119')} · <b>경찰</b> ${esc(em.police || '110')}<br>
+                <b>${esc(em.consulate_name || '주후쿠오카 총영사관')}</b> ${esc(em.consulate_phone || '092-771-0461')}<br>
+                <b>${esc(em.callcenter_name || '영사콜센터(24시간)')}</b><br>${esc(em.callcenter_phone || '+82-2-3210-0404')}<br>
+                <b>${esc(em.leader_label || '협회 인솔자')}</b> ${esc(em.leader_phone || '○○○-○○○○-○○○○')}
+              </div>
+              ${qrHtml}
             </div>
-            ${qrHtml}
           </div>
         </div>
+        ${pictoLegend}
       </div>
     `;
   }
 
   function renderBackBox(title, inner, bg = '#fdf8e1', extraCls = '') {
     return `
-      <div class="${extraCls}" style="background:${bg};border-radius:2mm;padding:2.8mm 3.2mm 3mm;margin-bottom:3mm">
-        <div style="display:inline-block;font-size:10.6pt;font-weight:900;color:${NAVY};border-bottom:.8mm solid ${NAVY};padding:0 1mm .5mm 0;margin-bottom:1.8mm">${esc(title)}</div>
+      <div class="${extraCls}" style="background:${bg};border-radius:2mm;padding:2.6mm 3mm 2.8mm;margin-bottom:2.8mm">
+        <div style="display:inline-block;font-size:10.4pt;font-weight:900;color:${NAVY};border-bottom:.8mm solid ${NAVY};padding:0 1mm .45mm 0;margin-bottom:1.6mm">${esc(title)}</div>
         ${inner}
       </div>
     `;
@@ -869,72 +874,88 @@
     if (!voices.length) {
       return renderBackBox(
         '함께 간 참가자 한마디',
-        `<div style="padding:8mm 3mm;text-align:center;border:.4mm dashed #94a3b8;border-radius:1.6mm;background:#ffffff;color:${SUB};font-size:7.6pt;font-weight:700">현장 소감 수집 중</div>`,
+        `<div style="padding:7mm 3mm;text-align:center;border:.4mm dashed #94a3b8;border-radius:1.6mm;background:#ffffff;color:${SUB};font-size:7.6pt;font-weight:700">현장 소감 수집 중</div>`,
         '#eef3fa',
         'voices-empty-box'
       );
     }
 
     const cards = voices.map((v) => `
-      <div style="background:#ffffff;border:.35mm solid #cbd5e1;border-radius:1.8mm;padding:2.2mm 2.6mm">
-        <div style="font-size:7pt;line-height:1.45;color:${INK}">“${esc(normalizeTerm(v.text))}”</div>
-        <div style="margin-top:1mm;font-size:5.8pt;font-weight:800;color:${NAVY}">${esc(roleLabel(v.persona || v.role))}</div>
+      <div style="background:#ffffff;border:.35mm solid #cbd5e1;border-radius:1.8mm;padding:2mm 2.4mm">
+        <div style="font-size:6.8pt;line-height:1.42;color:${INK}">“${esc(normalizeTerm(v.text))}”</div>
+        <div style="margin-top:.8mm;font-size:5.6pt;font-weight:800;color:${NAVY}">${esc(roleLabel(v.persona || v.role))}</div>
       </div>
     `).join('');
 
     return renderBackBox(
       '함께 간 참가자 한마디',
-      `<div style="display:grid;grid-template-columns:1fr 1fr;gap:2.2mm">${cards}</div>`,
+      `<div style="display:grid;grid-template-columns:1fr 1fr;gap:2mm">${cards}</div>`,
       '#eef3fa'
     );
   }
 
+  // ■ 0: Back cover schedule matches the latest association timetable verbatim (DAY + time ONLY, NO dates!)
   function renderBackCover(bundle, w = 141) {
-    // A1 + A5: 3박 4일 일정표 matching A2–A4 verbatim (NO 2박 3일, NO dates, NO 아파호텔)
     const day1Rows = [
-      ['', 'START', '부산항 국제터미널'],
-      ['', '', '미팅 · 탑승권 · 출국심사'],
-      ['', '', '부관훼리 승선'],
-      ['', '선내', '배에서 하룻밤']
+      ['16:30~17:00', '여행사 미팅 · 탑승권 (부산항)'],
+      ['17:00~18:00', '탑승 준비 · 출국심사'],
+      ['18:00~18:30', '여객선 탑승 · 짐 정리'],
+      ['18:30~19:30', '저녁식사'],
+      ['19:30~21:00', '선실 · 선내 편의시설'],
+      ['22:00~', '휴식 · 취침 (하룻밤)']
     ];
     const day2Rows = [
-      ['', '하선', '입국심사'],
-      ['1', '', '시모노세키항 터미널'],
-      ['2', '', '카이쿄 유메타워'],
-      ['3', '', '카이쿄칸 (점심 포함)'],
-      ['', '', '연락선 5분 (가라토→모지코)'],
-      ['4', '', '모지코 레트로 (선택 사진)'],
-      ['', '', 'JR 약 15분 (→고쿠라)'],
-      ['5', '체크인', '니시테츠 인 고쿠라'],
-      ['6', '', '기타큐슈 만화박물관']
+      ['06:00~07:10', '기상 · 아침식사'],
+      ['07:10~08:30', '하선 준비 · 입국심사'],
+      ['08:30~09:10', '시모노세키항 · 편의시설'],
+      ['09:10~09:50', '카이쿄칸 이동'],
+      ['09:50~11:50', '카이쿄칸 · 돌고래쇼'],
+      ['11:50~13:00', '점심식사'],
+      ['13:00~13:20', '모지코 이동 (연락선)'],
+      ['13:20~14:30', '모지코 관광 · 사진'],
+      ['14:30~15:00', '유메타워 이동 (복귀→도보)'],
+      ['15:00~16:00', '카이쿄 유메타워 관람'],
+      ['16:00~17:10', '고쿠라 이동 (JR)'],
+      ['17:10~18:30', '숙소 체크인 · 휴식']
     ];
     const day3Rows = [
-      ['', 'START', '숙소 출발'],
-      ['1', '', '고쿠라성 · 정원'],
-      ['2', '', '리버워크 (점심)'],
-      ['', '', '숙소 짐 찾기'],
-      ['', '', 'JR 약 15분 (→시모노세키)'],
-      ['3', '', '시모노세키항 (발권)'],
-      ['', '선내', '부관훼리 · 하룻밤'],
-      ['4', 'GOAL', '익일 부산항 입국']
+      ['07:00~09:00', '기상 · 아침식사'],
+      ['09:00~09:30', '짐 정리 · 체크아웃'],
+      ['09:30~10:00', '고쿠라성 이동'],
+      ['10:00~12:00', '고쿠라성 관람'],
+      ['12:00~12:10', '리버워크 이동'],
+      ['12:10~13:10', '점심식사'],
+      ['13:10~15:30', '리버워크 관람 · 자유'],
+      ['15:30~16:00', '숙소 이동 · 짐 찾기'],
+      ['16:00~16:40', '시모노세키역 이동'],
+      ['16:40~17:30', '저녁식사'],
+      ['17:30~18:00', '탑승권 발권 · 준비'],
+      ['18:00~19:00', '여객선 탑승 (하룻밤)'],
+      ['DAY 4', ''],
+      ['06:00~07:10', '기상 · 아침식사'],
+      ['07:10~07:30', '하선 준비'],
+      ['07:40~08:30', '부산 도착 · 입국심사']
     ];
 
-    const cols = [
-      ['DAY 1', day1Rows],
-      ['DAY 2', day2Rows],
-      ['DAY 3–4', day3Rows]
-    ].map(([hdr, rows]) => `
+    const renderCol = (hdr, rows) => `
       <div>
-        <div style="text-align:center;font-size:7.6pt;font-weight:900;color:${NAVY};border-bottom:.4mm solid ${NAVY};padding-bottom:.55mm;margin-bottom:.7mm">${hdr}</div>
-        ${rows.map(([n, tg, x]) => `<div style="font-size:6.1pt;line-height:1.35;padding:.65mm 0;border-bottom:.2mm solid #e3e6eb">${n ? `<b style="display:inline-flex;width:3.2mm;height:3.2mm;border-radius:50%;background:${NAVY};color:#fff;font-size:4.8pt;align-items:center;justify-content:center;margin-right:.6mm;vertical-align:middle">${esc(n)}</b>` : ''}${schedTag(tg)}${esc(x)}</div>`).join('')}
+        <div style="text-align:center;font-size:7pt;font-weight:900;color:${NAVY};border-bottom:.4mm solid ${NAVY};padding-bottom:.45mm;margin-bottom:.55mm">${hdr}</div>
+        ${rows.map(([t, x]) => t === 'DAY 4'
+          ? `<div style="text-align:center;font-size:6.2pt;font-weight:900;color:#fff;background:${OR};border-radius:.6mm;margin:.65mm 0 .4mm;padding:.2mm 0">DAY 4</div>`
+          : `<div style="font-size:5.0pt;line-height:1.26;padding:.46mm 0;border-bottom:.18mm solid #e3e6eb"><b style="color:${NAVY};display:block;font-size:4.7pt">${esc(t)}</b>${esc(x)}</div>`
+        ).join('')}
       </div>
-    `).join('');
+    `;
 
     const schedHtml = `
-      <div style="text-align:center;background:#e9ecf1;border-radius:1mm;padding:.75mm;font-size:6.8pt;font-weight:900;color:${INK}">3박 4일 · 부산 → 시모노세키 · 기타큐슈 → 부산</div>
-      <div style="height:1.8mm"></div>
-      <div style="display:grid;grid-template-columns:1fr 1.25fr 1.15fr;gap:1.8mm">${cols}</div>
-      <div class="v10-mapbox" style="margin-top:2.4mm;height:86mm;background:#fff">
+      <div style="text-align:center;background:#e9ecf1;border-radius:1mm;padding:.6mm;font-size:6.4pt;font-weight:900;color:${INK}">3박 4일 · 부산 → 시모노세키 · 기타큐슈 → 부산</div>
+      <div style="height:1.5mm"></div>
+      <div style="display:grid;grid-template-columns:1fr 1.08fr 1.08fr;gap:1.8mm">
+        ${renderCol('DAY 1', day1Rows)}
+        ${renderCol('DAY 2', day2Rows)}
+        ${renderCol('DAY 3–4', day3Rows)}
+      </div>
+      <div class="v10-mapbox" style="margin-top:2.2mm;height:78mm;background:#fff">
         <img src="./assets/maps/back_tourmap.svg" alt="시모노세키·모지코·고쿠라 전체 투어 맵" />
         <span class="v10-map-tag">TOUR MAP</span>
       </div>
@@ -948,12 +969,12 @@
     const reasons = [
       '부산에서 배로 하룻밤 — 공항 이동 없이 닿는 가장 가까운 해외',
       '기타큐슈·시모노세키를 잇는 짧고 평탄한 해안·도심 동선',
-      '수족관 · 전망대 · 성 · 만화박물관 모두 엘리베이터와 장애인 화장실 갖춤'
+      '수족관 · 전망대 · 성 · 쇼핑몰 모두 엘리베이터와 장애인 화장실 갖춤'
     ].map((t) => `<div style="display:flex;gap:1.6mm;padding:.5mm 0"><b style="color:${OR}">·</b><span>${t}</span></div>`).join('');
 
     const dayCards = [
       ['1', 'DAY 1', '부산항 · 부관훼리'],
-      ['2', 'DAY 2', '유메타워 · 카이쿄칸 · 모지코 · 만화박물관'],
+      ['2', 'DAY 2', '카이쿄칸 · 모지코 · 유메타워'],
       ['3–4', 'DAY 3–4', '고쿠라성 · 리버워크 · 귀국 배']
     ].map(([big, lbl, t]) => `
       <div style="border-top:.9mm solid ${OR};background:#f3f5f8;padding:1.4mm 1.8mm">
@@ -1008,11 +1029,11 @@
 
   function renderLeaflet(bundle, meta, bleed, sourceLabel) {
     const { dayMeta, contacts } = meta;
-    // B6 Photo-first heights: DAY 1 = 62×52mm, DAY 2 = 62×24.2mm (6 cards + 5 move pills), DAY 3-4 = 62×37mm
+    // B6 Photo-first heights: DAY 1 = 62×54mm (2 cards), DAY 2 = 62×31mm (5 cards!), DAY 3–4 = 62×38mm (4 cards)
     const insideHtml =
-      renderDayPanel(bundle, dayMeta, '1', 141, 52, 52) +
-      renderDayPanel(bundle, dayMeta, '2', 141, 24.2, 42) +
-      renderDayPanel(bundle, dayMeta, '3', 138, 37, 48) +
+      renderDayPanel(bundle, dayMeta, '1', 141, 54, 52) +
+      renderDayPanel(bundle, dayMeta, '2', 141, 31, 46) +
+      renderDayPanel(bundle, dayMeta, '3', 138, 38, 48) +
       fold(141) + fold(282);
 
     const outsideHtml =

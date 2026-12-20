@@ -220,22 +220,20 @@ async function cdpExport(url) {
     const overflows = ovRes.result.value || [];
     console.log('[export] Panel overflow check (mm):', JSON.stringify(overflows));
 
-    // Automated v12 acceptance checks (DOM text, CSS ellipsis, dates, banned terms, unified map size, circle/pill overlap)
+    // Automated v13 acceptance checks
     const qaRes = await send('Runtime.evaluate', {
       expression: `(() => {
         const text = document.body.innerText || '';
         const ellipsisTextHits = (text.match(/…|\\.\\.\\./g) || []).length;
         const dateHits = text.match(/12\\.2[0-3]|12월|\\([일월화수목금토]\\)|\\d{1,2}\\.\\d{2}\\s+[일월화수목금토]/g) || [];
-        const bannedHits = text.match(/2박\\s*3일|아파호텔|다목적\\s*화장실|간몬해협\\s*무장애\\s*코스|in KANMON|현장 인터뷰 기록 예정|관부페리/g) || [];
+        const bannedHits = text.match(/만화박물관|2박\\s*3일|아파호텔|다목적\\s*화장실|간몬해협\\s*무장애\\s*코스|in KANMON|현장 인터뷰 기록 예정|관부페리/g) || [];
         const voicesEmptyVisible = Array.from(document.querySelectorAll('.voices-empty-box')).filter(el => getComputedStyle(el).display !== 'none').length;
-        const day2Panel = document.querySelectorAll('.sheet[data-side="inside"] .pnl')[1];
-        const hasMangaInDay2 = !!(day2Panel && day2Panel.innerText.includes('기타큐슈 만화박물관'));
+        const day2Cards = Array.from(document.querySelectorAll('.sheet[data-side="inside"] .pnl')[1].querySelectorAll('.v12-stop-card')).map(el => el.dataset.pid);
         let cssEllipsisCount = 0;
         document.querySelectorAll('.pnl *').forEach(el => {
           const st = getComputedStyle(el);
           if (st.textOverflow === 'ellipsis' || (st.webkitLineClamp && st.webkitLineClamp !== 'none')) cssEllipsisCount++;
         });
-        // Unified inside mapbox dimensions (B5)
         const mapBoxes = Array.from(document.querySelectorAll('.v12-mapbox')).map(el => {
           const r = el.getBoundingClientRect();
           return { w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10 };
@@ -247,7 +245,18 @@ async function cdpExport(url) {
           const hs = mapBoxes.map(b => b.h);
           mapSizeDiffPx = Math.max(Math.max(...ws) - Math.min(...ws), Math.max(...hs) - Math.min(...hs));
         }
-        // Check overlap between .v12-num-circle and .v12-move-pill (B3)
+        // B5: Inside map legends must contain 0 pictograms & 0 status symbol explanations
+        const insideMapPictos = document.querySelectorAll('.v12-map-legend svg[viewBox="0 0 24 24"]').length;
+        const insideMapStatusHits = Array.from(document.querySelectorAll('.v12-map-legend')).filter(el => el.innerText.includes('있음')).length;
+        // C1: Consolidated pictogram legend block exactly 1 and inside outside left panel (flap)
+        const legendBlocks = document.querySelectorAll('#pictogramLegendBlock');
+        const flap = document.querySelectorAll('.sheet[data-side="outside"] .pnl')[0];
+        const legendInFlap = legendBlocks.length === 1 && flap && flap.contains(legendBlocks[0]);
+        // C2: Official Noto 👉 SVG loaded and 0 navy square hand icons
+        const notoHandImgs = Array.from(document.querySelectorAll('img[src*="emoji_u1f449.svg"]'));
+        const notoHandOk = notoHandImgs.length === 1 && notoHandImgs[0].complete && notoHandImgs[0].naturalWidth > 0;
+        const oldNavyHandCount = Array.from(document.querySelectorAll('svg')).filter(s => s.innerHTML.includes('M5 10.5h7.2')).length;
+        // B3: Zero overlap between .v12-num-circle and .v12-move-pill
         let circlePillOverlaps = 0;
         const circles = Array.from(document.querySelectorAll('.v12-num-circle')).map(el => el.getBoundingClientRect());
         const pills = Array.from(document.querySelectorAll('.v12-move-pill')).map(el => el.getBoundingClientRect());
@@ -258,25 +267,27 @@ async function cdpExport(url) {
         }
         return {
           ellipsisTextHits, cssEllipsisCount, dateHits, bannedHits,
-          voicesEmptyVisible, hasMangaInDay2, mapBoxes, mapSizeDiffPx: Math.round(mapSizeDiffPx * 10) / 10,
-          circlePillOverlaps, brokenImages
+          voicesEmptyVisible, day2Cards, mapBoxes, mapSizeDiffPx: Math.round(mapSizeDiffPx * 10) / 10,
+          insideMapPictos, insideMapStatusHits, legendCount: legendBlocks.length, legendInFlap,
+          notoHandOk, oldNavyHandCount, circlePillOverlaps, brokenImages
         };
       })()`,
       returnByValue: true
     });
     const qa = qaRes.result.value || {};
-    console.log('[export] v12 DOM QA:', JSON.stringify(qa));
+    console.log('[export] v13 DOM QA:', JSON.stringify(qa));
 
     // Check all 4 SVG map files for banned terms
     const svgDir = path.join(distDir, 'guidebook', 'assets', 'maps');
     const svgBanned = [];
     for (const f of ['day1_sea_route.svg', 'day2_kanmon.svg', 'day3_kokura.svg', 'back_tourmap.svg']) {
       const s = fs.readFileSync(path.join(svgDir, f), 'utf8');
-      const m = s.match(/2박\s*3일|아파호텔|다목적\s*화장실|간몬해협\s*무장애\s*코스|in KANMON|현장 인터뷰 기록 예정|관부페리|…|\.\.\./g);
+      const m = s.match(/만화박물관|2박\s*3일|아파호텔|다목적\s*화장실|간몬해협\s*무장애\s*코스|in KANMON|현장 인터뷰 기록 예정|관부페리|…|\.\.\./g);
       if (m) svgBanned.push({ file: f, hits: m });
     }
-    console.log('[export] v12 SVG QA:', JSON.stringify(svgBanned));
+    console.log('[export] v13 SVG QA:', JSON.stringify(svgBanned));
 
+    const expectedDay2 = 'P04,P05,P08,P09,P11';
     const maxOv = Math.max(...overflows.map((o) => o.overflowMM), 0);
     if (
       maxOv > 0 ||
@@ -285,16 +296,21 @@ async function cdpExport(url) {
       (qa.dateHits && qa.dateHits.length > 0) ||
       (qa.bannedHits && qa.bannedHits.length > 0) ||
       qa.voicesEmptyVisible > 0 ||
-      !qa.hasMangaInDay2 ||
+      (qa.day2Cards || []).join(',') !== expectedDay2 ||
       (qa.mapBoxes || []).length !== 3 ||
       qa.mapSizeDiffPx > 1 ||
+      qa.insideMapPictos > 0 ||
+      qa.insideMapStatusHits > 0 ||
+      !qa.legendInFlap ||
+      !qa.notoHandOk ||
+      qa.oldNavyHandCount > 0 ||
       qa.circlePillOverlaps > 0 ||
       (qa.brokenImages && qa.brokenImages.length > 0) ||
       svgBanned.length > 0
     ) {
-      console.warn('[export] WARNING: One or more v12 checks flagged issues!');
+      console.warn('[export] WARNING: One or more v13 checks flagged issues!');
     } else {
-      console.log('[export] ALL v12 automated checks PASSED.');
+      console.log('[export] ALL v13 automated checks PASSED.');
     }
 
     // Measure exact sheet bounding rects mapped by data-side

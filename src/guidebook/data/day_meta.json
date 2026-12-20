@@ -45,35 +45,36 @@
   "2": {
     "badge": "DAY 2",
     "bigNum": "2",
-    "title": "해협 건너 모지코·고쿠라까지",
+    "title": "해협 건너 모지코까지, 바닷길 산책",
     "mapFile": "day2_kanmon.svg",
     "mapTitle": "시모노세키 · 모지코 + 고쿠라 인셋",
     "startLabel": "START · 하선 · 입국심사",
-    "goal": "숙소 복귀 · 휴식 → DAY 3–4",
-    "stops": ["P04", "P09", "P05", "P08", "P11", "P19"],
+    "goal": "숙소 휴식 → DAY 3–4",
+    "stops": ["P04", "P05", "P08", "P09", "P11"],
     "stopNotes": {
-      "P05": "관내 식당에서 점심",
-      "P08": "바나나맨 사진 · 선택",
-      "P19": "아루아루City 5~6층"
+      "P04": "편의시설 이용",
+      "P05": "돌고래쇼 · 근처에서 점심",
+      "P08": "관광 · 사진 촬영",
+      "P09": "전망대 관람",
+      "P11": "체크인 · 휴식"
     },
     "stopTitles": {
       "P04": "시모노세키항 국제터미널",
-      "P09": "카이쿄 유메타워",
       "P05": "카이쿄칸 수족관",
       "P08": "모지코 레트로",
-      "P11": "니시테츠 인 고쿠라",
-      "P19": "기타큐슈 만화박물관"
+      "P09": "카이쿄 유메타워",
+      "P11": "니시테츠 인 고쿠라"
     },
     "moves": {
-      "P04": { "mode": "walk", "label": "도보 10분" },
-      "P09": { "mode": "walk", "label": "도보 20분" },
-      "P05": { "mode": "ship", "label": "가라토 잔교 도보 · 연락선 5분" },
-      "P08": { "mode": "train", "label": "JR 모지코 → 고쿠라 약 15분" },
-      "P11": { "mode": "walk", "label": "도보 약 8분" }
+      "P04": { "mode": "walk", "label": "도보 약 31분" },
+      "P05": { "mode": "ship", "label": "도보 약 3분 · 가라토 잔교 · 연락선 5분" },
+      "P08": { "mode": "ship", "label": "연락선 5분 · 가라토 복귀 · 도보 약 23분" },
+      "P09": { "mode": "train", "label": "도보 약 10분 · 시모노세키항 경유 · JR 약 15분" }
     },
     "routeLegend": [
       { "type": "walk", "label": "도보" },
       { "type": "ferry", "label": "연락선" },
+      { "type": "ferry_ret", "label": "돌아옴" },
       { "type": "jr", "label": "JR" }
     ],
     "tipboxes": []
@@ -84,13 +85,13 @@
     "title": "고쿠라성 한 바퀴, 그리고 집으로",
     "mapFile": "day3_kokura.svg",
     "mapTitle": "고쿠라 · 오늘의 길",
-    "startLabel": "START · 니시테츠 인 고쿠라 출발",
+    "startLabel": "START · 숙소(니시테츠 인) 체크아웃",
     "startMove": { "mode": "walk", "label": "도보 약 17분" },
     "goal": "GOAL · 광주 복귀",
     "stops": ["P12", "P13", "P16", "P18"],
     "stopNotes": {
-      "P13": "관내에서 점심",
-      "P16": "발권 · 출국심사",
+      "P13": "점심 · 자유시간",
+      "P16": "탑승권 발권 · 출국심사",
       "P18": "다음 날 아침"
     },
     "stopTitles": {
@@ -100,7 +101,7 @@
       "P18": "부산항 도착 · 입국심사"
     },
     "moves": {
-      "P12": { "mode": "walk", "label": "도보 6분" },
+      "P12": { "mode": "walk", "label": "도보 약 10분" },
       "P13": { "mode": "train", "label": "도보 약 13분 · 숙소 짐 찾기 · JR 약 15분" },
       "P16": { "mode": "ship", "label": "부관훼리 · 배에서 하룻밤" }
     },

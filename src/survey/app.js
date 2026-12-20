@@ -248,13 +248,16 @@
           lng: sp.lng,
           name: sp.name,
           name_ja: sp.name_ja || cur.name_ja || '',
-          memo: sp.memo || cur.memo || ''
+          memo: sp.memo || cur.memo || '',
+          hidden: Boolean(sp.hidden)
         }));
       } else {
         map.set(sp.place_id, Object.assign({}, sp));
       }
     });
-    return Array.from(map.values()).sort((a, b) => (Number(a.day) - Number(b.day)) || (Number(a.seq) - Number(b.seq)));
+    return Array.from(map.values())
+      .filter((p) => !p.hidden)
+      .sort((a, b) => (Number(a.day) - Number(b.day)) || (Number(a.seq) - Number(b.seq)));
   }
 
   function getPlace(placeId) {

@@ -170,12 +170,12 @@ body.bleed .sheet-outer .sheet {
   pointer-events: none;
 }
 
-/* v12: NO ellipsis / NO line-clamp anywhere */
+/* v13: NO ellipsis / NO line-clamp anywhere */
 .v12-copy-line {
   display: flex;
   gap: 1mm;
   align-items: flex-start;
-  line-height: 1.22;
+  line-height: 1.24;
   overflow-wrap: break-word;
 }
 
@@ -209,11 +209,11 @@ body.bleed .sheet-outer .sheet {
   flex: none;
 }
 
-/* v12: Unified inside map container (strictly identical WxH across DAY 1, 2, 3-4) */
+/* v13: Unified inside map container (strictly identical WxH across DAY 1, 2, 3-4) — route symbols ONLY (B5) */
 .v12-mapbox {
   position: relative;
   width: 125mm;
-  height: 55mm;
+  height: 50mm;
   margin-top: 1.4mm;
   border-radius: 1.4mm;
   overflow: hidden;
@@ -226,7 +226,7 @@ body.bleed .sheet-outer .sheet {
 .v12-map-canvas {
   position: relative;
   width: 100%;
-  height: 44.5mm;
+  height: 44.8mm;
   flex: none;
   background: #cfe3f0;
   overflow: hidden;
@@ -241,43 +241,24 @@ body.bleed .sheet-outer .sheet {
 }
 
 .v12-map-legend {
-  height: 10.5mm;
+  height: 5.2mm;
   flex: none;
   background: #f8fafc;
   border-top: 0.3mm solid #1c3561;
-  padding: 0.7mm 1.6mm;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.65mm;
-}
-
-.v12-map-legend-top {
+  padding: 0 2mm;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5mm;
-  font-size: 4.9pt;
+  gap: 3mm;
+  font-size: 5.2pt;
   font-weight: 800;
   color: #1c3561;
-  line-height: 1;
-}
-
-.v12-map-legend-icons {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1mm;
-  font-size: 4.6pt;
-  font-weight: 700;
-  color: #334155;
   line-height: 1;
 }
 
 .v12-map-legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.65mm;
+  gap: 0.9mm;
   white-space: nowrap;
 }
 
@@ -311,7 +292,42 @@ body.bleed .sheet-outer .sheet {
   z-index: 2;
 }
 
-/* v12 Timeline: thin 1.2mm spine, non-overlapping Navy circle + right-offset movement pill */
+/* C2: Google Noto Color Emoji 👉 SVG sized to heading height, NO background box */
+.v13-hand-svg {
+  height: 1.05em;
+  width: auto;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 1.2mm;
+  flex: none;
+}
+
+/* C1: Single consolidated pictogram legend block on outside left panel bottom */
+.v13-picto-legend {
+  background: #f4f6f9;
+  border: 0.32mm solid #cbd5e1;
+  border-radius: 1.8mm;
+  padding: 2.2mm 2.8mm;
+}
+
+.v13-picto-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4mm 2mm;
+  margin-top: 1.2mm;
+}
+
+.v13-picto-cell {
+  display: flex;
+  align-items: center;
+  gap: 1.3mm;
+  font-size: 6.2pt;
+  font-weight: 700;
+  color: #1d2026;
+  white-space: nowrap;
+}
+
+/* Timeline: thin 1.2mm spine, non-overlapping Navy circle + right-offset movement pill */
 .v12-timeline {
   position: relative;
   padding-left: 8.6mm;
@@ -348,7 +364,7 @@ body.bleed .sheet-outer .sheet {
 
 .v12-move-row {
   position: relative;
-  margin: 0.55mm 0;
+  margin: 0.7mm 0;
   display: flex;
   align-items: center;
 }
@@ -360,14 +376,14 @@ body.bleed .sheet-outer .sheet {
   background: #ffffff;
   border: 0.32mm solid #f08a00;
   border-radius: 999px;
-  padding: 0.28mm 1.8mm;
-  font-size: 5.0pt;
+  padding: 0.3mm 1.9mm;
+  font-size: 5.1pt;
   font-weight: 800;
   color: #1c3561;
   line-height: 1.15;
 }
 
-/* v12 Photo-first Card */
+/* Photo-first Card */
 .v12-stop-card {
   position: relative;
   margin: 0;
@@ -383,7 +399,7 @@ body.bleed .sheet-outer .sheet {
 .v12-card-head {
   background: #1c3561;
   color: #ffffff;
-  padding: 0.35mm 1.6mm;
+  padding: 0.38mm 1.6mm;
   display: flex;
   align-items: center;
   gap: 1.2mm;
@@ -394,9 +410,9 @@ body.bleed .sheet-outer .sheet {
   margin-left: auto;
   background: #fff3c4;
   color: #1c3561;
-  font-size: 4.8pt;
+  font-size: 4.9pt;
   font-weight: 900;
-  padding: 0.15mm 1.2mm;
+  padding: 0.16mm 1.2mm;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -404,9 +420,9 @@ body.bleed .sheet-outer .sheet {
 .v12-card-stay {
   background: #f08a00;
   color: #ffffff;
-  font-size: 4.8pt;
+  font-size: 4.9pt;
   font-weight: 900;
-  padding: 0.15mm 1.2mm;
+  padding: 0.16mm 1.2mm;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -414,8 +430,8 @@ body.bleed .sheet-outer .sheet {
 .v12-card-body {
   display: grid;
   grid-template-columns: 62mm 1fr;
-  gap: 1.3mm;
-  padding: 0.6mm 1.1mm 0.6mm 0.6mm;
+  gap: 1.4mm;
+  padding: 0.65mm 1.2mm 0.65mm 0.65mm;
   align-items: stretch;
 }
 
@@ -423,7 +439,7 @@ body.bleed .sheet-outer .sheet {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.7mm;
+  gap: 0.8mm;
   min-width: 0;
 }
 
@@ -437,8 +453,8 @@ body.bleed .sheet-outer .sheet {
 .v12-card-meas {
   background: #fff3c4;
   border-radius: 0.7mm;
-  padding: 0.25mm 1mm;
-  font-size: 4.9pt;
+  padding: 0.28mm 1.1mm;
+  font-size: 5pt;
   color: #1d2026;
   display: flex;
   justify-content: space-between;

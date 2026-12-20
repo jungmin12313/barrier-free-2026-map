@@ -193,6 +193,12 @@ for (const prefix of ['src/guidebook', 'dist/guidebook']) {
     const rel = `${prefix}/assets/maps/${m}`;
     assert(fs.existsSync(path.join(rootDir, rel)), `Missing guidebook map SVG: ${rel}`);
   }
+  const handSvgRel = `${prefix}/assets/icons/emoji_u1f449.svg`;
+  assert(fs.existsSync(path.join(rootDir, handSvgRel)), `Missing Noto Emoji hand SVG: ${handSvgRel}`);
+  if (fs.existsSync(path.join(rootDir, handSvgRel))) {
+    const svgTxt = fs.readFileSync(path.join(rootDir, handSvgRel), 'utf8');
+    assert(svgTxt.includes('<svg'), `${handSvgRel} must contain valid <svg>`);
+  }
 }
 
 if (errors.length > 0) {
