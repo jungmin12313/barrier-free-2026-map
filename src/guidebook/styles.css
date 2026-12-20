@@ -140,7 +140,7 @@ body {
 }
 
 .pnl-pad {
-  padding: 7mm 7mm 5mm;
+  padding: 5.5mm 6.5mm 4.5mm;
 }
 
 /* Bleed Mode (?bleed=1): +3mm each side -> 426x303mm */
@@ -170,18 +170,13 @@ body.bleed .sheet-outer .sheet {
   pointer-events: none;
 }
 
-/* Clamp helper to prevent 297mm panel overflow */
-.clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.clamp-1 {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+/* v11: NO ellipsis / NO line-clamp anywhere */
+.v11-copy-line {
+  display: flex;
+  gap: 1.2mm;
+  align-items: flex-start;
+  line-height: 1.24;
+  overflow-wrap: break-word;
 }
 
 /* Photo placeholders & real images */
@@ -196,8 +191,8 @@ body.bleed .sheet-outer .sheet {
   justify-content: center;
   text-align: center;
   color: rgba(255, 255, 255, 0.94);
-  font-size: 6.2pt;
-  line-height: 1.28;
+  font-size: 6pt;
+  line-height: 1.24;
 }
 
 .v10-photo img {
@@ -208,16 +203,77 @@ body.bleed .sheet-outer .sheet {
 }
 
 .v10-photo svg.cam {
-  width: 6.2mm;
-  height: 6.2mm;
+  width: 5.5mm;
+  height: 5.5mm;
   opacity: 0.85;
   flex: none;
+}
+
+/* v11 Movement connector strip & segment photo */
+.v11-leg {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.4mm;
+  margin: 0.6mm 0;
+  padding: 0.5mm 1.6mm;
+  background: #f8fafc;
+  border: 0.25mm solid #cbd5e1;
+  border-radius: 1.2mm;
+  font-size: 5.4pt;
+  color: #334155;
+}
+
+.v11-leg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9mm;
+  background: #fff3c4;
+  color: #1c3561;
+  border: 0.25mm solid #f08a00;
+  border-radius: 2mm;
+  padding: 0.25mm 1.4mm;
+  font-weight: 900;
+  white-space: nowrap;
+  flex: none;
+}
+
+.v11-leg-stage {
+  flex: 1;
+  line-height: 1.2;
+  color: #334155;
+  font-weight: 600;
+}
+
+.v11-seg-photo {
+  width: 14mm;
+  height: 8.5mm;
+  border-radius: 0.8mm;
+  overflow: hidden;
+  border: 0.25mm dashed #94a3b8;
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5pt;
+  font-weight: 700;
+  color: #475569;
+  text-align: center;
+  line-height: 1.1;
+  flex: none;
+}
+
+.v11-seg-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* Map frames */
 .v10-mapbox {
   position: relative;
-  margin-top: 2.2mm;
+  margin-top: 1.8mm;
   border-radius: 1.4mm;
   overflow: hidden;
   border: 0.4mm solid #1c3561;
@@ -228,7 +284,8 @@ body.bleed .sheet-outer .sheet {
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
+  object-fit: contain;
+  background: #cfe3f0;
 }
 
 .v10-map-tag {
@@ -237,11 +294,24 @@ body.bleed .sheet-outer .sheet {
   top: 0;
   background: #1c3561;
   color: #ffffff;
-  font-size: 6.4pt;
+  font-size: 6.2pt;
   font-weight: 900;
-  padding: 0.5mm 2mm;
+  padding: 0.45mm 1.9mm;
   border-radius: 0 0 1.2mm 0;
   z-index: 2;
+}
+
+/* Card separation divider */
+.v11-stop-card {
+  position: relative;
+  margin: 0.45mm 0;
+  padding-bottom: 0.45mm;
+  border-bottom: 0.25mm dashed #cbd5e1;
+}
+
+.v11-stop-card:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 /* Print mode (?mode=print or browser print) */
@@ -251,7 +321,9 @@ body.print-mode {
 
 body.print-mode .toolbar,
 body.print-mode .print-guide-bar,
-body.print-mode .cap {
+body.print-mode .cap,
+body.print-mode .seg-photo-empty,
+body.print-mode .voices-empty-box {
   display: none !important;
 }
 
@@ -280,7 +352,9 @@ body.print-mode.show-guides .fold {
   }
   .toolbar,
   .print-guide-bar,
-  .cap {
+  .cap,
+  .seg-photo-empty,
+  .voices-empty-box {
     display: none !important;
   }
   .sheet-wrap {

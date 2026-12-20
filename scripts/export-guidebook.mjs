@@ -214,10 +214,58 @@ async function cdpExport(url) {
 
     // Log per-panel overflow check (mm beyond 297mm)
     const ovRes = await send('Runtime.evaluate', {
-      expression: 'Array.from(document.querySelectorAll(".pnl")).map((p, idx) => { const r = p.getBoundingClientRect(); let mx = r.top; p.querySelectorAll("*").forEach(e => { const b = e.getBoundingClientRect(); if (b.height > 0 && b.width > 0 && getComputedStyle(e).position !== "absolute") mx = Math.max(mx, b.bottom); }); return { idx: idx + 1, overflowMM: Math.round(((mx - r.bottom) * 25.4) / 96 * 10) / 10 }; })',
+      expression: 'Array.from(document.querySelectorAll(".pnl")).map((p, idx) => { const r = p.getBoundingClientRect(); let mx = r.top; p.querySelectorAll("*").forEach(e => { const st = getComputedStyle(e); if (st.display === "none" || st.visibility === "hidden") return; const b = e.getBoundingClientRect(); if (b.height > 0 && b.width > 0 && st.position !== "absolute") mx = Math.max(mx, b.bottom); }); return { idx: idx + 1, overflowMM: Math.round(((mx - r.bottom) * 25.4) / 96 * 10) / 10 }; })',
       returnByValue: true
     });
-    console.log('[export] Panel overflow check (mm):', JSON.stringify(ovRes.result.value));
+    const overflows = ovRes.result.value || [];
+    console.log('[export] Panel overflow check (mm):', JSON.stringify(overflows));
+
+    // Automated v11 acceptance checks (DOM text, CSS ellipsis, dates, banned terms, print-hidden placeholders)
+    const qaRes = await send('Runtime.evaluate', {
+      expression: `(() => {
+        const text = document.body.innerText || '';
+        const ellipsisTextHits = (text.match(/…|\\.\\.\\./g) || []).length;
+        const dateHits = text.match(/12\\.2[0-3]|12월|\\([일월화수목금토]\\)|\\d{1,2}\\.\\d{2}\\s+[일월화수목금토]/g) || [];
+        const bannedHits = text.match(/다목적\\s*화장실|간몬해협\\s*무장애\\s*코스|in KANMON|현장 인터뷰 기록 예정|관부페리/g) || [];
+        const segEmptyVisible = Array.from(document.querySelectorAll('.seg-photo-empty')).filter(el => getComputedStyle(el).display !== 'none').length;
+        const voicesEmptyVisible = Array.from(document.querySelectorAll('.voices-empty-box')).filter(el => getComputedStyle(el).display !== 'none').length;
+        let cssEllipsisCount = 0;
+        document.querySelectorAll('.pnl *').forEach(el => {
+          const st = getComputedStyle(el);
+          if (st.textOverflow === 'ellipsis' || (st.webkitLineClamp && st.webkitLineClamp !== 'none')) cssEllipsisCount++;
+        });
+        return { ellipsisTextHits, cssEllipsisCount, dateHits, bannedHits, segEmptyVisible, voicesEmptyVisible };
+      })()`,
+      returnByValue: true
+    });
+    const qa = qaRes.result.value || {};
+    console.log('[export] v11 DOM QA:', JSON.stringify(qa));
+
+    // Check all 4 SVG map files for banned terms
+    const svgDir = path.join(distDir, 'guidebook', 'assets', 'maps');
+    const svgBanned = [];
+    for (const f of ['day1_sea_route.svg', 'day2_kanmon.svg', 'day3_kokura.svg', 'back_tourmap.svg']) {
+      const s = fs.readFileSync(path.join(svgDir, f), 'utf8');
+      const m = s.match(/다목적\s*화장실|간몬해협\s*무장애\s*코스|in KANMON|현장 인터뷰 기록 예정|관부페리|…|\.\.\./g);
+      if (m) svgBanned.push({ file: f, hits: m });
+    }
+    console.log('[export] v11 SVG QA:', JSON.stringify(svgBanned));
+
+    const maxOv = Math.max(...overflows.map((o) => o.overflowMM), 0);
+    if (
+      maxOv > 0 ||
+      qa.ellipsisTextHits > 0 ||
+      qa.cssEllipsisCount > 0 ||
+      (qa.dateHits && qa.dateHits.length > 0) ||
+      (qa.bannedHits && qa.bannedHits.length > 0) ||
+      qa.segEmptyVisible > 0 ||
+      qa.voicesEmptyVisible > 0 ||
+      svgBanned.length > 0
+    ) {
+      console.warn('[export] WARNING: One or more v11 checks flagged issues!');
+    } else {
+      console.log('[export] ALL v11 automated checks PASSED (overflow <= 0, zero ellipsis, zero dates, zero banned terms, print placeholders hidden).');
+    }
 
     // Measure exact sheet bounding rects mapped by data-side
     const rectRes = await send('Runtime.evaluate', {
