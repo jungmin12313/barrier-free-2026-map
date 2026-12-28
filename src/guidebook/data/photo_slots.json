@@ -1,0 +1,23 @@
+{
+  "_note": "가이드북 대표사진 칸 지정. url이 null이면 기존 방식(role 기반)으로 찾고, 그래도 없으면 빈칸 표시. 사진 교체 시 이 파일만 수정.",
+  "places": {
+    "P02": { "client_id": "e72eb98e-61d3-4275-8bf1-b8b97a3d8ba1", "url": "https://drive.google.com/thumbnail?id=1BT0SdvEPTTMABh5SI5jthRFKc83ZQNiH&sz=w1600", "alt": "부산항 국제여객터미널 장애인 화장실 입구" },
+    "P03": { "client_id": "6798efdb-96c5-452b-a297-fa97f5dd0ced", "url": "https://drive.google.com/thumbnail?id=1295arMW9XF4CO6zKf7ZQ9bkKTRSUp9Ks&sz=w1600", "alt": "부관훼리 승선 브리지" },
+    "P04": { "client_id": "bbae93e1-8d66-4625-8745-e6d4b3d4a0ef", "url": "https://drive.google.com/thumbnail?id=1Fymo3eU-X7pdIWUDrCxWCITEFluN-Ptc&sz=w1600", "alt": "시모노세키항 터미널 하선 통로" },
+    "P05": { "client_id": "d7ece6d3-f094-46e9-9e67-2697e868f288", "url": "https://drive.google.com/thumbnail?id=1wIRMF5iOJ8nT3NQDU_Ti9ToqJPo5t9yp&sz=w1600", "alt": "카이쿄칸 진입 경사로" },
+    "P08": { "client_id": "drive-1lN-HCN-8jxABqxni-gB1nINbQlK-BZ_E", "url": "https://drive.google.com/thumbnail?id=1jdQAX1USl6lA9bwLg3af3LAOvyJY1ZBQ&sz=w1600", "alt": "모지코 도착 승강장 통로" },
+    "P09": { "client_id": "drive-1b4qoT3QG-1ri5N9NK-0FMVvu-Vli6QGg", "url": "https://drive.google.com/thumbnail?id=19Z_0Nern4B3CSDqr2Tk_9OdwQoyXk1tr&sz=w1600", "alt": "카이쿄 유메타워 출입구 경사로" },
+    "P11": { "client_id": null, "url": null, "alt": "니시테츠 인 고쿠라" },
+    "P12": { "client_id": "drive-1lmrGgcZr9IWBm8Lp24YItkYgOPcYqiyJ", "url": "https://drive.google.com/thumbnail?id=1jJpaFx9eL6h0EZL-NI6KPJ2jUQwhzjsl&sz=w1600", "alt": "고쿠라성 출입구를 지나는 휠체어" },
+    "P13": { "client_id": "drive-16tXtQCeX20zRhYq8pN7o8P-c96viYffU", "url": "https://drive.google.com/thumbnail?id=1B3VVA31at_slsxQXfbX63YMpfL0P8B2l&sz=w1600", "alt": "리버워크 기타큐슈 엘리베이터 앞" },
+    "P16": { "client_id": "338d5437-4f23-4389-97e5-cc7110b281ff", "url": "https://drive.google.com/thumbnail?id=16HMmi0ftPwKIeXx4gE-MGlf1XCpECstT&sz=w1600", "alt": "시모노세키항 국제터미널 엘리베이터 안내" },
+    "P18": { "client_id": "f296556a-6d62-4957-875f-7235165f4097", "url": "https://drive.google.com/thumbnail?id=1WwAze2bCoR6iT_8CZjzUhArSD27zPQ-S&sz=w1600", "alt": "부산항 입·출국장 안내 표지" }
+  },
+  "people": [
+    { "caption": "승선하는 참가자", "client_id": "acb6b88a-d4ff-4c1d-b053-a25b8411d28e", "url": "https://drive.google.com/thumbnail?id=12nwIxHCxdhlk_up-kxH_I67DF6QpOcMK&sz=w1600" },
+    { "caption": "경사 재는 조사팀", "client_id": "f263307d-dcb8-47ca-a646-f07ce8c852f4", "url": "https://drive.google.com/thumbnail?id=18RsorvZvl2jI2Yq4Z2c1FNztqA4qAro8&sz=w1600" },
+    { "caption": "카이쿄칸 앞에서 함께", "client_id": "drive-1xV7GoVcg3k6Zudfo5VOu-k0rZ3CDAiQd", "url": "https://drive.google.com/thumbnail?id=1Ht_wE_fzFxqxDe0jXZXV1pZCcLXYKWHK&sz=w1600" },
+    { "caption": "고쿠라 거리 산책", "client_id": "drive-10-0YgFaJEAHOHgPX7Paw4_B6MRC0E0nl", "url": "https://drive.google.com/thumbnail?id=1gCP-pQinuuGIATl94TCK3xkkSUy3gIlc&sz=w1600" }
+  ],
+  "cover_main": { "caption": "간몬해협이 보이는 산책 데크", "client_id": "drive-1qTM45cFQamFal0GRBeBYyUCAVbbcH8P5", "url": "https://drive.google.com/thumbnail?id=15o_q0hEb0bwF-gDXLMNMg7G6N3NgpBk5&sz=w1600" }
+}

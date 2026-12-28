@@ -878,14 +878,14 @@
       </div>
 
       <div class="day-tabs" role="tablist" aria-label="일정 선택">
-        <button type="button" class="day-tab ${state.activeDay === 1 ? 'active' : ''}" data-day="1"><strong>DAY 1</strong><span>12/20 (일)</span></button>
-        <button type="button" class="day-tab ${state.activeDay === 2 ? 'active' : ''}" data-day="2"><strong>DAY 2</strong><span>12/21 (월)</span></button>
-        <button type="button" class="day-tab ${state.activeDay === 3 ? 'active' : ''}" data-day="3"><strong>DAY 3</strong><span>12/22~23</span></button>
+        <button type="button" class="day-tab ${state.activeDay === 1 ? 'active' : ''}" data-day="1"><strong>DAY 1</strong><span>12/21 (월)</span></button>
+        <button type="button" class="day-tab ${state.activeDay === 2 ? 'active' : ''}" data-day="2"><strong>DAY 2</strong><span>12/22 (화)</span></button>
+        <button type="button" class="day-tab ${state.activeDay === 3 ? 'active' : ''}" data-day="3"><strong>DAY 3</strong><span>12/23~24</span></button>
       </div>
 
       <div id="placeList">
         ${dayPlaces.map(cardHtml).join('')}
-        ${extraDay4.length ? `<div class="section-divider">12/23 (수) 부산 도착</div>${extraDay4.map(cardHtml).join('')}` : ''}
+        ${extraDay4.length ? `<div class="section-divider">12/24 (목) 부산 도착</div>${extraDay4.map(cardHtml).join('')}` : ''}
       </div>
     `;
 
@@ -1459,9 +1459,9 @@
 
     container.innerHTML = `
       <div class="day-tabs">
-        <button type="button" class="day-tab ${state.auditDay === 1 ? 'active' : ''}" data-audit-day="1"><strong>DAY 1</strong><span>12/20</span></button>
-        <button type="button" class="day-tab ${state.auditDay === 2 ? 'active' : ''}" data-audit-day="2"><strong>DAY 2</strong><span>12/21</span></button>
-        <button type="button" class="day-tab ${state.auditDay === 3 ? 'active' : ''}" data-audit-day="3"><strong>DAY 3</strong><span>12/22~23</span></button>
+        <button type="button" class="day-tab ${state.auditDay === 1 ? 'active' : ''}" data-audit-day="1"><strong>DAY 1</strong><span>12/21</span></button>
+        <button type="button" class="day-tab ${state.auditDay === 2 ? 'active' : ''}" data-audit-day="2"><strong>DAY 2</strong><span>12/22</span></button>
+        <button type="button" class="day-tab ${state.auditDay === 3 ? 'active' : ''}" data-audit-day="3"><strong>DAY 3</strong><span>12/23~24</span></button>
       </div>
 
       <div class="audit-summary">

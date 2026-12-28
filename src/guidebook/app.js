@@ -141,7 +141,7 @@
     const bg = `linear-gradient(160deg,${tone} 0%,${tone}cc 45%,#2d3b48 140%)`;
     const cap = normalizeTerm(caption);
     if (url) {
-      return `<div class="v10-photo" style="background:${bg}"><img src="${esc(url)}" alt="${esc(cap)}" /></div>`;
+      return `<div class="v10-photo" style="background:${bg}"><img src="${esc(url)}" alt="${esc(cap)}" referrerpolicy="no-referrer" /></div>`;
     }
     return `<div class="v10-photo" style="background:${bg}">${CAM_GLYPH}<span style="padding:0 1.2mm">${esc(cap)}</span></div>`;
   }
@@ -402,11 +402,12 @@
   }
 
   async function loadGuidebookMeta() {
-    const [dayMeta, contacts] = await Promise.all([
+    const [dayMeta, contacts, photoSlots] = await Promise.all([
       fetch('./data/day_meta.json').then((r) => r.json()),
-      fetch('./data/contacts.json').then((r) => r.json())
+      fetch('./data/contacts.json').then((r) => r.json()),
+      fetch('./data/photo_slots.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
     ]);
-    return { dayMeta, contacts };
+    return { dayMeta, contacts, photoSlots: photoSlots || {} };
   }
 
   function mergeLocalIntoBundle(bundle, local) {
@@ -569,7 +570,11 @@
     return list.slice(0, limit).map((ph) => ph.dataUrl || ph.url || '').filter(Boolean);
   }
 
-  function getCoverPhotoUrl(bundle, pid) {
+  function getCoverPhotoUrl(bundle, pid, photoSlots) {
+    const slot = photoSlots && photoSlots.places && photoSlots.places[pid];
+    if (slot && typeof slot.url === 'string' && slot.url.trim()) {
+      return slot.url.trim();
+    }
     const list = (bundle.photos || [])
       .filter((ph) => ph.place_id === pid && ph.role === 'cover')
       .sort((a, b) => String(b.client_ts || '').localeCompare(String(a.client_ts || '')));
@@ -680,11 +685,13 @@
     `;
   }
 
-  function renderPhotoCard(bundle, p, num, meta, photoH, maxChars) {
+  function renderPhotoCard(bundle, p, num, meta, photoH, maxChars, photoSlots) {
     const title = (meta.stopTitles && meta.stopTitles[p.place_id]) || normalizeTerm(p.name);
     const note = (meta.stopNotes && meta.stopNotes[p.place_id]) || '';
     const stay = DEFAULT_STAY[p.place_id] || '';
-    const photoUrl = getCoverPhotoUrl(bundle, p.place_id);
+    const slot = photoSlots && photoSlots.places && photoSlots.places[p.place_id];
+    const photoUrl = getCoverPhotoUrl(bundle, p.place_id, photoSlots);
+    const photoAlt = (slot && slot.alt) || title;
     const tone = DEFAULT_TONE[p.place_id] || '#8ea6bd';
     const { tips, info } = getCardCopy(bundle, p, maxChars);
 
@@ -700,7 +707,7 @@
           </div>
           <div class="v12-card-body">
             <div style="width:62mm;height:${photoH}mm;background:#e2e8f0;border-radius:.8mm;overflow:hidden;flex:none">
-              ${photoBox(photoUrl, title, tone)}
+              ${photoBox(photoUrl, photoAlt, tone)}
             </div>
             <div class="v12-card-right">
               <div style="font-size:5.75pt;color:${INK};display:flex;flex-direction:column;gap:1mm">
@@ -746,7 +753,7 @@
     `;
   }
 
-  function renderDayPanel(bundle, dayMeta, dayKey, widthMM, photoH, maxChars) {
+  function renderDayPanel(bundle, dayMeta, dayKey, widthMM, photoH, maxChars, photoSlots) {
     const meta = dayMeta[dayKey];
     const places = bundle.places || [];
     const stops = (meta.stops || []).map((pid) => findPlace(places, pid));
@@ -755,7 +762,7 @@
     let html = '';
     if (meta.startMove) html += renderMovePill(meta.startMove);
     stops.forEach((p, idx) => {
-      html += renderPhotoCard(bundle, p, idx + 1, meta, photoH, maxChars);
+      html += renderPhotoCard(bundle, p, idx + 1, meta, photoH, maxChars, photoSlots);
       if (moves[p.place_id]) html += renderMovePill(moves[p.place_id]);
     });
 
@@ -783,7 +790,7 @@
 
   /* -------------------- Outside Sheet: Left Flap (138) | Back (141) | Cover (141) -------------------- */
   // C1 + C2 + C3 + C4: 2x2 photos + 9 phrases w/ official Noto 👉 SVG + contacts/QR + SINGLE pictogram legend at bottom
-  function renderFlap(bundle, contacts, w = 138) {
+  function renderFlap(bundle, contacts, photoSlots, w = 138) {
     const peopleUrls = getLatestPhotosByRole(bundle, 'people', 4);
     const peopleDefs = [
       ['승선하는 참가자', '#7f9fc0'],
@@ -791,11 +798,16 @@
       ['연락선 위에서', '#a9b9c9'],
       ['고쿠라 거리 산책', '#b9a6c9']
     ];
-    const peopleGrid = peopleDefs.map(([cap, tone], i) => `
+    const peopleGrid = peopleDefs.map(([cap, tone], i) => {
+      const slot = photoSlots && Array.isArray(photoSlots.people) ? photoSlots.people[i] : null;
+      const url = (slot && typeof slot.url === 'string' && slot.url.trim()) ? slot.url.trim() : (peopleUrls[i] || '');
+      const caption = (slot && slot.caption) || cap;
+      return `
       <div style="height:33mm;border-radius:1.4mm;overflow:hidden;border:.35mm solid #cbd5e1">
-        ${photoBox(peopleUrls[i] || '', cap, tone)}
+        ${photoBox(url, caption, tone)}
       </div>
-    `).join('');
+    `;
+    }).join('');
 
     const dot = (html) => `<div style="display:flex;gap:1.4mm;align-items:baseline"><span style="width:2mm;height:2mm;border-radius:50%;background:#1f63b0;flex:none"></span><span>${html}</span></div>`;
     const peopleBox = `
@@ -978,8 +990,12 @@
     return `<div class="pnl pnl-pad" style="width:${w}mm">${renderVoicesBlock(bundle)}${renderBackBox('3박 4일 일정표', schedHtml, '#f3f5f8')}</div>`;
   }
 
-  function renderCover(bundle, w = 141) {
-    const coverUrl = getLatestPhotosByRole(bundle, 'cover_main', 1)[0] || '';
+  function renderCover(bundle, photoSlots, w = 141) {
+    const coverSlot = photoSlots && photoSlots.cover_main;
+    const coverUrl = (coverSlot && typeof coverSlot.url === 'string' && coverSlot.url.trim())
+      ? coverSlot.url.trim()
+      : (getLatestPhotosByRole(bundle, 'cover_main', 1)[0] || '');
+    const coverCap = (coverSlot && coverSlot.caption) || '표지 사진 — 간몬해협을 건너는 연락선 위에서';
     const reasons = [
       '부산에서 배로 하룻밤 — 공항 이동 없이 닿는 가장 가까운 해외',
       '기타큐슈·시모노세키를 잇는 짧고 평탄한 해안·도심 동선',
@@ -1001,7 +1017,7 @@
     return `
       <div class="pnl" style="width:${w}mm">
         <div style="position:absolute;left:0;top:0;width:${w}mm;height:196mm">
-          ${photoBox(coverUrl, '표지 사진 — 간몬해협을 건너는 연락선 위에서', '#6f9fc0')}
+          ${photoBox(coverUrl, coverCap, '#6f9fc0')}
         </div>
         <div style="position:absolute;left:7mm;top:8mm;display:flex;align-items:center">
           <span style="font-family:Georgia,serif;font-size:22pt;font-weight:400;color:#fff;border:.4mm solid #fff;padding:0 2mm;line-height:1.1;background:rgba(28,53,97,.35)">01</span>
@@ -1042,18 +1058,18 @@
   }
 
   function renderLeaflet(bundle, meta, bleed, sourceLabel) {
-    const { dayMeta, contacts } = meta;
+    const { dayMeta, contacts, photoSlots } = meta;
     // B6 Photo-first heights: DAY 1 = 62×54mm (2 cards), DAY 2 = 62×31mm (5 cards!), DAY 3–4 = 62×38mm (4 cards)
     const insideHtml =
-      renderDayPanel(bundle, dayMeta, '1', 141, 54, 52) +
-      renderDayPanel(bundle, dayMeta, '2', 141, 31, 46) +
-      renderDayPanel(bundle, dayMeta, '3', 138, 38, 48) +
+      renderDayPanel(bundle, dayMeta, '1', 141, 54, 52, photoSlots) +
+      renderDayPanel(bundle, dayMeta, '2', 141, 31, 46, photoSlots) +
+      renderDayPanel(bundle, dayMeta, '3', 138, 38, 48, photoSlots) +
       fold(141) + fold(282);
 
     const outsideHtml =
-      renderFlap(bundle, contacts, 138) +
+      renderFlap(bundle, contacts, photoSlots, 138) +
       renderBackCover(bundle, 141) +
-      renderCover(bundle, 141) +
+      renderCover(bundle, photoSlots, 141) +
       fold(138) + fold(279);
 
     document.getElementById('app').innerHTML = `
@@ -1105,6 +1121,9 @@
             const iconSummary = IKEY.map(([k, , lbl]) => `${lbl}: ${statusText[resolveIconStatus(bundle, p.place_id, k)]}`).join(', ');
             const speech = `${idx + 1}번 ${pName}. ${note}. 이렇게 하면 편해요: ${tips}. 알아두면 좋아요: ${info}. ${iconSummary}.`;
             const mv = moves[p.place_id];
+            const photoSlot = meta.photoSlots && meta.photoSlots.places && meta.photoSlots.places[p.place_id];
+            const photoUrl = getCoverPhotoUrl(bundle, p.place_id, meta.photoSlots);
+            const photoAlt = (photoSlot && photoSlot.alt) || pName;
             return `
               <article class="reader-place" id="${esc(p.place_id)}">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
@@ -1114,6 +1133,7 @@
                   </div>
                   <button type="button" class="reader-btn" data-speak="${esc(speech)}" aria-label="${esc(pName)} 읽어주기">🔊 듣기</button>
                 </div>
+                ${photoUrl ? `<img src="${esc(photoUrl)}" alt="${esc(photoAlt)}" referrerpolicy="no-referrer" style="width:100%;max-height:260px;object-fit:cover;border-radius:10px;margin:8px 0;display:block;" />` : ''}
                 <p style="margin:6px 0"><strong>✔ 이렇게 하면 편해요:</strong> ${esc(tips)}</p>
                 <p style="margin:6px 0"><strong>ⓘ 알아두면 좋아요:</strong> ${esc(info)}</p>
                 <p style="font-size:0.9em;color:#334155"><strong>시설:</strong> ${esc(iconSummary)}</p>
