@@ -1063,6 +1063,460 @@
     .toast[hidden] {
       display: none;
     }
+
+    /* Accessible Place Modal: Mobile Bottom Sheet / PC 420px Right Glass Panel */
+    .modal-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(17, 17, 17, 0.38);
+    }
+
+    .modal-scrim[hidden] {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .modal-scrim {
+        display: none !important;
+      }
+    }
+
+    .place-modal {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 56vh;
+      max-height: 92vh;
+      z-index: 120;
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: var(--glass-border);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: height 0.22s ease;
+    }
+
+    .place-modal[hidden] {
+      display: none;
+    }
+
+    .place-modal[data-sheet-state="full"] {
+      height: 92vh;
+    }
+
+    @media (min-width: 768px) {
+      .place-modal {
+        top: 76px;
+        right: 16px;
+        bottom: 16px;
+        left: auto;
+        width: 420px;
+        height: auto !important;
+        max-height: none;
+        border-radius: var(--radius-lg);
+      }
+    }
+
+    .sheet-handle-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 28px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      flex-shrink: 0;
+      touch-action: none;
+    }
+
+    .sheet-handle-bar {
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--info-line-divider);
+    }
+
+    @media (min-width: 768px) {
+      .sheet-handle-btn {
+        display: none;
+      }
+    }
+
+    .place-modal-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--gray-300);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .modal-header-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .modal-no-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      color: white;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      background: var(--info-day-3);
+    }
+
+    .modal-no-badge[data-day="2"] {
+      background: var(--info-day-2);
+    }
+
+    .modal-no-badge[data-day="3"] {
+      background: var(--info-day-3);
+    }
+
+    .modal-title-group {
+      min-width: 0;
+    }
+
+    .modal-day-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .modal-day-pill {
+      display: inline-flex;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      color: white;
+      background: var(--info-day-3);
+    }
+
+    .modal-day-pill[data-day="2"] {
+      background: var(--info-day-2);
+    }
+
+    .modal-day-pill[data-day="3"] {
+      background: var(--info-day-3);
+    }
+
+    .modal-read-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand-blue-text);
+      text-decoration: underline;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-strong);
+      line-height: 1.25;
+    }
+
+    .modal-title-ja {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--gray-600);
+    }
+
+    .modal-close-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gray-300);
+      background: var(--gray-50);
+      color: var(--gray-900);
+      font-size: 18px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .place-modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-carousel {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--info-surface-panel);
+      border: 1px solid var(--gray-300);
+    }
+
+    .modal-carousel img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-carousel-empty {
+      padding: 28px 16px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gray-700);
+      background: var(--info-surface-panel);
+      border: 1px dashed var(--info-line-divider);
+      border-radius: var(--radius-md);
+    }
+
+    .carousel-caption {
+      padding: 8px 12px;
+      font-size: 12px;
+      color: var(--gray-700);
+      background: var(--gray-50);
+      border-top: 1px solid var(--gray-300);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .carousel-nav-btn {
+      position: absolute;
+      top: 86px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--gray-300);
+      background: var(--glass-bg);
+      color: var(--text-strong);
+      font-size: 18px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .carousel-nav-btn.prev { left: 8px; }
+    .carousel-nav-btn.next { right: 8px; }
+
+    .modal-section-heading {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-strong);
+    }
+
+    .modal-summary-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 15px;
+      color: var(--info-text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .modal-comments {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .comment-card {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-blue-bg);
+      border: 1px solid var(--gray-300);
+      font-size: 14px;
+      color: var(--info-text-primary);
+    }
+
+    .comment-speaker {
+      display: inline-block;
+      margin-bottom: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--info-day-3);
+      color: white;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .modal-details {
+      border: 1px solid var(--gray-300);
+      border-radius: var(--radius-md);
+      background: var(--gray-50);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .modal-details summary {
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-strong);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .modal-details-content {
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--gray-300);
+    }
+
+    .measure-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .measure-table th,
+    .measure-table td {
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--gray-300);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .measure-table th {
+      width: 46%;
+      color: var(--gray-700);
+      font-weight: 700;
+    }
+
+    .measure-table td {
+      color: var(--text-strong);
+      font-weight: 700;
+    }
+
+    .measure-table tr:last-child th,
+    .measure-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .next-leg-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--info-surface-panel);
+      border: 1px solid var(--gray-300);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .next-leg-text {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--info-text-primary);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .modal-actions .btn-primary,
+    .modal-actions .btn-outline-blue {
+      flex: 1;
+      min-width: 130px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: 1.5px solid var(--brand-blue-text);
+    }
+
+    .modal-actions .btn-outline-blue {
+      background: white;
+      color: var(--brand-blue-text);
+    }
+
+    .modal-actions .btn-outline-blue:hover {
+      background: var(--brand-blue-bg);
+    }
+
+    .modal-basis {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-600);
+      text-align: right;
+    }
+
+    /* Accessible Reader Mode (?place=Pxx&view=read) */
+    .reader-view {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 88px 20px 60px;
+      font-size: 20px;
+      line-height: 1.75;
+      color: var(--text-strong);
+      background: white;
+    }
+
+    .reader-view[hidden] {
+      display: none;
+    }
+
+    .reader-back-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-blue-text);
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-bottom: 20px;
+    }
+
+    .reader-photo-alt {
+      padding: 14px 16px;
+      border-left: 4px solid var(--info-day-3);
+      background: var(--gray-50);
+      font-size: 18px;
+      margin: 12px 0;
+    }
   </style>
 </head>
 <body>
@@ -1272,6 +1726,31 @@
       <p>주최: 광주장애인재활협회 · 광주장애인재활지원센터 · 현장조사·제작: 전남대학교 내일 팀</p>
     </div>
   </footer>
+
+  <main id="readerModeView" class="reader-view" hidden aria-label="읽기 전용 상세 보기"></main>
+
+  <!-- Accessible Place Modal (Mobile 2-step Bottom Sheet / PC 420px Right Panel) -->
+  <div id="placeModalScrim" class="modal-scrim" hidden></div>
+  <aside
+    id="placeModal"
+    class="place-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="placeModalTitle"
+    data-sheet-state="half"
+    hidden
+  >
+    <button
+      id="sheetHandleBtn"
+      type="button"
+      class="sheet-handle-btn"
+      aria-label="시트 크기 전환 (반쯤 열림 / 전체 열림)"
+    >
+      <span class="sheet-handle-bar" aria-hidden="true"></span>
+    </button>
+    <div id="placeModalHeader" class="place-modal-header"></div>
+    <div id="placeModalBody" class="place-modal-body"></div>
+  </aside>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
@@ -1615,8 +2094,18 @@
             <ul class="ferry-rows">${rowsHtml}</ul>
             ${renderWarningHTML(f.warning)}
           </div>
+          <div class="ferry-card-footer">
+            <button type="button" class="btn-primary" data-open-ferry-modal="${id}">상세 모달 열기</button>
+            <a class="btn-secondary" href="?place=${id}&amp;view=read">큰 글씨로 보기</a>
+          </div>
         </article>`;
       }).join('');
+
+      grid.querySelectorAll('[data-open-ferry-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          window.openPlaceModal(btn.getAttribute('data-open-ferry-modal'), btn);
+        });
+      });
 
       if (commonCard && commonList && Array.isArray(data.ferry_common) && data.ferry_common.length > 0) {
         commonList.innerHTML = data.ferry_common.map((t) => `<li>${escapeHTML(t)}</li>`).join('');
@@ -2177,8 +2666,413 @@
       }
     }
 
+    // =========================================================================
+    // 2. ACCESSIBLE PLACE MODAL (10 SECTIONS, FOCUS TRAP, URL SYNC, READER MODE)
+    // =========================================================================
+    const OFFICIAL_SITE_URLS = {
+      P03: 'https://www.kampuferry.co.jp/qa/',
+      P09: 'https://www.yumetower.jp/sp/guide.html',
+      P17: 'https://www.kampuferry.co.jp/qa/'
+    };
+
+    const FERRY_COORDS = {
+      P03: { day: 1, lat: 35.1157, lng: 129.0493, name_ja: '関釜フェリー', nextFallback: { to: 'P04', text: '시모노세키항 도착 · 하선 및 입국심사' } },
+      P17: { day: 3, lat: 33.9477, lng: 130.9254, name_ja: '関釜フェリー', nextFallback: null }
+    };
+
+    let seedPlacesMap = {};
+    let seedItemsMap = {};
+    let photoSlotsData = { places: {} };
+    let liveBundleData = null;
+    let lastModalTrigger = null;
+    let activeCarouselPhotos = [];
+    let activeCarouselIndex = 0;
+
+    function getUnifiedPlace(placeId) {
+      const extra = (placeExtraData && placeExtraData.places && placeExtraData.places[placeId]) || null;
+      if (!extra) return null;
+      const baseMap = MAP_PLACES_BASE.find((x) => x.place_id === placeId);
+      const ferryBase = FERRY_COORDS[placeId];
+      const seed = seedPlacesMap[placeId] || {};
+      const day = (baseMap && baseMap.day) || (ferryBase && ferryBase.day) || seed.day || 2;
+      const lat = (baseMap && baseMap.lat) || (ferryBase && ferryBase.lat) || seed.lat;
+      const lng = (baseMap && baseMap.lng) || (ferryBase && ferryBase.lng) || seed.lng;
+      const nameJa = seed.name_ja || (baseMap && baseMap.name_ja) || (ferryBase && ferryBase.name_ja) || '';
+      const next = extra.next || (ferryBase && ferryBase.nextFallback) || null;
+      return {
+        place_id: placeId,
+        day,
+        leaflet_no: extra.leaflet_no,
+        badgeText: extra.leaflet_no || '배',
+        title: extra.title || seed.name || placeId,
+        name_ja: nameJa,
+        lat,
+        lng,
+        route: extra.route || '',
+        when: extra.when || '',
+        rows: extra.rows || [],
+        summary: extra.summary || [],
+        icons: extra.icons || {},
+        warning: extra.warning || '',
+        comments: Array.isArray(extra.comments) ? extra.comments.filter((c) => c && c.text) : [],
+        next,
+        no_survey_record: Boolean(extra.no_survey_record),
+        officialUrl: OFFICIAL_SITE_URLS[placeId] || ''
+      };
+    }
+
+    function getPlacePhotos(placeId, fallbackTitle) {
+      const list = [];
+      const seen = new Set();
+      const slot = photoSlotsData && photoSlotsData.places && photoSlotsData.places[placeId];
+      if (slot && slot.url) {
+        seen.add(slot.url);
+        list.push({ url: slot.url, alt: slot.alt || fallbackTitle });
+      }
+      if (liveBundleData && Array.isArray(liveBundleData.photos)) {
+        liveBundleData.photos.forEach((ph) => {
+          if (ph && ph.place_id === placeId && ph.url && !seen.has(ph.url)) {
+            seen.add(ph.url);
+            list.push({ url: ph.url, alt: ph.caption || fallbackTitle });
+          }
+        });
+      }
+      return list;
+    }
+
+    function formatMeasuredValue(val, unit) {
+      if (val === null || val === undefined) return '';
+      const s = String(val).trim();
+      if (!s) return '';
+      if (unit && !s.endsWith(unit)) return `${s} ${unit}`;
+      return s;
+    }
+
+    function getPlaceMeasureRows(placeId) {
+      const recMap = liveBundleData && liveBundleData.records && liveBundleData.records[placeId];
+      if (!recMap || typeof recMap !== 'object') return [];
+      const rows = [];
+      Object.keys(recMap).forEach((itemId) => {
+        const rec = recMap[itemId];
+        if (!rec) return;
+        const rawVal = typeof rec === 'object' ? rec.value : rec;
+        const formatted = formatMeasuredValue(rawVal, (seedItemsMap[itemId] && seedItemsMap[itemId].unit) || '');
+        if (!formatted) return;
+        const label = (seedItemsMap[itemId] && seedItemsMap[itemId].label) || itemId;
+        const order = (seedItemsMap[itemId] && seedItemsMap[itemId].order) || 999;
+        rows.push({ label, value: formatted, order });
+      });
+      return rows.sort((a, b) => a.order - b.order);
+    }
+
+    function buildCarouselHTML(place, photos) {
+      if (place.no_survey_record) {
+        return `<div class="modal-carousel-empty">현장조사 자료 준비 중</div>`;
+      }
+      if (!photos.length) {
+        return `<div class="modal-carousel-empty">등록된 현장 사진이 없습니다</div>`;
+      }
+      const cur = photos[activeCarouselIndex] || photos[0];
+      const navBtns = photos.length > 1
+        ? `<button type="button" class="carousel-nav-btn prev" id="carouselPrev" aria-label="이전 사진">‹</button>
+           <button type="button" class="carousel-nav-btn next" id="carouselNext" aria-label="다음 사진">›</button>`
+        : '';
+      return `<div class="modal-carousel" id="modalCarousel">
+        <img src="${escapeHTML(cur.url)}" alt="${escapeHTML(cur.alt)}" referrerpolicy="no-referrer" />
+        ${navBtns}
+        <div class="carousel-caption">
+          <span>${escapeHTML(cur.alt)}</span>
+          <span aria-live="polite">${activeCarouselIndex + 1} / ${photos.length}</span>
+        </div>
+      </div>`;
+    }
+
+    function buildModalInnerSections(place, photos, readerMode) {
+      // 2. Photos
+      const photoHtml = readerMode
+        ? (place.no_survey_record
+            ? `<p class="reader-photo-alt">현장조사 자료 준비 중</p>`
+            : (photos.length
+                ? photos.map((ph, i) => `<p class="reader-photo-alt"><strong>[사진 ${i + 1} 설명]</strong> ${escapeHTML(ph.alt)}</p>`).join('')
+                : `<p class="reader-photo-alt">등록된 현장 사진이 없습니다.</p>`))
+        : buildCarouselHTML(place, photos);
+
+      // 3. 6 Pictograms (place_extra.json ONLY)
+      const pictHtml = `<div><h3 class="modal-section-heading">접근성 요약 (6종)</h3>${renderPictogramsHTML(place.icons)}</div>`;
+
+      // 4. Summary (or ferry rows)
+      let summaryInner = '';
+      if (place.rows && place.rows.length > 0) {
+        summaryInner = `<p class="ferry-card-meta">${escapeHTML(place.route)}${place.when ? ` · ${escapeHTML(place.when)}` : ''}</p>
+          <ul class="ferry-rows">${place.rows.map((r) => `<li><span class="ferry-row-label">${escapeHTML(r.label)}</span>${escapeHTML(r.text)}</li>`).join('')}</ul>`;
+      } else if (place.summary && place.summary.length > 0) {
+        summaryInner = `<ul class="modal-summary-list">${place.summary.map((line) => `<li>${escapeHTML(line)}</li>`).join('')}</ul>`;
+      }
+      const summaryHtml = summaryInner ? `<div><h3 class="modal-section-heading">한 줄 요약</h3>${summaryInner}</div>` : '';
+
+      // 5. Warning bar (conditional)
+      const warningHtml = renderWarningHTML(place.warning);
+
+      // 6. Comments (hidden when empty)
+      const commentsHtml = place.comments.length > 0
+        ? `<div class="modal-comments">
+             <h3 class="modal-section-heading">참가자 한마디</h3>
+             ${place.comments.map((c) => `<div class="comment-card"><span class="comment-speaker">${escapeHTML(c.speaker || '참가자')}</span><p style="margin:0;">${escapeHTML(c.text)}</p></div>`).join('')}
+           </div>`
+        : '';
+
+      // 7. Details (<details> collapsed by default)
+      const measureRows = place.no_survey_record ? [] : getPlaceMeasureRows(place.place_id);
+      let detailsBody = '';
+      if (place.no_survey_record) {
+        detailsBody = `<p style="margin:10px 0 0;font-size:14px;color:var(--gray-700);">현장조사 자료 준비 중</p>`;
+      } else if (measureRows.length > 0) {
+        detailsBody = `<table class="measure-table"><tbody>${measureRows.map((r) => `<tr><th scope="row">${escapeHTML(r.label)}</th><td>${escapeHTML(r.value)}</td></tr>`).join('')}</tbody></table>`;
+      } else {
+        detailsBody = `<p style="margin:10px 0 0;font-size:14px;color:var(--gray-700);">실측 수치 불러오는 중이거나 등록된 항목이 없습니다.</p>`;
+      }
+      const detailsHtml = `<details class="modal-details"${readerMode ? ' open' : ''}>
+        <summary><span>자세히 보기 (현장 실측 수치)</span><span aria-hidden="true">▾</span></summary>
+        <div class="modal-details-content">${detailsBody}</div>
+      </details>`;
+
+      // 8. Next leg
+      let nextHtml = '';
+      if (place.next && place.next.to) {
+        const nextPlace = getUnifiedPlace(place.next.to);
+        const nextLabel = nextPlace ? `${nextPlace.title} 보기` : '다음 장소 보기';
+        nextHtml = `<div class="next-leg-card">
+          <h3 class="modal-section-heading" style="margin:0;">다음 이동</h3>
+          <p class="next-leg-text">${escapeHTML(place.next.text || '')}</p>
+          ${readerMode
+            ? `<a class="btn-primary" href="?place=${encodeURIComponent(place.next.to)}&amp;view=read">${escapeHTML(nextLabel)}</a>`
+            : `<button type="button" class="btn-primary" id="btnNextPlace" data-next-place="${escapeHTML(place.next.to)}">다음 장소 보기</button>`}
+        </div>`;
+      }
+
+      // 9. Actions (--brand-blue-text)
+      const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.lat},${place.lng}`)}`;
+      const actionsHtml = `<div class="modal-actions">
+        <a class="btn-primary" href="${gmapUrl}" target="_blank" rel="noopener noreferrer">구글 지도 열기</a>
+        ${place.officialUrl ? `<a class="btn-outline-blue" href="${escapeHTML(place.officialUrl)}" target="_blank" rel="noopener noreferrer">공식 사이트</a>` : ''}
+      </div>`;
+
+      // 10. Survey basis
+      const basisHtml = `<p class="modal-basis">2026.12.21~24 현장조사 기준</p>`;
+
+      return photoHtml + pictHtml + summaryHtml + warningHtml + commentsHtml + detailsHtml + nextHtml + actionsHtml + basisHtml;
+    }
+
+    function bindCarouselEvents(place, photos) {
+      const prevBtn = document.getElementById('carouselPrev');
+      const nextBtn = document.getElementById('carouselNext');
+      const rerender = () => {
+        const body = document.getElementById('placeModalBody');
+        const old = document.getElementById('modalCarousel');
+        if (!body || !old) return;
+        const wrap = document.createElement('div');
+        wrap.innerHTML = buildCarouselHTML(place, photos);
+        old.replaceWith(wrap.firstElementChild);
+        bindCarouselEvents(place, photos);
+      };
+      if (prevBtn) prevBtn.addEventListener('click', () => {
+        activeCarouselIndex = (activeCarouselIndex - 1 + photos.length) % photos.length;
+        rerender();
+      });
+      if (nextBtn) nextBtn.addEventListener('click', () => {
+        activeCarouselIndex = (activeCarouselIndex + 1) % photos.length;
+        rerender();
+      });
+      const el = document.getElementById('modalCarousel');
+      if (el && photos.length > 1) {
+        let startX = 0;
+        el.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+        el.addEventListener('touchend', (e) => {
+          const dx = e.changedTouches[0].clientX - startX;
+          if (Math.abs(dx) > 40) {
+            activeCarouselIndex = dx < 0
+              ? (activeCarouselIndex + 1) % photos.length
+              : (activeCarouselIndex - 1 + photos.length) % photos.length;
+            rerender();
+          }
+        });
+      }
+    }
+
+    function syncUrlPlace(placeId, pushHistory) {
+      if (!pushHistory) return;
+      const url = new URL(location.href);
+      if (placeId) url.searchParams.set('place', placeId);
+      else {
+        url.searchParams.delete('place');
+        url.searchParams.delete('view');
+      }
+      history.pushState({ placeId: placeId || null }, '', url.toString());
+    }
+
+    function openPlaceModal(placeId, triggerEl, opts) {
+      const options = opts || { pushHistory: true };
+      const place = getUnifiedPlace(placeId);
+      if (!place) return;
+      const modal = document.getElementById('placeModal');
+      const scrim = document.getElementById('placeModalScrim');
+      const header = document.getElementById('placeModalHeader');
+      const body = document.getElementById('placeModalBody');
+      if (!modal || !header || !body) return;
+
+      if (triggerEl !== undefined && triggerEl !== null) {
+        lastModalTrigger = triggerEl;
+      } else if (document.activeElement && !modal.contains(document.activeElement)) {
+        lastModalTrigger = document.activeElement;
+      }
+
+      selectedPlaceId = placeId;
+      updateSelectedMarkerUI();
+      focusMapOnPlace(placeId);
+
+      activeCarouselPhotos = getPlacePhotos(placeId, place.title);
+      activeCarouselIndex = 0;
+
+      // 1. Header
+      header.innerHTML = `<div class="modal-header-main">
+        <span class="modal-no-badge" data-day="${place.day}" aria-hidden="true">${escapeHTML(place.badgeText)}</span>
+        <div class="modal-title-group">
+          <div class="modal-day-row">
+            <span class="modal-day-pill" data-day="${place.day}">DAY ${place.day}</span>
+            <a class="modal-read-link" href="?place=${encodeURIComponent(placeId)}&amp;view=read">큰 글씨 · 읽기 전용</a>
+          </div>
+          <h2 id="placeModalTitle" class="modal-title" tabindex="-1">${escapeHTML(place.title)}</h2>
+          ${place.name_ja ? `<p class="modal-title-ja" lang="ja">${escapeHTML(place.name_ja)}</p>` : ''}
+        </div>
+      </div>
+      <button type="button" id="placeModalClose" class="modal-close-btn" aria-label="장소 상세 닫기">✕</button>`;
+
+      body.innerHTML = buildModalInnerSections(place, activeCarouselPhotos, false);
+      bindCarouselEvents(place, activeCarouselPhotos);
+
+      const closeBtn = document.getElementById('placeModalClose');
+      if (closeBtn) closeBtn.addEventListener('click', () => closePlaceModal({ pushHistory: true }));
+
+      const nextBtn = document.getElementById('btnNextPlace');
+      if (nextBtn) nextBtn.addEventListener('click', () => {
+        const nextId = nextBtn.getAttribute('data-next-place');
+        openPlaceModal(nextId, lastModalTrigger, { pushHistory: true });
+      });
+
+      modal.setAttribute('data-sheet-state', 'half');
+      modal.hidden = false;
+      if (scrim) scrim.hidden = false;
+
+      if (options.pushHistory !== false) syncUrlPlace(placeId, true);
+
+      // Move focus inside modal
+      setTimeout(() => {
+        const target = document.getElementById('placeModalClose');
+        if (target) target.focus();
+      }, 0);
+    }
+
+    window.openPlaceModal = openPlaceModal;
+
+    function closePlaceModal(opts) {
+      const options = opts || { pushHistory: true };
+      const modal = document.getElementById('placeModal');
+      const scrim = document.getElementById('placeModalScrim');
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      if (scrim) scrim.hidden = true;
+      selectedPlaceId = null;
+      updateSelectedMarkerUI();
+      if (options.pushHistory !== false) syncUrlPlace(null, true);
+      if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+        lastModalTrigger.focus();
+      }
+      lastModalTrigger = null;
+    }
+
+    function renderReaderView(placeId) {
+      const place = getUnifiedPlace(placeId);
+      const readerEl = document.getElementById('readerModeView');
+      const mainEl = document.getElementById('mainContent');
+      if (!place || !readerEl || !mainEl) return false;
+      const photos = getPlacePhotos(placeId, place.title);
+      mainEl.hidden = true;
+      readerEl.hidden = false;
+      readerEl.innerHTML = `<a class="reader-back-link" href="?place=${encodeURIComponent(placeId)}">일반 화면으로 보기</a>
+        <p style="margin:0 0 6px;font-weight:800;color:var(--info-day-${place.day === 2 ? '2' : '3'});">DAY ${place.day} · ${escapeHTML(place.badgeText)}</p>
+        <h1 style="margin:0 0 4px;font-size:32px;line-height:1.25;">${escapeHTML(place.title)}</h1>
+        ${place.name_ja ? `<p lang="ja" style="margin:0 0 18px;color:var(--gray-600);font-size:20px;">${escapeHTML(place.name_ja)}</p>` : ''}
+        <div style="display:flex;flex-direction:column;gap:18px;">${buildModalInnerSections(place, photos, true)}</div>`;
+      return true;
+    }
+
+    function initModalControls() {
+      const modal = document.getElementById('placeModal');
+      const scrim = document.getElementById('placeModalScrim');
+      const handle = document.getElementById('sheetHandleBtn');
+
+      if (scrim) scrim.addEventListener('click', () => closePlaceModal({ pushHistory: true }));
+
+      if (handle && modal) {
+        handle.addEventListener('click', () => {
+          const cur = modal.getAttribute('data-sheet-state');
+          modal.setAttribute('data-sheet-state', cur === 'full' ? 'half' : 'full');
+        });
+        let dragStartY = 0;
+        handle.addEventListener('touchstart', (e) => { dragStartY = e.touches[0].clientY; }, { passive: true });
+        handle.addEventListener('touchend', (e) => {
+          const dy = e.changedTouches[0].clientY - dragStartY;
+          if (dy < -40) modal.setAttribute('data-sheet-state', 'full');
+          else if (dy > 90 && modal.getAttribute('data-sheet-state') === 'half') closePlaceModal({ pushHistory: true });
+          else if (dy > 40) modal.setAttribute('data-sheet-state', 'half');
+        });
+      }
+
+      // ESC close + Focus trap
+      document.addEventListener('keydown', (e) => {
+        if (!modal || modal.hidden) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closePlaceModal({ pushHistory: true });
+          return;
+        }
+        if (e.key === 'Tab') {
+          const focusables = Array.from(modal.querySelectorAll(
+            'a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'
+          )).filter((el) => el.offsetParent !== null);
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      window.addEventListener('popstate', () => {
+        const params = new URLSearchParams(location.search);
+        const pid = params.get('place');
+        const view = params.get('view');
+        const readerEl = document.getElementById('readerModeView');
+        const mainEl = document.getElementById('mainContent');
+        if (pid && view === 'read') {
+          renderReaderView(pid);
+        } else {
+          if (readerEl) readerEl.hidden = true;
+          if (mainEl) mainEl.hidden = false;
+          if (pid && getUnifiedPlace(pid)) openPlaceModal(pid, null, { pushHistory: false });
+          else closePlaceModal({ pushHistory: false });
+        }
+      });
+    }
+
     async function bootstrap() {
       initNavigation();
+      initModalControls();
       try {
         const [heroRes, extraRes] = await Promise.all([
           fetch('./data/hero.json').then((r) => r.ok ? r.json() : null).catch(() => null),
@@ -2193,7 +3087,17 @@
         renderHero(DEFAULT_HERO);
       }
       renderPlaceIndexBar();
-      initMapEngine();
+      const params = new URLSearchParams(location.search);
+      const initPlace = params.get('place');
+      const initView = params.get('view');
+      if (initPlace && initView === 'read') {
+        renderReaderView(initPlace);
+      } else {
+        initMapEngine();
+        if (initPlace && getUnifiedPlace(initPlace)) {
+          openPlaceModal(initPlace, null, { pushHistory: false });
+        }
+      }
     }
 
     document.addEventListener('DOMContentLoaded', bootstrap);
