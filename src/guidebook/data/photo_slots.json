@@ -1,5 +1,6 @@
 {
-  "_note": "가이드북 대표사진 칸 지정. url이 null이면 기존 방식(role 기반)으로 찾고, 그래도 없으면 빈칸 표시. 사진 교체 시 이 파일만 수정.",
+  "_note": "가이드북 대표사진 칸 지정. url이 null이면 기존 방식(role 기반)으로 찾고, 그래도 없으면 빈칸 표시. 사진 교체 시 이 파일만 수정. exclude에 Google Drive file_id를 넣으면 공개 사진에서 제외됨.",
+  "exclude": [],
   "places": {
     "P02": { "client_id": "e72eb98e-61d3-4275-8bf1-b8b97a3d8ba1", "url": "https://drive.google.com/thumbnail?id=1BT0SdvEPTTMABh5SI5jthRFKc83ZQNiH&sz=w1600", "alt": "부산항 국제여객터미널 장애인 화장실 입구" },
     "P03": { "client_id": "6798efdb-96c5-452b-a297-fa97f5dd0ced", "url": "https://drive.google.com/thumbnail?id=1295arMW9XF4CO6zKf7ZQ9bkKTRSUp9Ks&sz=w1600", "alt": "부관훼리 승선 브리지" },

@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>만든 사람들 — 모두의 내일</title>
+  <meta name="description" content="부관훼리로 떠나는 3박 4일 시모노세키·기타큐슈 무장애 문화활동 코스. 휠체어 이용자·시각장애인 당사자와 함께 현장에서 확인한 접근성 정보." />
+  <meta property="og:title" content="만든 사람들 — 모두의 내일" />
+  <meta property="og:description" content="부관훼리로 떠나는 3박 4일 시모노세키·기타큐슈 무장애 문화활동 코스. 휠체어 이용자·시각장애인 당사자와 함께 현장에서 확인한 접근성 정보." />
+  <meta property="og:image" content="../assets/og-image.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
 
   <script>
     try {
@@ -52,6 +60,15 @@
     :focus-visible {
       outline: none;
       box-shadow: var(--focus-ring);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     .skip-link {
@@ -530,7 +547,7 @@
         <a class="nav-link" href="../#mapSection">코스 지도</a>
         <a class="nav-link" href="../#ferrySection">부관훼리</a>
         <a class="nav-link" href="./" aria-current="page">만든 사람들</a>
-        <a class="nav-link" href="../guidebook/">리플릿</a>
+        <a class="nav-link" href="../leaflet/">리플릿</a>
         <button id="btnContrastToggle" type="button" class="nav-contrast-btn" aria-pressed="false">고대비</button>
       </nav>
 
@@ -553,7 +570,7 @@
     <a class="nav-link" href="../#mapSection">코스 지도</a>
     <a class="nav-link" href="../#ferrySection">부관훼리</a>
     <a class="nav-link" href="./" aria-current="page">만든 사람들</a>
-    <a class="nav-link" href="../guidebook/">리플릿</a>
+    <a class="nav-link" href="../leaflet/">리플릿</a>
     <button id="btnContrastToggleMobile" type="button" class="nav-contrast-btn" aria-pressed="false">고대비</button>
   </nav>
 
@@ -651,7 +668,7 @@
       <div class="footer-brand-row">
         <!-- TODO: logo_naeil_white.svg 파일 전달 시 아래 텍스트를 <img src="../assets/logo_naeil_white.svg" alt="모두의 내일" />로 교체 -->
         <span class="footer-wordmark">모두의 내일</span>
-        <img src="../assets/logo_center_white.svg" alt="전남광주통합특별시장애인재활협회 부설 광주장애인재활지원센터" />
+        <img src="../assets/logo_center_white.svg" alt="(사)전남광주통합특별시장애인재활협회 부설 광주장애인재활지원센터" />
       </div>
       <p>모두의 여행길, 장벽 없는 문화길 · 2026.12.21(월) ~ 12.24(목) 현장조사 기준</p>
       <p>주관 (사)전남광주통합특별시장애인재활협회 부설 광주장애인재활지원센터 · 조사·제작 모두의 내일</p>

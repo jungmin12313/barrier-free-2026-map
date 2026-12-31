@@ -2,6 +2,7 @@
   "title": "모두의 여행길, 장벽 없는 문화길",
   "subtitle": "국제여객선 부관훼리로 떠나는 3박 4일 기타큐슈 · 시모노세키 무장애 문화활동 코스",
   "dates": "2026.12.21(월) ~ 12.24(목)",
+  "draft": false,
   "bgColor": "#3F6F73",
   "circlePhoto": {
     "url": "https://drive.google.com/thumbnail?id=15o_q0hEb0bwF-gDXLMNMg7G6N3NgpBk5&sz=w1600",
@@ -10,7 +11,7 @@
   "logos": [
     {
       "src": "./assets/logo_center_white.svg",
-      "alt": "전남광주통합특별시장애인재활협회 부설 광주장애인재활지원센터"
+      "alt": "(사)전남광주통합특별시장애인재활협회 부설 광주장애인재활지원센터"
     }
   ]
 }

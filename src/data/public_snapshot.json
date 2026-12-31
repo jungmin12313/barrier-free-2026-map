@@ -1,0 +1,856 @@
+{
+  "generated_at": "2026-12-31T03:35:37.272Z",
+  "records": {
+    "P03": {
+      "staff_support": "요청 시",
+      "max_slope_deg": "6.7"
+    },
+    "P04": {
+      "toilet_features": "손잡이 · 비상벨 · 기저귀교환대",
+      "toilet_turn_150": "있음",
+      "toilet_door_width_cm": "90",
+      "elevator_door_cm": "90",
+      "floor_surface": "평탄",
+      "entry_door_type": "자동문",
+      "staff_support": "요청 시",
+      "wheelchair_rental": "모름"
+    },
+    "P05": {
+      "entry_step_cm": "0",
+      "entry_ramp": "없음(단차없음)",
+      "entry_door_type": "자동문",
+      "floor_surface": "평탄",
+      "toilet_features": "손잡이",
+      "staff_support": "상주",
+      "discount_proof": "한국 장애인등록증 인정",
+      "entry_door_width_cm": "150",
+      "elevator_door_cm": "120"
+    },
+    "P08": {
+      "entry_ramp": "없음(단차없음)"
+    },
+    "P09": {
+      "entry_step_cm": "0",
+      "entry_ramp": "없음(단차없음)",
+      "max_slope_deg": "0",
+      "entry_ramp_slope": "0",
+      "entry_door_type": "자동문",
+      "entry_door_width_cm": "180",
+      "elevator_door_cm": "120",
+      "elevator_size": "충분",
+      "floor_surface": "평탄",
+      "toilet_location": "4층 매표 이후 엘베 탑승 전",
+      "toilet_turn_150": "있음"
+    },
+    "P12": {
+      "toilet_features": "손잡이"
+    },
+    "P13": {
+      "toilet_features": "손잡이"
+    },
+    "P17": {
+      "floor_surface": "평탄",
+      "staff_support": "요청 시",
+      "fee_disabled": "할인없음",
+      "discount_proof": "여권만",
+      "toilet_features": "손잡이"
+    }
+  },
+  "photos": [
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=1yoem8_7DS12Hs26WRLWhlTDWBz2UGWn4&sz=w1600",
+      "caption": "부관훼리 출국편 · 하마유호 사진"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=13HoOuZLGw0DRUvcab-lNh60RU2duFD2O&sz=w1600",
+      "caption": "부관훼리 출국편 · 하마유호 사진"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=1IEtHXXIhDX3KOv29AkCoAr3odGL7oKVm&sz=w1600",
+      "caption": "부관훼리 출국편 · 하마유호 사진"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=1d141XEEVySrdwAhfLg8byLKdVGHLzFws&sz=w1600",
+      "caption": "부관훼리 출국편 · 하마유호 사진"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=1bvDKA0B68ZAH1H4NR4DtBnalvm7brwzV&sz=w1600",
+      "caption": "부관훼리 출국편 · 하마유호 사진"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=12nwIxHCxdhlk_up-kxH_I67DF6QpOcMK&sz=w1600",
+      "caption": "부관훼리 출국편 · 하마유호 사진"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=133edy43D2ZOvMiADxjlntt0PlMpHIrXg&sz=w1600",
+      "caption": "부관훼리 출국편 · 하마유호 사진"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=1UcWNe0DJBI2VapQ0nwd6sy-qeJwHZ-Cl&sz=w1600",
+      "caption": "부관훼리 출국편 · 하마유호 사진"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=1hiViGuLNF1_zInP_af5yaYDCG6XUnGOw&sz=w1600",
+      "caption": "부관훼리 출국편 · 하마유호 사진"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=1piil7hgLmjB7Wtp6eFsjG84XpMT7JCCi&sz=w1600",
+      "caption": "부관훼리 출국편 · 하마유호 사진"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=1kSLGvHfEgKJ6PHotigV4jaqCoQYapZKJ&sz=w1600",
+      "caption": "부관훼리 출국편 · 하마유호 사진"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=1295arMW9XF4CO6zKf7ZQ9bkKTRSUp9Ks&sz=w1600",
+      "caption": "부관훼리 출국편 · 하마유호 사진"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=1tyRqSavsq2vJFcl01ozoc5SnkuozbGn4&sz=w1600",
+      "caption": "부관훼리 출국편 · 하마유호 사진"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=1JUJO_eHtS1PTef5t-w1pfikQfrZYSMXJ&sz=w1600",
+      "caption": "부관훼리 출국편 · 하마유호 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1rNleDPr36TNHd3g_mxNDcQ_4me-HyXq7&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1fjy4r3TIdRdjxXPvLJQnq0ZPtVPM7Zuc&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1EfJ7kTSLmG1n19UhNLngANC0vr9YOe83&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1J0H0kpPr1zJsirPL8EssiDcnmjPorRCg&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1Fymo3eU-X7pdIWUDrCxWCITEFluN-Ptc&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1XioGEB8aguMGizJ4F2XPvycNr1DSv4k4&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=16HMmi0ftPwKIeXx4gE-MGlf1XCpECstT&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1OgS8yltkbHNsuEoUrprE9ekBrSdMtqsF&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=10d0yi6oVXHPP0cK19JVPYkl-26kMMlA8&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1TVqIfJJkLCgn8wSP94DKOnvstULd8Qkq&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1u0R5KKZUWR3Vh7TA7WhTcel8uCj1Oqr9&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1O7NOvN7r99x8GyOyesrvtVfojcl6MobF&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1gtWGsLj5XqfmWCNFESSNqTeacZFGY-hw&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1xx6e3jv8RgP-mQ7G9TxMVWglihrh2ckf&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1W0yn1j0HODAiowFcbY6wTFe-c5MPttbG&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1ikh_yG6Z4-uKxHAgA7is2_9me7SjQdEw&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1fIlMw0K6mB4WntjuZ3-pGvEWax52cpCf&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1SRxO1NcVsvop1vVGCs33coYtQl6fea6e&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=18zKYylYKzX6Fk-A1u1VrDH7vfd3QqIhl&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1Mocrjm98eOnVhFGIeH6QcTKsc54rF1mk&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1U1oqXA3rJcDSBZVS6AUMAAWQ8NnZdGXY&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1dn1IIhnuY-sSd0kMPcSeckcXZIJ3DR2Z&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=19lYnWHaKipOr9syJCyvSCwESKCjznIeB&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1YzFwPAsAMrwtPGqLzcAWM2e3oFhGvTaj&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1QfNc4Z0Cs5hFO421-EWtxnN8XMlrJsrY&sz=w1600",
+      "caption": "시모노세키항 국제터미널 사진"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1cCUfOMaAwJb_5skM9YhI9L9XpdHPbjDl&sz=w1600",
+      "caption": "카이쿄칸 수족관 사진"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1t3XL9Vl6u0F25PiQNAth70ma2YL1VEfq&sz=w1600",
+      "caption": "카이쿄칸 수족관 사진"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1rzeeFODz1TSMxPHHAyEMQ40Oa7yB0ij2&sz=w1600",
+      "caption": "카이쿄칸 수족관 사진"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1wIRMF5iOJ8nT3NQDU_Ti9ToqJPo5t9yp&sz=w1600",
+      "caption": "카이쿄칸 수족관 사진"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1AD7W4RejvybkoOqiYfxDY58_ESXImpDC&sz=w1600",
+      "caption": "카이쿄칸 수족관 사진"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1nHVGDKDAL7ibCDPY2sMuHvpHbkhidfaR&sz=w1600",
+      "caption": "카이쿄칸 수족관 사진"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1pw_JzUsi-IEIIaiPGkZfCgn2ay6ItRaH&sz=w1600",
+      "caption": "카이쿄칸 수족관 사진"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1zB31QMPPAcx9sKOSMB10W0BSC4XIpgM0&sz=w1600",
+      "caption": "카이쿄칸 수족관 사진"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1HFaPW4TbfOXFUFBYQwIsQM6o5nv0bzdO&sz=w1600",
+      "caption": "카이쿄칸 수족관 사진"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=11xhzgalJAbN1rOIsW2csh8xTc4osW39L&sz=w1600",
+      "caption": "카이쿄칸 수족관 사진"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1HwW3rnRnw1DBwnzmHsCN7lQ9CWpYSwzU&sz=w1600",
+      "caption": "카이쿄칸 수족관 사진"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=12YnyHx6R086_2rlMl1MOB3AkD5fyYpoc&sz=w1600",
+      "caption": "카이쿄칸 수족관 사진"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1vgDukyB8ClZ1MY6q4dB9OpwzXf44q0uJ&sz=w1600",
+      "caption": "카이쿄칸 수족관 사진"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1UptjbeD-LtN21PGf96WTAp6-coIdrXi-&sz=w1600",
+      "caption": "카이쿄칸 수족관 사진"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1dDea9k0ogeWHNaGEoflQo-3-tSTqYYqK&sz=w1600",
+      "caption": "카이쿄칸 수족관 사진"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=163lodPysaLsw1CyT6mcFjHz605NrWPGG&sz=w1600",
+      "caption": "카이쿄칸 수족관 사진"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=18JC0cRLb0AKcgjuAVLcG5yTzQ7lcTXjE&sz=w1600",
+      "caption": "카이쿄칸 수족관 사진"
+    },
+    {
+      "place_id": "P17",
+      "url": "https://drive.google.com/thumbnail?id=1xjUBBKAeSfU1HrQg8R2yzyG9MPE2ypH5&sz=w1600",
+      "caption": "부관훼리 귀국편 · 성희호 사진"
+    },
+    {
+      "place_id": "P17",
+      "url": "https://drive.google.com/thumbnail?id=1hu6aAd20ccZzEZQvmkk1LzNDKeYDvWG6&sz=w1600",
+      "caption": "부관훼리 귀국편 · 성희호 사진"
+    },
+    {
+      "place_id": "P17",
+      "url": "https://drive.google.com/thumbnail?id=14wV_2p9D9WHTxfIEY_3VRRG07LkGC3xO&sz=w1600",
+      "caption": "부관훼리 귀국편 · 성희호 사진"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1dbQsEVfvXgJr-UISeMp0kWeRD2rbCuKh&sz=w1600",
+      "caption": "장애인 화장실 출입문"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1Cyr2hOCFmmqhmvwAaCTvqMzLW-k9SfgS&sz=w1600",
+      "caption": "장애인 화장실 출입문"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1SKz8CxGxmrMLVKOR39i4F1nSqFrksw1R&sz=w1600",
+      "caption": "[이동] 터미널 앞 노선버스 승차"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1i3sOJn7nMKC0aSDseh6uS8iTzhc9lr1w&sz=w1600",
+      "caption": "[이동] 노선버스 휠체어 승차(기사 지원)"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1P4y1CkR5pr8exvFSlogSRKBT4Btn08Ts&sz=w1600",
+      "caption": "진입 경사로(야외)"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1wVIcSe9mxKtnozQglwgool4id99569BI&sz=w1600",
+      "caption": "진입 경사로(야외)"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=13Hbx64RDnFryJ15FLxwTqecJV5RNR94i&sz=w1600",
+      "caption": "매표소"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=10Hy0rdrQ0Y4H_NS_g22h_9BTGkmS84KE&sz=w1600",
+      "caption": "매표소·요금 안내"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1q4cJ_sfLOpZQnFmtxrMvDtWqd3i5EYQy&sz=w1600",
+      "caption": "매표소·요금 안내"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1BxA3Lv_5B_mG9VVLjUJ4znIGBBJzxe6w&sz=w1600",
+      "caption": "대여용 유모차·보관 공간"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=15o_q0hEb0bwF-gDXLMNMg7G6N3NgpBk5&sz=w1600",
+      "caption": "바다 쪽 산책 데크"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1vSOkD2xHO1P_7qMTz4V1Y8wYRSsp-9RY&sz=w1600",
+      "caption": "관람 동선(터널 수조)"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1yN-KubkmxeGd4lqCLdcxCIB99Oiw1N8s&sz=w1600",
+      "caption": "천수각 내부 계단"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1KYm_r1bmQw3mKUEu_k80tD2z8R9R_PdH&sz=w1600",
+      "caption": "계단 승강기(의자식)"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1PNgc-OHSTaP-dANiXwsMcjeBJnfrUhEG&sz=w1600",
+      "caption": "계단 손잡이"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1haBcEjehx2r7Wu17G-q_u5TTjP5lIaJQ&sz=w1600",
+      "caption": "계단 이용 모습"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=15x3-I6ZZ545RK-aUney2z4XPGLBen4No&sz=w1600",
+      "caption": "관람 순로 안내·휠체어"
+    },
+    {
+      "place_id": "P13",
+      "url": "https://drive.google.com/thumbnail?id=1merdqutxYS-O_JpnNqIxDwnKLcybITh7&sz=w1600",
+      "caption": "장애인 화장실 출입문"
+    },
+    {
+      "place_id": "P13",
+      "url": "https://drive.google.com/thumbnail?id=1QzcxJE9QAlzp0ArtJNW0rNqu1b8-zFcj&sz=w1600",
+      "caption": "장애인 화장실 내부"
+    },
+    {
+      "place_id": "P13",
+      "url": "https://drive.google.com/thumbnail?id=1F8HJQI1I5TmvbhyYJPJnPz2MF1IF4Vv6&sz=w1600",
+      "caption": "장애인 화장실 내부"
+    },
+    {
+      "place_id": "P13",
+      "url": "https://drive.google.com/thumbnail?id=1B3VVA31at_slsxQXfbX63YMpfL0P8B2l&sz=w1600",
+      "caption": "엘리베이터 앞"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1jJpaFx9eL6h0EZL-NI6KPJ2jUQwhzjsl&sz=w1600",
+      "caption": "출입구 통과(휠체어 들어 올림)"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=11fMl7Sqn3HstNkjExc-bZEKfdsTOmUxr&sz=w1600",
+      "caption": "출입구 통과(휠체어 들어 올림)"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1bJHy2Mv_Vd7_7R_ctfBcmzoOXbcrQW7y&sz=w1600",
+      "caption": "엘리베이터"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1w7tf1H8cvQLewdZBmbclyGlf5PpiAI8f&sz=w1600",
+      "caption": "장애인 화장실"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1VlYhr6MW8gj53DLZvHbxZUj0GUawOTnL&sz=w1600",
+      "caption": "장애인 화장실 변기·손잡이"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1JyQHsNUqI2h3bK9aLxCygOA9aztNpIec&sz=w1600",
+      "caption": "장애인 화장실 세면대"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1v-qCCXNi0pGER_OqXHKiL9X6FdpN7lbW&sz=w1600",
+      "caption": "계단 승강기(의자식)"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=16U531xDUUnG-Hvqy3qCHzO8xsL8ykhb0&sz=w1600",
+      "caption": "계단 승강기 조작반"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=19EGyI2jkny1yFueS7BCG3pTmanmBwTHL&sz=w1600",
+      "caption": "층별 안내"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1mGffHmJD6b_1vxBp98-w3RJManc88C5O&sz=w1600",
+      "caption": "계단 손잡이"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1BeNxursU_loUbsdtJ1spOmU9KWEMIvka&sz=w1600",
+      "caption": "계단 승강기 조작반"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=12m3fQf-RGIRdwVD8rs56i1LyDf_e8GFm&sz=w1600",
+      "caption": "AED"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1jkN8MWnUHZB8Xjwr7QfgD9CQf_qcjXuE&sz=w1600",
+      "caption": "코인 로커"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1m6AcEufwExdqi2WvAv1HU7Hw_J0O-my_&sz=w1600",
+      "caption": "고쿠라성 엘리베이터 내부"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1mvGWe1nCaUaGhPqjNqUBCbifCj-5trbz&sz=w1600",
+      "caption": "고쿠라성 엘리베이터 버튼"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1Namj5kIRH9V2KUbgd-YXciqyudVZHEgy&sz=w1600",
+      "caption": "고쿠라성 안 카페에서 휴식"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1MFroX6IaODjWnob93t6epSN-Rzyp3Vuj&sz=w1600",
+      "caption": "고쿠라성 안 카페에서 휴식"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1aWTLvL7nrdsS_v8yHLraHMW5RqZ91RE4&sz=w1600",
+      "caption": "고쿠라성 안 카페에서 휴식"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1iNje3ckitK7OdkKbEPbWunxZAjsLS8S0&sz=w1600",
+      "caption": "고쿠라성 안 카페에서 휴식"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1r6aBtaMfWQarTJh5nDfJ5MgzUX2LH9Qy&sz=w1600",
+      "caption": "고쿠라성 안 카페에서 휴식"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=15B8X2CGJdN3VD6-wXSeVNCr8VHQcVrNm&sz=w1600",
+      "caption": "성 주변 산책로"
+    },
+    {
+      "place_id": "P12",
+      "url": "https://drive.google.com/thumbnail?id=1gCP-pQinuuGIATl94TCK3xkkSUy3gIlc&sz=w1600",
+      "caption": "성 주변 산책로"
+    },
+    {
+      "place_id": "P13",
+      "url": "https://drive.google.com/thumbnail?id=1WIb7PKXeHohTI7EYuAXibVlWTYrPEEO8&sz=w1600",
+      "caption": "리버워크 내부"
+    },
+    {
+      "place_id": "P17",
+      "url": "https://drive.google.com/thumbnail?id=1T4INMz5xkoYTN8pIMPOx782gXq2a91Cb&sz=w1600",
+      "caption": "선내 장애인 화장실 출입문"
+    },
+    {
+      "place_id": "P17",
+      "url": "https://drive.google.com/thumbnail?id=1R09lAFuxhhF0dI-sWjmrqQNduiVTtCfN&sz=w1600",
+      "caption": "화장실 자동문 스위치"
+    },
+    {
+      "place_id": "P17",
+      "url": "https://drive.google.com/thumbnail?id=1zsEu2uhDgBo6EfkV5gYFjvw6bBAAm_7-&sz=w1600",
+      "caption": "선내 장애인 화장실 내부(휠체어 보관 중)"
+    },
+    {
+      "place_id": "P17",
+      "url": "https://drive.google.com/thumbnail?id=1TlB-UaXcdTa2PHmExpYu5C5KbAQXH8m5&sz=w1600",
+      "caption": "선내 장애인 화장실 세면대"
+    },
+    {
+      "place_id": "P17",
+      "url": "https://drive.google.com/thumbnail?id=1zp6rZcxmOdu9mUuyHo7Qow6DhfeEfSu_&sz=w1600",
+      "caption": "선내 엘리베이터(사용 중지 표시)"
+    },
+    {
+      "place_id": "P17",
+      "url": "https://drive.google.com/thumbnail?id=18XiDcJRMamBk_uJ8pNtv3mTRAc2iXq34&sz=w1600",
+      "caption": "선내 엘리베이터(사용 중지 표시)"
+    },
+    {
+      "place_id": "P17",
+      "url": "https://drive.google.com/thumbnail?id=13JI8AXfYdGQy9IgTfYcT30D05E8vumLa&sz=w1600",
+      "caption": "선내 엘리베이터(사용 중지 표시)"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=1OEnL5vDzn0AwKb-8g9I94yRBBbDUvWtb&sz=w1600",
+      "caption": "선실 출입문"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=1Bf_uddhltICQV5lWhxc45JTAbQkSBcTa&sz=w1600",
+      "caption": "선내 엘리베이터 버튼"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=1moGT0kAk_Y5TDuEHWKJCEgdx6UDa7LZL&sz=w1600",
+      "caption": "선내 층별 안내"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=17Ip1-pENsq7lWOQvrP-CoK2G-49HzU4A&sz=w1600",
+      "caption": "선실 문"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=1HdYuBOcE4uek-2RczKxBnEr8uiXVkdQx&sz=w1600",
+      "caption": "선내 복도"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=1LKLqOJv0Z7m5zLui3ULLi9SNilVJS-Qq&sz=w1600",
+      "caption": "선내 장애인 화장실"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=1XyyYx2oFsTD1uJDKQcU3IrDdLugHXnto&sz=w1600",
+      "caption": "선내 장애인 화장실"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=1nhXZ2eCX4ES9oNCKiVFBPTqMeyHbK1oy&sz=w1600",
+      "caption": "선내 장애인 화장실"
+    },
+    {
+      "place_id": "P03",
+      "url": "https://drive.google.com/thumbnail?id=1VctTi8Ompt6xk15haGj7DTCs7SmkdCJd&sz=w1600",
+      "caption": "선내 출입문"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1I5JiZFq8FuE2odYkAuo04MQMhrnFVcQ1&sz=w1600",
+      "caption": "터미널 주변 안내도"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1QPIds7pc6hWPj_lZP0zYJsk69wK5KBNv&sz=w1600",
+      "caption": "[이동] 보행 육교 계단"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=1yfcss31ng6lAwD7Rd-5CBn6ALVoiSoJI&sz=w1600",
+      "caption": "[이동] 터미널 주변 거리"
+    },
+    {
+      "place_id": "P04",
+      "url": "https://drive.google.com/thumbnail?id=18nws9z3iXjXV3nEg4tm-LDv_txqZa-aq&sz=w1600",
+      "caption": "[이동] 버스 정류장 단체"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1Ht_wE_fzFxqxDe0jXZXV1pZCcLXYKWHK&sz=w1600",
+      "caption": "카이쿄칸 앞 단체사진(현수막)"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1OAvFrS2NtJewIYE6F8v__TnMQ_zSrH2O&sz=w1600",
+      "caption": "카이쿄칸 앞 단체사진(현수막)"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=18NNtxHSiny7zL4WBH94rPNEpH3HEAKXY&sz=w1600",
+      "caption": "카이쿄칸 앞 단체사진(현수막)"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1XsRQ901kXaKgaEmJt4vIYGjq8bLJEep0&sz=w1600",
+      "caption": "카이쿄칸 앞 단체사진(현수막)"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1RBLl3Ip2bC088iUEkM0KN4GH5Z_aEf18&sz=w1600",
+      "caption": "건물 옆 보행로"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=11gW3ftX0jS9NcebC8JYzC4tG0dxUNBfz&sz=w1600",
+      "caption": "야외 펭귄 전시"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1mS0mP7p1_jkHx12MdLsCImV9RpivStQN&sz=w1600",
+      "caption": "유리문 출입구"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1X2LygN-t3Qmhes1H5JL4MICNd1pepy5_&sz=w1600",
+      "caption": "대여 유모차"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1PFmjHx9jDu_gQJWeF-6JmQFpNOiJVu7w&sz=w1600",
+      "caption": "2층 관람 동선"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1aDYfl0wIjO6pTctq85f7RIvWKARP5ddH&sz=w1600",
+      "caption": "돌고래쇼장 계단"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1v0EQ5i7aq0BmQ_rQaUPTcDDj10Y1-fEW&sz=w1600",
+      "caption": "돌고래쇼장 관람석 단체"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1F7CMTJhHCcXWK1aTDFeHbynRqYbwpbVi&sz=w1600",
+      "caption": "돌고래쇼장 관람석 단체"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1mfdCOeeexrTqzerIGSAVitrIeNfeSgnq&sz=w1600",
+      "caption": "카이쿄칸 바깥 보행로"
+    },
+    {
+      "place_id": "P05",
+      "url": "https://drive.google.com/thumbnail?id=1X5lfr1wZUVqgBNBwYnRje71jkXe16FRy&sz=w1600",
+      "caption": "카이쿄칸 바깥 보행로"
+    },
+    {
+      "place_id": "P08",
+      "url": "https://drive.google.com/thumbnail?id=1jdQAX1USl6lA9bwLg3af3LAOvyJY1ZBQ&sz=w1600",
+      "caption": "모지코 도착 승강장 통로"
+    },
+    {
+      "place_id": "P08",
+      "url": "https://drive.google.com/thumbnail?id=1sPWjo7ZBzjZnusmw4Kfec-gmMRiwuBjO&sz=w1600",
+      "caption": "모지코 도착 승강장 통로"
+    },
+    {
+      "place_id": "P09",
+      "url": "https://drive.google.com/thumbnail?id=1SsNvaQqcEixO1-Sb-_rtIPOO9ZBP0L0s&sz=w1600",
+      "caption": "[이동] 유메타워 가는 길"
+    },
+    {
+      "place_id": "P09",
+      "url": "https://drive.google.com/thumbnail?id=1AQqpqh8ck4NnvDn8H50l-Ddc3XlMr9PS&sz=w1600",
+      "caption": "카이쿄 유메타워 외관"
+    },
+    {
+      "place_id": "P09",
+      "url": "https://drive.google.com/thumbnail?id=1U6XrECtK5f8UHKUHJIzAvEOtJ7RN2iVK&sz=w1600",
+      "caption": "타워 주변 보행로·경사"
+    },
+    {
+      "place_id": "P09",
+      "url": "https://drive.google.com/thumbnail?id=1iqVCkULBD0S9gZReA2PlES76zlrhyBSk&sz=w1600",
+      "caption": "타워 주변 보행로·경사"
+    },
+    {
+      "place_id": "P09",
+      "url": "https://drive.google.com/thumbnail?id=14Elm1Me9g1qDy3IZDSgR4-QlcTO3oKQh&sz=w1600",
+      "caption": "타워 주변 보행로·경사"
+    },
+    {
+      "place_id": "P09",
+      "url": "https://drive.google.com/thumbnail?id=19Z_0Nern4B3CSDqr2Tk_9OdwQoyXk1tr&sz=w1600",
+      "caption": "출입구 경사로"
+    },
+    {
+      "place_id": "P09",
+      "url": "https://drive.google.com/thumbnail?id=1hCs3mCEBh5QWFCVXNfvpFWKmcWIihY2Z&sz=w1600",
+      "caption": "전망대 엘리베이터(28·29층)"
+    },
+    {
+      "place_id": "P09",
+      "url": "https://drive.google.com/thumbnail?id=12M-yjoEgeXQN83mn5EZdL5TvsvzxbW_8&sz=w1600",
+      "caption": "전망대 엘리베이터(28·29층)"
+    },
+    {
+      "place_id": "P09",
+      "url": "https://drive.google.com/thumbnail?id=17PqxN6v-QKqt4MPvYA8DwtavJoEhvmu_&sz=w1600",
+      "caption": "유메타워 안내지"
+    },
+    {
+      "place_id": "P09",
+      "url": "https://drive.google.com/thumbnail?id=1eGHbkawjhLEcKTdPJTWqS83qFWQ1YW5s&sz=w1600",
+      "caption": "화장실 자동문 버튼"
+    },
+    {
+      "place_id": "P09",
+      "url": "https://drive.google.com/thumbnail?id=1S9qUNdEZgRf-CfEGg7YeXw_c2xR0Ly41&sz=w1600",
+      "caption": "장애인 화장실(해협메세 건물)"
+    },
+    {
+      "place_id": "P09",
+      "url": "https://drive.google.com/thumbnail?id=1AK61TUvPp4wNj2llOJAkLFtjqBSj2y2P&sz=w1600",
+      "caption": "장애인 화장실(해협메세 건물)"
+    },
+    {
+      "place_id": "P09",
+      "url": "https://drive.google.com/thumbnail?id=16aoA07O_VTaDrJP0GUssgwOxFgkDCPY1&sz=w1600",
+      "caption": "장애인 화장실(해협메세 건물)"
+    },
+    {
+      "place_id": "P09",
+      "url": "https://drive.google.com/thumbnail?id=1WnyaKNGpU6NIS2Yj2kNZSbz_HPPWl8un&sz=w1600",
+      "caption": "장애인 화장실(해협메세 건물)"
+    },
+    {
+      "place_id": "P09",
+      "url": "https://drive.google.com/thumbnail?id=1PO8kj5F_snw1rc_qNRyS4SKBaGP3LIeQ&sz=w1600",
+      "caption": "장애인 화장실(해협메세 건물)"
+    },
+    {
+      "place_id": "P09",
+      "url": "https://drive.google.com/thumbnail?id=1ECVTTNNyAgAMPEBsruR587AnnnWnM7Jb&sz=w1600",
+      "caption": "장애인 화장실(해협메세 건물)"
+    },
+    {
+      "place_id": "P09",
+      "url": "https://drive.google.com/thumbnail?id=1cVash1LpG-lxUxXwUCUs3Z8peBCmaJ7L&sz=w1600",
+      "caption": "휠체어 보관·대여"
+    },
+    {
+      "place_id": "P09",
+      "url": "https://drive.google.com/thumbnail?id=1b2mDnYjtpLPD_8L3ONIkMy6yHN_k83SK&sz=w1600",
+      "caption": "휠체어 보관·대여"
+    },
+    {
+      "place_id": "P09",
+      "url": "https://drive.google.com/thumbnail?id=11afFrBQmec3NWEv9gFkj2Zr3qzG4REf-&sz=w1600",
+      "caption": "해협메세 시모노세키 안내"
+    },
+    {
+      "place_id": "P17",
+      "url": "https://drive.google.com/thumbnail?id=1zgOG7uAUyiHKWrqxxmz9xKyjmeBzOhUD&sz=w1600",
+      "caption": "하선 전 아침)"
+    }
+  ]
+}

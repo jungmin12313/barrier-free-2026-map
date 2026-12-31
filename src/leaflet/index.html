@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>리플릿 내려받기 — 모두의 여행길, 장벽 없는 문화길</title>
+  <meta name="description" content="부관훼리로 떠나는 3박 4일 시모노세키·기타큐슈 무장애 문화활동 코스. 휠체어 이용자·시각장애인 당사자와 함께 현장에서 확인한 접근성 정보." />
+  <meta property="og:title" content="모두의 여행길, 장벽 없는 문화길 — 리플릿" />
+  <meta property="og:description" content="부관훼리로 떠나는 3박 4일 시모노세키·기타큐슈 무장애 문화활동 코스. 휠체어 이용자·시각장애인 당사자와 함께 현장에서 확인한 접근성 정보." />
+  <meta property="og:image" content="../assets/og-image.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+
+  <script>
+    try {
+      if (localStorage.getItem('bf2026_contrast_mode') === 'high') {
+        document.documentElement.setAttribute('data-contrast', 'high');
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../tokens.css" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-ko);
+      color: var(--info-text-primary);
+      background-color: var(--gray-50);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-ko);
+      color: var(--info-text-primary);
+      background-color: var(--gray-50);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 200;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-blue-text);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: var(--shadow-md);
+    }
+    .skip-link:focus-visible { top: 12px; }
+
+    /* Fixed Glass Top Navigation */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: 64px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border-bottom: var(--glass-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .site-nav-inner {
+      max-width: 1280px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      flex-shrink: 0;
+      color: var(--text-strong);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-wordmark {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 0;
+      border-bottom: 3px solid var(--brand-blue);
+      color: var(--text-strong);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link,
+    .nav-contrast-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 700;
+      font-family: var(--font-ko);
+      text-decoration: none;
+      color: var(--gray-900);
+      background: transparent;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .nav-link:hover,
+    .nav-contrast-btn:hover {
+      background: var(--brand-blue-bg);
+      color: var(--brand-blue-text);
+    }
+
+    .nav-link[aria-current="page"] {
+      color: var(--brand-blue-text);
+      background: var(--brand-blue-bg);
+      border-color: var(--brand-blue-light);
+    }
+
+    .nav-contrast-btn {
+      border-color: var(--gray-300);
+      background: var(--gray-50);
+      color: var(--gray-900);
+    }
+
+    .nav-contrast-btn[aria-pressed="true"] {
+      background: var(--text-strong);
+      color: white;
+      border-color: var(--text-strong);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gray-300);
+      background: var(--gray-50);
+      color: var(--gray-900);
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .mobile-menu-drawer {
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      z-index: 99;
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border-bottom: var(--glass-border);
+      box-shadow: var(--shadow-lg);
+      padding: 12px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-menu-drawer[hidden] { display: none; }
+
+    .mobile-menu-drawer .nav-link,
+    .mobile-menu-drawer .nav-contrast-btn {
+      justify-content: flex-start;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .mobile-menu-btn { display: none; }
+      .mobile-menu-drawer { display: none !important; }
+    }
+
+    /* Main Content */
+    main {
+      padding: 96px 16px 64px;
+    }
+
+    .leaflet-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .leaflet-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 28px 22px;
+    }
+
+    @media (min-width: 640px) {
+      .leaflet-card {
+        padding: 40px 36px;
+      }
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--brand-blue-text);
+      background: var(--brand-blue-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .page-title {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      color: var(--text-strong);
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+    }
+
+    .page-desc {
+      margin: 0;
+      font-size: 16px;
+      color: var(--gray-700);
+    }
+
+    .download-row {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: var(--radius-md);
+      background: var(--brand-blue-text);
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid var(--brand-blue-text);
+    }
+
+    .btn-primary[hidden] { display: none; }
+
+    .btn-primary:hover {
+      background: var(--brand-blue-text-hover);
+      border-color: var(--brand-blue-text-hover);
+    }
+
+    .pending-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: var(--info-surface-panel);
+      border: 1px dashed var(--info-line-divider);
+      color: var(--gray-700);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .pending-badge[hidden] { display: none; }
+
+    .preview-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .preview-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .preview-box {
+      background: white;
+      border: 1px solid var(--gray-300);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .preview-label {
+      margin: 0;
+      padding: 10px 14px;
+      background: var(--gray-50);
+      border-bottom: 1px solid var(--gray-300);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-strong);
+    }
+
+    .preview-slot {
+      aspect-ratio: 420 / 297;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--info-surface-panel);
+      color: var(--gray-700);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .preview-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .print-note {
+      margin: 22px 0 0;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--gray-50);
+      border: 1px solid var(--gray-300);
+      font-size: 14px;
+      color: var(--gray-700);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--gray-900);
+      color: var(--gray-100);
+      padding: 36px 16px;
+    }
+
+    .site-footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer-brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-wordmark {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid white;
+      color: white;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .site-footer img {
+      height: 30px;
+      width: auto;
+      max-width: 240px;
+      object-fit: contain;
+    }
+
+    .site-footer p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--gray-100);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">본문 바로가기</a>
+
+  <!-- Fixed Glass Top Navigation -->
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../" class="nav-brand" aria-label="모두의 내일 홈">
+        <!-- TODO: logo_naeil.svg 파일 전달 시 아래 텍스트를 <img src="../assets/logo_naeil.svg" alt="모두의 내일" />로 교체 -->
+        <span class="nav-wordmark">모두의 내일</span>
+      </a>
+
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a class="nav-link" href="../#mapSection">코스 지도</a>
+        <a class="nav-link" href="../#ferrySection">부관훼리</a>
+        <a class="nav-link" href="../about/">만든 사람들</a>
+        <a class="nav-link" href="./" aria-current="page">리플릿</a>
+        <button id="btnContrastToggle" type="button" class="nav-contrast-btn" aria-pressed="false">고대비</button>
+      </nav>
+
+      <button
+        id="btnMobileMenu"
+        type="button"
+        class="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobileMenuDrawer"
+        aria-label="메뉴 열기"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav id="mobileMenuDrawer" class="mobile-menu-drawer" aria-label="모바일 메뉴" hidden>
+    <a class="nav-link" href="../#mapSection">코스 지도</a>
+    <a class="nav-link" href="../#ferrySection">부관훼리</a>
+    <a class="nav-link" href="../about/">만든 사람들</a>
+    <a class="nav-link" href="./" aria-current="page">리플릿</a>
+    <button id="btnContrastToggleMobile" type="button" class="nav-contrast-btn" aria-pressed="false">고대비</button>
+  </nav>
+
+  <main id="mainContent">
+    <div class="leaflet-wrap">
+      <section class="leaflet-card" aria-labelledby="leafletTitle">
+        <span class="section-eyebrow">인쇄용 A3 양면 · 3단 접지</span>
+        <h1 id="leafletTitle" class="page-title">리플릿 내려받기</h1>
+        <p class="page-desc">모두의 여행길, 장벽 없는 문화길 최종 리플릿입니다. 인쇄용 A3 양면 · 3단 접지 규격으로 제작되었습니다.</p>
+
+        <div class="download-row">
+          <a id="btnDownloadPdf" class="btn-primary" href="./leaflet.pdf" download hidden>PDF 내려받기</a>
+          <span id="pdfPendingNotice" class="pending-badge">최종 리플릿 PDF 준비 중</span>
+        </div>
+
+        <div class="preview-grid">
+          <div class="preview-box">
+            <h2 class="preview-label">바깥면 (표지 · 뒷표지 · 날개)</h2>
+            <div id="previewSideA" class="preview-slot">바깥면 미리보기 준비 중</div>
+          </div>
+          <div class="preview-box">
+            <h2 class="preview-label">안쪽면 (DAY 1 · DAY 2 · DAY 3–4)</h2>
+            <div id="previewSideB" class="preview-slot">안쪽면 미리보기 준비 중</div>
+          </div>
+        </div>
+
+        <p class="print-note">인쇄 안내: 용지 A3 가로(420×297mm), 양면(짧은 쪽으로 넘김), 여백 없음으로 출력해 3단 접지해 주세요.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-brand-row">
+        <!-- TODO: logo_naeil_white.svg 파일 전달 시 아래 텍스트를 <img src="../assets/logo_naeil_white.svg" alt="모두의 내일" />로 교체 -->
+        <span class="footer-wordmark">모두의 내일</span>
+        <img src="../assets/logo_center_white.svg" alt="(사)전남광주통합특별시장애인재활협회 부설 광주장애인재활지원센터" />
+      </div>
+      <p>모두의 여행길, 장벽 없는 문화길 · 2026.12.21(월) ~ 12.24(목) 현장조사 기준</p>
+      <p>주관 (사)전남광주통합특별시장애인재활협회 부설 광주장애인재활지원센터 · 조사·제작 모두의 내일</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var CONTRAST_KEY = 'bf2026_contrast_mode';
+
+      function syncContrastButtons() {
+        var isHigh = document.documentElement.getAttribute('data-contrast') === 'high';
+        ['btnContrastToggle', 'btnContrastToggleMobile'].forEach(function (id) {
+          var btn = document.getElementById(id);
+          if (!btn) return;
+          btn.setAttribute('aria-pressed', isHigh ? 'true' : 'false');
+          btn.textContent = isHigh ? '고대비 켜짐' : '고대비';
+        });
+      }
+
+      function toggleContrast() {
+        var isHigh = document.documentElement.getAttribute('data-contrast') === 'high';
+        if (isHigh) document.documentElement.removeAttribute('data-contrast');
+        else document.documentElement.setAttribute('data-contrast', 'high');
+        try { localStorage.setItem(CONTRAST_KEY, isHigh ? 'normal' : 'high'); } catch (e) {}
+        syncContrastButtons();
+      }
+
+      syncContrastButtons();
+      ['btnContrastToggle', 'btnContrastToggleMobile'].forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (btn) btn.addEventListener('click', toggleContrast);
+      });
+
+      var menuBtn = document.getElementById('btnMobileMenu');
+      var drawer = document.getElementById('mobileMenuDrawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          var expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          menuBtn.setAttribute('aria-label', expanded ? '메뉴 열기' : '메뉴 닫기');
+          drawer.hidden = expanded;
+        });
+        drawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuBtn.setAttribute('aria-label', '메뉴 열기');
+            drawer.hidden = true;
+          });
+        });
+      }
+
+      function checkFile(url, expectedType, onReady) {
+        fetch(url, { method: 'HEAD' }).then(function (res) {
+          var ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (res.ok && ct.indexOf(expectedType) !== -1) onReady();
+        }).catch(function () {});
+      }
+
+      checkFile('./leaflet.pdf', 'pdf', function () {
+        var dl = document.getElementById('btnDownloadPdf');
+        var notice = document.getElementById('pdfPendingNotice');
+        if (dl) dl.hidden = false;
+        if (notice) notice.hidden = true;
+      });
+
+      checkFile('./side_a.png', 'image', function () {
+        var slot = document.getElementById('previewSideA');
+        if (slot) {
+          slot.style.padding = '0';
+          slot.innerHTML = '<img src="./side_a.png" alt="리플릿 바깥면 미리보기" />';
+        }
+      });
+
+      checkFile('./side_b.png', 'image', function () {
+        var slot = document.getElementById('previewSideB');
+        if (slot) {
+          slot.style.padding = '0';
+          slot.innerHTML = '<img src="./side_b.png" alt="리플릿 안쪽면 미리보기" />';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

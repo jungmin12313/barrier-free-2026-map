@@ -52,7 +52,8 @@ const trackedFilesToCheck = [
   'src/survey/index.html',
   'src/guidebook/app.js',
   'src/guidebook/index.html',
-  'src/about/index.html'
+  'src/about/index.html',
+  'src/leaflet/index.html'
 ];
 const apiKeyLeakRegex = /AIza[0-9A-Za-z\-_]{35}/;
 
@@ -137,17 +138,84 @@ if (fs.existsSync(srcAboutPath)) {
   validateInlineScripts(srcAboutPath, 'src/about/index.html');
 }
 
-// Ensure /survey/ has noindex and is never linked in public pages
+// Ensure /survey/ has noindex and is never linked in public pages; /guidebook/ not linked publicly
 const surveyIndexPath = path.join(rootDir, 'src', 'survey', 'index.html');
 if (fs.existsSync(surveyIndexPath)) {
   const surveyHtml = fs.readFileSync(surveyIndexPath, 'utf8');
   assert(/name=["']robots["']\s+content=["']noindex["']/i.test(surveyHtml), 'Missing <meta name="robots" content="noindex"> in src/survey/index.html');
 }
-for (const pubRel of ['src/index.html', 'src/about/index.html', 'src/guidebook/index.html', 'src/guidebook/app.js']) {
+for (const pubRel of ['src/index.html', 'src/about/index.html', 'src/leaflet/index.html', 'src/guidebook/index.html', 'src/guidebook/app.js']) {
   const pubFull = path.join(rootDir, pubRel);
   if (!fs.existsSync(pubFull)) continue;
   const pubTxt = fs.readFileSync(pubFull, 'utf8');
   assert(!/href=["'][^"']*survey\//i.test(pubTxt), `Forbidden link to /survey/ found in ${pubRel}`);
+}
+for (const pubRel of ['src/index.html', 'src/about/index.html', 'src/leaflet/index.html']) {
+  const pubFull = path.join(rootDir, pubRel);
+  if (!fs.existsSync(pubFull)) continue;
+  const pubTxt = fs.readFileSync(pubFull, 'utf8');
+  assert(!/href=["'][^"']*guidebook\//i.test(pubTxt), `Forbidden link to /guidebook/ found in ${pubRel}`);
+}
+
+// v2.3: Verify /leaflet/, favicon, OG assets, zero runtime Apps Script fetch, and sanitized public_snapshot.json
+const srcLeafletPath = path.join(rootDir, 'src', 'leaflet', 'index.html');
+const distLeafletPath = path.join(rootDir, 'dist', 'leaflet', 'index.html');
+assert(fs.existsSync(srcLeafletPath), 'Missing src/leaflet/index.html');
+assert(fs.existsSync(distLeafletPath), 'Missing dist/leaflet/index.html');
+if (fs.existsSync(srcLeafletPath)) {
+  const lHtml = fs.readFileSync(srcLeafletPath, 'utf8');
+  const lStyles = lHtml.match(/<style[^>]*>([\s\S]*?)<\/style>/gi) || [];
+  lStyles.forEach((blk, idx) => {
+    const body = blk.replace(/<\/?style[^>]*>/gi, '');
+    const hexMatch = body.match(/#[0-9a-fA-F]{3,8}\b/g);
+    assert(!hexMatch, `Raw hex color(s) found inside src/leaflet/index.html <style> #${idx + 1}: ${(hexMatch || []).join(', ')}`);
+  });
+  validateInlineScripts(srcLeafletPath, 'src/leaflet/index.html');
+}
+
+if (fs.existsSync(srcHtmlPath)) {
+  const idxTxt = fs.readFileSync(srcHtmlPath, 'utf8');
+  assert(!/script\.google\.com/i.test(idxTxt), 'Runtime Apps Script URL must not appear in src/index.html');
+  assert(!/action=bundle/i.test(idxTxt), 'Runtime ?action=bundle fetch must not appear in src/index.html');
+}
+
+for (const prefix of ['src', 'dist']) {
+  assert(fs.existsSync(path.join(rootDir, prefix, 'favicon.svg')), `Missing ${prefix}/favicon.svg`);
+  assert(fs.existsSync(path.join(rootDir, prefix, 'apple-touch-icon.png')), `Missing ${prefix}/apple-touch-icon.png`);
+  assert(fs.existsSync(path.join(rootDir, prefix, 'assets', 'og-image.png')), `Missing ${prefix}/assets/og-image.png`);
+}
+
+const allowedSnapshotFields = new Set([
+  'entry_step_cm', 'entry_ramp', 'max_slope_deg', 'entry_ramp_slope',
+  'entry_door_type', 'entry_door_width_cm', 'elevator_door_cm', 'elevator_size',
+  'path_min_width_cm', 'floor_surface', 'toilet_location', 'toilet_door_width_cm',
+  'toilet_turn_150', 'toilet_features', 'wheelchair_rental', 'fee_disabled',
+  'discount_proof', 'staff_support'
+]);
+const forbiddenSnapshotKeys = new Set(['author', 'note', 'device_id', 'client_ts', 'server_ts', 'voices', 'one_line', 'tips', 'cautions']);
+const snapshotPath = path.join(rootDir, 'dist', 'data', 'public_snapshot.json');
+assert(fs.existsSync(snapshotPath), 'Missing dist/data/public_snapshot.json (run npm run build)');
+if (fs.existsSync(snapshotPath)) {
+  const snap = validateJsonFile('dist/data/public_snapshot.json');
+  if (snap) {
+    Object.keys(snap).forEach((k) => {
+      assert(!forbiddenSnapshotKeys.has(k), `Forbidden top-level key "${k}" in public_snapshot.json`);
+    });
+    const recs = snap.records || {};
+    Object.entries(recs).forEach(([pid, map]) => {
+      Object.keys(map || {}).forEach((field) => {
+        assert(allowedSnapshotFields.has(field), `Disallowed field "${field}" in public_snapshot.json records.${pid}`);
+      });
+    });
+    const badCaptionRe = /(드라이브|\.jpg|\.JPG|IMG_|\/)/;
+    (snap.photos || []).forEach((ph, idx) => {
+      const cap = String(ph.caption || '');
+      assert(!badCaptionRe.test(cap), `Unsanitized caption in public_snapshot.json photos[${idx}]: ${cap}`);
+      Object.keys(ph || {}).forEach((k) => {
+        assert(!forbiddenSnapshotKeys.has(k), `Forbidden photo key "${k}" in public_snapshot.json photos[${idx}]`);
+      });
+    });
+  }
 }
 
 // Ensure legacy team names are removed from src/
