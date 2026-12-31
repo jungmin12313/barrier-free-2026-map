@@ -1,0 +1,118 @@
+{
+  "_meta": {
+    "source": "리플릿 v2 1차 수정본(2026-12-31) 피그마 값 그대로. 픽토그램 값은 인쇄물과 웹이 같아야 하므로 이 파일만 고칠 것.",
+    "icon_order": ["step-free", "elevator", "toilet", "tactile", "wheelchair-rental", "discount"],
+    "icon_values": {"yes": "있음", "partial": "일부", "none": "없음·미확인"},
+    "survey_basis": "2026.12.21~24 현장조사 기준",
+    "comments_status": "참가자 한마디(장소별)는 승인 전이라 비워 둠. 승인본이 오면 comments 배열만 채울 것."
+  },
+  "places": {
+    "P03": {
+      "leaflet_no": null,
+      "title": "부관훼리 출국편 · 하마유호",
+      "route": "부산 → 시모노세키",
+      "when": "1일차 18:00 승선 · 선내 1박",
+      "icons": {"step-free": "partial", "elevator": "yes", "toilet": "yes", "tactile": "none", "wheelchair-rental": "yes", "discount": "none"},
+      "rows": [
+        {"label": "부산항", "text": "엘리베이터·장애인 화장실 있음. 에스컬레이터 가파름. 엘리베이터 고장으로 입실 약 15분 지연"},
+        {"label": "승선", "text": "경사판 승선로로 승선"},
+        {"label": "선내", "text": "엘리베이터 전층 운행 · 배리어프리 객실 · 휠체어 테이블"}
+      ],
+      "warning": "선실 욕실·식당에 단차 있음 · 대욕탕 이용 어려움",
+      "comments": []
+    },
+    "P04": {
+      "leaflet_no": "01",
+      "title": "시모노세키항 국제터미널",
+      "minutes": 120,
+      "summary": ["여객용 엘리베이터 · 우선 레인", "점자 안내판 없음 · 표지 대비 부족"],
+      "icons": {"step-free": "yes", "elevator": "yes", "toilet": "yes", "tactile": "none", "wheelchair-rental": "none", "discount": "none"},
+      "warning": "",
+      "next": {"to": "P05", "text": "10번 버스 + 도보 5분"},
+      "comments": []
+    },
+    "P05": {
+      "leaflet_no": "02",
+      "title": "카이쿄칸 수족관",
+      "minutes": 120,
+      "summary": ["휠체어 대여 · 휠체어 대응 화장실", "정식 관람로는 에스컬레이터 — 우회로 이용"],
+      "icons": {"step-free": "yes", "elevator": "yes", "toilet": "yes", "tactile": "partial", "wheelchair-rental": "yes", "discount": "yes"},
+      "warning": "",
+      "next": {"to": "P08", "text": "도보 3분 + 연락선 5분 (1층 휠체어석 · 승선 때 직원 도움)"},
+      "comments": []
+    },
+    "P08": {
+      "leaflet_no": "03",
+      "title": "모지코 레트로",
+      "minutes": 70,
+      "summary": ["미나토하우스 · 구 모지세관", "경사로 · 엘리베이터 · 장애인 화장실"],
+      "icons": {"step-free": "yes", "elevator": "yes", "toilet": "yes", "tactile": "none", "wheelchair-rental": "yes", "discount": "none"},
+      "warning": "",
+      "next": {"to": "P09", "text": "연락선 5분 + 도보 23분"},
+      "comments": []
+    },
+    "P09": {
+      "leaflet_no": "04",
+      "title": "카이쿄 유메타워",
+      "minutes": 60,
+      "summary": ["휠체어 대여 · 장애인 반액 할인", "전망대층 화장실 회전 공간 부족 — 4층 이용"],
+      "icons": {"step-free": "yes", "elevator": "yes", "toilet": "partial", "tactile": "none", "wheelchair-rental": "yes", "discount": "yes"},
+      "warning": "",
+      "next": {"to": "P11", "text": "시모노세키역 경유 JR"},
+      "comments": []
+    },
+    "P11": {
+      "leaflet_no": "05",
+      "title": "니시테츠 인 고쿠라",
+      "minutes": null,
+      "stay": true,
+      "summary": ["신관 배리어프리 트윈룸 · 짐 보관", "고쿠라역 남쪽 출구 도보 5분"],
+      "icons": {"step-free": "yes", "elevator": "yes", "toilet": "yes", "tactile": "partial", "wheelchair-rental": "yes", "discount": "none"},
+      "warning": "",
+      "next": {"to": "P12", "text": "도보 17분", "_check": "지도 라벨 위치로 판단한 구간 — 확인 필요"},
+      "no_survey_record": true,
+      "comments": []
+    },
+    "P12": {
+      "leaflet_no": "06",
+      "title": "고쿠라성 · 정원",
+      "minutes": 120,
+      "summary": ["입구 휠체어 리프트 · 3층부터 엘리베이터", "리프트 옮겨 탈 때 불편 · 우대는 시민 한정"],
+      "icons": {"step-free": "partial", "elevator": "yes", "toilet": "yes", "tactile": "none", "wheelchair-rental": "yes", "discount": "none"},
+      "warning": "",
+      "next": {"to": "P13", "text": "도보 10분", "_check": "지도 라벨 위치로 판단한 구간 — 확인 필요"},
+      "comments": []
+    },
+    "P13": {
+      "leaflet_no": "07",
+      "title": "리버워크 기타큐슈",
+      "minutes": 200,
+      "summary": ["엘리베이터 · 장애인 화장실", "휠체어로 쓸 수 있는 식당 테이블"],
+      "icons": {"step-free": "yes", "elevator": "yes", "toilet": "yes", "tactile": "none", "wheelchair-rental": "none", "discount": "none"},
+      "warning": "",
+      "next": {"to": "P11", "text": "숙소 복귀 13분 · 짐 찾기 · JR"},
+      "comments": []
+    },
+    "P17": {
+      "leaflet_no": null,
+      "title": "부관훼리 귀국편 · 성희호",
+      "route": "시모노세키 → 부산",
+      "when": "3일차 18:00 승선 · 선내 1박",
+      "icons": {"step-free": "partial", "elevator": "partial", "toilet": "yes", "tactile": "none", "wheelchair-rental": "yes", "discount": "none"},
+      "rows": [
+        {"label": "시모노세키항", "text": "여객용 엘리베이터·우선 레인. 점자 안내판 없음, 음성 유도기 있음"},
+        {"label": "객실", "text": "배리어프리 객실 없음 · 4인실 욕실 턱 · 2층 침대 사다리 떼야 통행"},
+        {"label": "부산항 도착", "text": "출입구 경사로 가파름 · 휠체어 무료 대여 · 수하물은 직접"}
+      ],
+      "warning": "19:30부터 엘리베이터 사용 불가 · 승무원에게 사전 문의",
+      "comments": []
+    }
+  },
+  "ferry_common": [
+    "약 12시간 · 출국 하마유호 / 귀국 성희호 — 배마다 시설이 달라 예약 때 확인",
+    "전화 예약 · 수속 때 휠체어·보조 요청 · 하선 때 우선 하선 요청",
+    "동물(안내견 포함) 탑승 불가 · 장애인 할인 없음(여권만 확인)"
+  ],
+  "schedule_dates": {"DAY 1": "2026-12-21", "DAY 2": "2026-12-22", "DAY 3": "2026-12-23", "DAY 4": "2026-12-24"},
+  "cover": {"title": "모두의 여행길, 장벽 없는 문화길", "_status": "표지 디자인 최종안 전 — 제목만 확정"}
+}

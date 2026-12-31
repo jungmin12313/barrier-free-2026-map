@@ -1754,6 +1754,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="./survey/config.js"></script>
   <script>
     // =========================================================================
     // 0. BUILD-TIME DEPLOYMENT CONFIGURATION & CORE HELPERS
@@ -3070,22 +3071,80 @@
       });
     }
 
+    const BUNDLE_CACHE_KEY = 'bf2026_web_v2_bundle';
+
+    function loadCachedBundle() {
+      try {
+        const raw = localStorage.getItem(BUNDLE_CACHE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveCachedBundle(data) {
+      try {
+        localStorage.setItem(BUNDLE_CACHE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    async function fetchLiveBundleReadOnly() {
+      const cfg = window.BF2026_CONFIG || {};
+      const baseUrl = (cfg.WEBAPP_URL || '').trim();
+      if (!baseUrl) return loadCachedBundle();
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
+      try {
+        const sep = baseUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${baseUrl}${sep}action=bundle`, {
+          method: 'GET',
+          signal: ctrl.signal
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (json && typeof json === 'object') {
+          saveCachedBundle(json);
+          return json;
+        }
+      } catch (e) {
+        return loadCachedBundle();
+      } finally {
+        clearTimeout(timer);
+      }
+      return loadCachedBundle();
+    }
+
     async function bootstrap() {
       initNavigation();
       initModalControls();
       try {
-        const [heroRes, extraRes] = await Promise.all([
+        const [heroRes, extraRes, slotsRes, placesRes, itemsRes] = await Promise.all([
           fetch('./data/hero.json').then((r) => r.ok ? r.json() : null).catch(() => null),
-          fetch('./data/place_extra.json').then((r) => r.ok ? r.json() : null).catch(() => null)
+          fetch('./data/place_extra.json').then((r) => r.ok ? r.json() : null).catch(() => null),
+          fetch('./guidebook/data/photo_slots.json').then((r) => r.ok ? r.json() : null).catch(() => null),
+          fetch('./survey/seed/places.json').then((r) => r.ok ? r.json() : null).catch(() => null),
+          fetch('./survey/seed/items.json').then((r) => r.ok ? r.json() : null).catch(() => null)
         ]);
         renderHero(heroRes);
         if (extraRes) {
           placeExtraData = extraRes;
           renderFerryGuide(extraRes);
         }
+        if (slotsRes) photoSlotsData = slotsRes;
+        if (Array.isArray(placesRes)) {
+          placesRes.forEach((p) => { if (p && p.place_id) seedPlacesMap[p.place_id] = p; });
+        }
+        if (Array.isArray(itemsRes)) {
+          itemsRes.forEach((it) => { if (it && it.item_id) seedItemsMap[it.item_id] = it; });
+        }
       } catch (e) {
         renderHero(DEFAULT_HERO);
       }
+
+      // Restore cached bundle synchronously before first paint if available
+      const cached = loadCachedBundle();
+      if (cached) liveBundleData = cached;
+
       renderPlaceIndexBar();
       const params = new URLSearchParams(location.search);
       const initPlace = params.get('place');
@@ -3098,6 +3157,35 @@
           openPlaceModal(initPlace, null, { pushHistory: false });
         }
       }
+
+      // Background read-only refresh from Apps Script (?action=bundle)
+      fetchLiveBundleReadOnly().then((fresh) => {
+        if (!fresh) return;
+        liveBundleData = fresh;
+        const p = new URLSearchParams(location.search);
+        const curPlace = p.get('place');
+        const curView = p.get('view');
+        if (curPlace && curView === 'read') {
+          renderReaderView(curPlace);
+        } else if (selectedPlaceId) {
+          const modal = document.getElementById('placeModal');
+          const body = document.getElementById('placeModalBody');
+          const place = getUnifiedPlace(selectedPlaceId);
+          if (modal && !modal.hidden && body && place) {
+            activeCarouselPhotos = getPlacePhotos(selectedPlaceId, place.title);
+            const activeDetails = body.querySelector('details.modal-details');
+            const wasOpen = activeDetails ? activeDetails.open : false;
+            body.innerHTML = buildModalInnerSections(place, activeCarouselPhotos, false);
+            const newDetails = body.querySelector('details.modal-details');
+            if (newDetails && wasOpen) newDetails.open = true;
+            bindCarouselEvents(place, activeCarouselPhotos);
+            const nextBtn = document.getElementById('btnNextPlace');
+            if (nextBtn) nextBtn.addEventListener('click', () => {
+              openPlaceModal(nextBtn.getAttribute('data-next-place'), lastModalTrigger, { pushHistory: true });
+            });
+          }
+        }
+      });
     }
 
     document.addEventListener('DOMContentLoaded', bootstrap);

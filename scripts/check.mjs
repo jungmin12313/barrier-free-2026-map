@@ -35,6 +35,9 @@ function validateInlineScripts(htmlPath, label) {
 // 1. Verify no plaintext Google API keys in tracked files
 const trackedFilesToCheck = [
   'src/index.html',
+  'src/tokens.css',
+  'src/data/hero.json',
+  'src/data/place_extra.json',
   'scripts/build.mjs',
   'scripts/dev.mjs',
   'scripts/check.mjs',
@@ -73,17 +76,30 @@ if (fs.existsSync(srcHtmlPath)) {
   assert(srcHtml.includes('__GOOGLE_MAPS_API_KEY__'), 'Missing __GOOGLE_MAPS_API_KEY__ placeholder in src/index.html');
   assert(srcHtml.includes('__GOOGLE_MAPS_MAP_ID__'), 'Missing __GOOGLE_MAPS_MAP_ID__ placeholder in src/index.html');
   assert(srcHtml.includes('__DEFAULT_MAP_TYPE__'), 'Missing __DEFAULT_MAP_TYPE__ placeholder in src/index.html');
-  assert(srcHtml.includes('DAY_METADATA'), 'Missing DAY_METADATA in src/index.html');
-  assert(srcHtml.includes('notesModal'), 'Missing notesModal in src/index.html');
+  assert(srcHtml.includes('placeModal'), 'Missing placeModal in src/index.html');
   assert(srcHtml.includes('applyInverseDrag'), 'Missing applyInverseDrag in src/index.html');
   assert(srcHtml.includes('AdvancedMarkerElement'), 'Missing AdvancedMarkerElement in src/index.html');
   assert(srcHtml.includes('StreetViewPanorama'), 'Missing StreetViewPanorama in src/index.html');
   assert(srcHtml.includes('toggleGoogleMapType'), 'Missing toggleGoogleMapType in src/index.html');
+  assert(srcHtml.includes('./tokens.css'), 'Missing ./tokens.css link in src/index.html');
 
-  // Ensure all 15 waypoints exist
-  for (let id = 1; id <= 15; id += 1) {
-    const idRegex = new RegExp(`\\bid:\\s*${id}\\b`);
-    assert(idRegex.test(srcHtml), `Missing waypoint id: ${id} in src/index.html`);
+  // Ensure zero raw hex colors inside <style> blocks of src/index.html
+  const styleBlocks = srcHtml.match(/<style[^>]*>([\s\S]*?)<\/style>/gi) || [];
+  styleBlocks.forEach((blk, idx) => {
+    const body = blk.replace(/<\/?style[^>]*>/gi, '');
+    const hexMatch = body.match(/#[0-9a-fA-F]{3,8}\b/g);
+    assert(!hexMatch, `Raw hex color(s) found inside src/index.html <style> #${idx + 1}: ${(hexMatch || []).join(', ')}`);
+  });
+
+  // Ensure all 9 v2 places exist in src/index.html or src/data/place_extra.json
+  const extraPath = path.join(rootDir, 'src', 'data', 'place_extra.json');
+  assert(fs.existsSync(extraPath), 'Missing src/data/place_extra.json');
+  if (fs.existsSync(extraPath)) {
+    const extraJson = JSON.parse(fs.readFileSync(extraPath, 'utf8'));
+    const requiredIds = ['P03', 'P04', 'P05', 'P08', 'P09', 'P11', 'P12', 'P13', 'P17'];
+    for (const pid of requiredIds) {
+      assert(Boolean(extraJson.places && extraJson.places[pid]), `Missing ${pid} in src/data/place_extra.json`);
+    }
   }
 
   // Ensure production-unfriendly API UI/modals are completely removed
@@ -201,6 +217,24 @@ for (const prefix of ['src/guidebook', 'dist/guidebook']) {
   }
 }
 
+// 6. Validate v2 tokens, icons (18 SVGs), logos, hero.json, and place_extra.json in src & dist
+const v2Facilities = ['step-free', 'elevator', 'toilet', 'tactile', 'wheelchair-rental', 'discount'];
+const v2States = ['yes', 'partial', 'none'];
+for (const prefix of ['src', 'dist']) {
+  assert(fs.existsSync(path.join(rootDir, prefix, 'tokens.css')), `Missing ${prefix}/tokens.css`);
+  assert(fs.existsSync(path.join(rootDir, prefix, 'assets', 'logo_center.svg')), `Missing ${prefix}/assets/logo_center.svg`);
+  assert(fs.existsSync(path.join(rootDir, prefix, 'assets', 'logo_center_white.svg')), `Missing ${prefix}/assets/logo_center_white.svg`);
+  const hero = validateJsonFile(`${prefix}/data/hero.json`);
+  assert(Boolean(hero && hero.title && hero.bgColor), `Invalid or missing ${prefix}/data/hero.json`);
+  const extra = validateJsonFile(`${prefix}/data/place_extra.json`);
+  assert(Boolean(extra && extra.places && Object.keys(extra.places).length === 9), `${prefix}/data/place_extra.json must contain 9 places`);
+  for (const fac of v2Facilities) {
+    for (const st of v2States) {
+      assert(fs.existsSync(path.join(rootDir, prefix, 'icons', `${fac}--${st}.svg`)), `Missing ${prefix}/icons/${fac}--${st}.svg`);
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error('[check] Verification failed:');
   for (const err of errors) {
@@ -209,4 +243,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('[check] All security, structural, waypoint (1..15), seed JSON, and JS syntax checks passed.');
+console.log('[check] All security, v2 token/asset, 9-place data, seed JSON, and JS syntax checks passed.');
