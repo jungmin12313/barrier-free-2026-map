@@ -347,6 +347,8 @@ for (const prefix of ['src', 'dist']) {
   assert(fs.existsSync(path.join(rootDir, prefix, 'tokens.css')), `Missing ${prefix}/tokens.css`);
   assert(fs.existsSync(path.join(rootDir, prefix, 'assets', 'logo_center.svg')), `Missing ${prefix}/assets/logo_center.svg`);
   assert(fs.existsSync(path.join(rootDir, prefix, 'assets', 'logo_center_white.svg')), `Missing ${prefix}/assets/logo_center_white.svg`);
+  assert(fs.existsSync(path.join(rootDir, prefix, 'assets', 'logo_naeil.png')), `Missing ${prefix}/assets/logo_naeil.png`);
+  assert(fs.existsSync(path.join(rootDir, prefix, 'assets', 'logo_naeil_white.png')), `Missing ${prefix}/assets/logo_naeil_white.png`);
   const hero = validateJsonFile(`${prefix}/data/hero.json`);
   assert(Boolean(hero && hero.title && hero.bgColor), `Invalid or missing ${prefix}/data/hero.json`);
   const extra = validateJsonFile(`${prefix}/data/place_extra.json`);

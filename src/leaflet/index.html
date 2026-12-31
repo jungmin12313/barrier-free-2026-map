@@ -119,14 +119,28 @@
       letter-spacing: -0.02em;
     }
 
-    .nav-wordmark {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 0;
-      border-bottom: 3px solid var(--brand-blue);
-      color: var(--text-strong);
-      font-weight: 800;
-      line-height: 1.2;
+    .nav-logo-naeil {
+      display: block;
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    @media (min-width: 768px) {
+      .nav-logo-naeil {
+        height: 34px;
+      }
+    }
+
+    :root[data-contrast="high"] .nav-logo-naeil {
+      filter: brightness(0.42) contrast(1.45) saturate(1.2);
+    }
+
+    .footer-logo-naeil {
+      display: block;
+      height: 34px;
+      width: auto;
+      object-fit: contain;
     }
 
     .nav-links {
@@ -434,8 +448,7 @@
   <header class="site-nav">
     <div class="site-nav-inner">
       <a href="../" class="nav-brand" aria-label="모두의 내일 홈">
-        <!-- TODO: logo_naeil.svg 파일 전달 시 아래 텍스트를 <img src="../assets/logo_naeil.svg" alt="모두의 내일" />로 교체 -->
-        <span class="nav-wordmark">모두의 내일</span>
+        <img class="nav-logo-naeil" src="../assets/logo_naeil.png" alt="모두의 내일" />
       </a>
 
       <nav class="nav-links" aria-label="주요 메뉴">
@@ -500,8 +513,7 @@
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="footer-brand-row">
-        <!-- TODO: logo_naeil_white.svg 파일 전달 시 아래 텍스트를 <img src="../assets/logo_naeil_white.svg" alt="모두의 내일" />로 교체 -->
-        <span class="footer-wordmark">모두의 내일</span>
+        <img class="footer-logo-naeil" src="../assets/logo_naeil_white.png" alt="모두의 내일" />
         <img src="../assets/logo_center_white.svg" alt="(사)전남광주통합특별시장애인재활협회 부설 광주장애인재활지원센터" />
       </div>
       <p>모두의 여행길, 장벽 없는 문화길 · 2026.12.21(월) ~ 12.24(목) 현장조사 기준</p>
