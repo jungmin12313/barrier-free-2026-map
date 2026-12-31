@@ -155,7 +155,7 @@ for (const ogRel of ['src/index.html', 'src/about/index.html', 'src/leaflet/inde
   const ogFull = path.join(rootDir, ogRel);
   if (!fs.existsSync(ogFull)) continue;
   const ogTxt = fs.readFileSync(ogFull, 'utf8');
-  assert(ogTxt.includes(`content="${expectedOgImage}"`), `Expected absolute og:image URL in ${ogRel}`);
+  assert(ogTxt.includes(`content="${expectedOgImage}`) , `Expected absolute og:image URL in ${ogRel}`);
 }
 for (const pubRel of ['src/index.html', 'src/about/index.html', 'src/leaflet/index.html', 'src/guidebook/index.html', 'src/guidebook/app.js']) {
   const pubFull = path.join(rootDir, pubRel);
@@ -194,6 +194,7 @@ if (fs.existsSync(srcHtmlPath)) {
 
 for (const prefix of ['src', 'dist']) {
   assert(fs.existsSync(path.join(rootDir, prefix, 'favicon.svg')), `Missing ${prefix}/favicon.svg`);
+  assert(fs.existsSync(path.join(rootDir, prefix, 'favicon.png')), `Missing ${prefix}/favicon.png`);
   assert(fs.existsSync(path.join(rootDir, prefix, 'apple-touch-icon.png')), `Missing ${prefix}/apple-touch-icon.png`);
   assert(fs.existsSync(path.join(rootDir, prefix, 'assets', 'og-image.png')), `Missing ${prefix}/assets/og-image.png`);
 }

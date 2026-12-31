@@ -53,6 +53,7 @@ const srcGuidebookDir = path.join(rootDir, 'src', 'guidebook');
 const srcAboutDir = path.join(rootDir, 'src', 'about');
 const srcLeafletDir = path.join(rootDir, 'src', 'leaflet');
 const srcFaviconPath = path.join(rootDir, 'src', 'favicon.svg');
+const srcFaviconPngPath = path.join(rootDir, 'src', 'favicon.png');
 const srcAppleIconPath = path.join(rootDir, 'src', 'apple-touch-icon.png');
 const srcSurveyConfigPath = path.join(rootDir, 'src', 'survey', 'config.js');
 const srcPlaceExtraPath = path.join(rootDir, 'src', 'data', 'place_extra.json');
@@ -69,6 +70,7 @@ const distGuidebookDir = path.join(distDir, 'guidebook');
 const distAboutDir = path.join(distDir, 'about');
 const distLeafletDir = path.join(distDir, 'leaflet');
 const distFaviconPath = path.join(distDir, 'favicon.svg');
+const distFaviconPngPath = path.join(distDir, 'favicon.png');
 const distAppleIconPath = path.join(distDir, 'apple-touch-icon.png');
 const distSnapshotPath = path.join(distDir, 'data', 'public_snapshot.json');
 const nojekyllPath = path.join(distDir, '.nojekyll');
@@ -258,6 +260,9 @@ if (fs.existsSync(srcTokensPath)) {
 }
 if (fs.existsSync(srcFaviconPath)) {
   fs.copyFileSync(srcFaviconPath, distFaviconPath);
+}
+if (fs.existsSync(srcFaviconPngPath)) {
+  fs.copyFileSync(srcFaviconPngPath, distFaviconPngPath);
 }
 if (fs.existsSync(srcAppleIconPath)) {
   fs.copyFileSync(srcAppleIconPath, distAppleIconPath);
