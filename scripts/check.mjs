@@ -51,7 +51,8 @@ const trackedFilesToCheck = [
   'src/survey/sw.js',
   'src/survey/index.html',
   'src/guidebook/app.js',
-  'src/guidebook/index.html'
+  'src/guidebook/index.html',
+  'src/about/index.html'
 ];
 const apiKeyLeakRegex = /AIza[0-9A-Za-z\-_]{35}/;
 
@@ -115,6 +116,47 @@ if (fs.existsSync(srcHtmlPath)) {
   }
 
   validateInlineScripts(srcHtmlPath, 'src/index.html');
+}
+
+// 2b. Verify src/about/index.html & v2.2 public-site rules
+const srcAboutPath = path.join(rootDir, 'src', 'about', 'index.html');
+const distAboutPath = path.join(rootDir, 'dist', 'about', 'index.html');
+assert(fs.existsSync(srcAboutPath), 'Missing src/about/index.html');
+assert(fs.existsSync(distAboutPath), 'Missing dist/about/index.html');
+if (fs.existsSync(srcAboutPath)) {
+  const aboutHtml = fs.readFileSync(srcAboutPath, 'utf8');
+  assert(aboutHtml.includes('../tokens.css'), 'Missing ../tokens.css link in src/about/index.html');
+  assert(aboutHtml.includes('모두의 내일'), 'Missing 모두의 내일 heading in src/about/index.html');
+  assert(aboutHtml.includes('이 코스는 이렇게 조사했어요'), 'Missing process section in src/about/index.html');
+  const aboutStyles = aboutHtml.match(/<style[^>]*>([\s\S]*?)<\/style>/gi) || [];
+  aboutStyles.forEach((blk, idx) => {
+    const body = blk.replace(/<\/?style[^>]*>/gi, '');
+    const hexMatch = body.match(/#[0-9a-fA-F]{3,8}\b/g);
+    assert(!hexMatch, `Raw hex color(s) found inside src/about/index.html <style> #${idx + 1}: ${(hexMatch || []).join(', ')}`);
+  });
+  validateInlineScripts(srcAboutPath, 'src/about/index.html');
+}
+
+// Ensure /survey/ has noindex and is never linked in public pages
+const surveyIndexPath = path.join(rootDir, 'src', 'survey', 'index.html');
+if (fs.existsSync(surveyIndexPath)) {
+  const surveyHtml = fs.readFileSync(surveyIndexPath, 'utf8');
+  assert(/name=["']robots["']\s+content=["']noindex["']/i.test(surveyHtml), 'Missing <meta name="robots" content="noindex"> in src/survey/index.html');
+}
+for (const pubRel of ['src/index.html', 'src/about/index.html', 'src/guidebook/index.html', 'src/guidebook/app.js']) {
+  const pubFull = path.join(rootDir, pubRel);
+  if (!fs.existsSync(pubFull)) continue;
+  const pubTxt = fs.readFileSync(pubFull, 'utf8');
+  assert(!/href=["'][^"']*survey\//i.test(pubTxt), `Forbidden link to /survey/ found in ${pubRel}`);
+}
+
+// Ensure legacy team names are removed from src/
+const legacyTeamRe = /(전남대|내일\s*팀|['‘]내일['’]\s*팀|내일팀)/;
+for (const relCheck of ['src/index.html', 'src/about/index.html', 'src/data/hero.json', 'src/survey/config.js', 'src/guidebook/app.js', 'src/guidebook/index.html']) {
+  const fullCheck = path.join(rootDir, relCheck);
+  if (!fs.existsSync(fullCheck)) continue;
+  const txt = fs.readFileSync(fullCheck, 'utf8');
+  assert(!legacyTeamRe.test(txt), `Legacy team name still found in ${relCheck}`);
 }
 
 // 3. Verify dist/index.html syntax if built

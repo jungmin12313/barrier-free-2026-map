@@ -126,10 +126,43 @@
       display: inline-flex;
       align-items: center;
       min-height: 44px;
-      padding: 4px 6px;
+      padding: 4px 10px;
       border-radius: var(--radius-sm);
       text-decoration: none;
       flex-shrink: 0;
+      color: var(--text-strong);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-wordmark {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 0;
+      border-bottom: 3px solid var(--brand-blue);
+      color: var(--text-strong);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .footer-brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-wordmark {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid white;
+      color: white;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
     }
 
     .nav-brand img {
@@ -1538,14 +1571,15 @@
   <!-- Fixed Glass Top Navigation -->
   <header class="site-nav">
     <div class="site-nav-inner">
-      <a href="#home" class="nav-brand" aria-label="홈으로 이동">
-        <img src="./assets/logo_center.svg" alt="광주장애인재활지원센터 · 내일" />
+      <a href="#home" class="nav-brand" aria-label="모두의 내일 홈">
+        <!-- TODO: logo_naeil.svg 파일 전달 시 아래 텍스트를 <img src="./assets/logo_naeil.svg" alt="모두의 내일" />로 교체 -->
+        <span class="nav-wordmark">모두의 내일</span>
       </a>
 
       <nav class="nav-links" aria-label="주요 메뉴">
         <a class="nav-link" href="#mapSection">코스 지도</a>
         <a class="nav-link" href="#ferrySection">부관훼리</a>
-        <a class="nav-link" href="./survey/">현장조사</a>
+        <a class="nav-link" href="./about/">만든 사람들</a>
         <a class="nav-link" href="./guidebook/">리플릿</a>
         <button id="btnContrastToggle" type="button" class="nav-contrast-btn" aria-pressed="false">고대비</button>
       </nav>
@@ -1568,7 +1602,7 @@
   <nav id="mobileMenuDrawer" class="mobile-menu-drawer" aria-label="모바일 메뉴" hidden>
     <a class="nav-link" href="#mapSection">코스 지도</a>
     <a class="nav-link" href="#ferrySection">부관훼리</a>
-    <a class="nav-link" href="./survey/">현장조사</a>
+    <a class="nav-link" href="./about/">만든 사람들</a>
     <a class="nav-link" href="./guidebook/">리플릿</a>
     <button id="btnContrastToggleMobile" type="button" class="nav-contrast-btn" aria-pressed="false">고대비</button>
   </nav>
@@ -1579,7 +1613,7 @@
       <div class="hero-inner">
         <div>
           <div id="heroLogos" class="hero-logos">
-            <img src="./assets/logo_center_white.svg" alt="광주장애인재활지원센터 · 전남대학교 내일 팀" />
+            <img src="./assets/logo_center_white.svg" alt="전남광주통합특별시장애인재활협회 부설 광주장애인재활지원센터" />
           </div>
           <span id="heroDates" class="hero-dates">2026.12.21(월) ~ 12.24(목)</span>
           <h1 id="heroTitle" class="hero-title">모두의 여행길, 장벽 없는 문화길</h1>
@@ -1734,9 +1768,13 @@
 
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <img src="./assets/logo_center_white.svg" alt="광주장애인재활지원센터 · 전남대학교 내일 팀" />
+      <div class="footer-brand-row">
+        <!-- TODO: logo_naeil_white.svg 파일 전달 시 아래 텍스트를 <img src="./assets/logo_naeil_white.svg" alt="모두의 내일" />로 교체 -->
+        <span class="footer-wordmark">모두의 내일</span>
+        <img src="./assets/logo_center_white.svg" alt="전남광주통합특별시장애인재활협회 부설 광주장애인재활지원센터" />
+      </div>
       <p>모두의 여행길, 장벽 없는 문화길 · 2026.12.21(월) ~ 12.24(목) 현장조사 기준</p>
-      <p>주최: 광주장애인재활협회 · 광주장애인재활지원센터 · 현장조사·제작: 전남대학교 내일 팀</p>
+      <p>주관 (사)전남광주통합특별시장애인재활협회 부설 광주장애인재활지원센터 · 조사·제작 모두의 내일</p>
     </div>
   </footer>
 
@@ -1802,7 +1840,7 @@
       dates: '2026.12.21(월) ~ 12.24(목)',
       bgColor: '',
       circlePhoto: null,
-      logos: [{ src: './assets/logo_center_white.svg', alt: '광주장애인재활지원센터 · 전남대학교 내일 팀' }]
+      logos: [{ src: './assets/logo_center_white.svg', alt: '전남광주통합특별시장애인재활협회 부설 광주장애인재활지원센터' }]
     };
 
     let map = null;

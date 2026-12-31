@@ -5,7 +5,7 @@
   const CONFIG = window.BF2026_CONFIG || {
     WEBAPP_URL: '',
     HOST_ORG_NAME: '전남광주통합특별시 장애인재활협회',
-    TEAM_NAME: '전남대학교 ‘내일’ 팀'
+    TEAM_NAME: '모두의 내일'
   };
   const BUNDLE_CACHE_KEY = 'bf2026_guidebook_last_bundle';
 
@@ -817,7 +817,7 @@
             <div style="display:inline-block;font-size:10.4pt;font-weight:900;color:${NAVY};border-bottom:.8mm solid ${NAVY};padding-bottom:.35mm;margin-bottom:1.2mm">함께 간 사람들</div>
             <div style="font-size:6.6pt;line-height:1.45;color:${INK}">
               ${dot(`<b style="color:#1f63b0">${esc(CONFIG.HOST_ORG_NAME || '전남광주통합특별시 장애인재활협회')}</b> · 당사자 참가·인솔`)}
-              ${dot(`<b style="color:#1f63b0">${esc(CONFIG.TEAM_NAME || '전남대학교 ‘내일’ 팀')}</b> · 조사·실측·지도 제작`)}
+              ${dot(`<b style="color:#1f63b0">${esc(CONFIG.TEAM_NAME || '모두의 내일')}</b> · 조사·실측·지도 제작`)}
             </div>
           </div>
           ${WCH_ICON}
@@ -1038,7 +1038,7 @@
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;margin-top:3.2mm">${dayCards}</div>
         </div>
         <div style="position:absolute;left:8mm;right:8mm;bottom:6mm;display:flex;justify-content:space-between;align-items:flex-end;font-size:6.6pt;line-height:1.55;color:${SUB};border-top:.3mm solid #d6dae2;padding-top:1.8mm">
-          <div>주관 <b style="color:${INK}">${esc(CONFIG.HOST_ORG_NAME || '전남광주통합특별시 장애인재활협회')}</b><br>현장조사 · 제작 <b style="color:${INK}">${esc(CONFIG.TEAM_NAME || '전남대학교 ‘내일’ 팀')}</b></div>
+          <div>주관 <b style="color:${INK}">${esc(CONFIG.HOST_ORG_NAME || '전남광주통합특별시 장애인재활협회')}</b><br>현장조사 · 제작 <b style="color:${INK}">${esc(CONFIG.TEAM_NAME || '모두의 내일')}</b></div>
           <div>2026</div>
         </div>
       </div>
@@ -1143,9 +1143,6 @@
                   경사 ${slope !== '' && Number.isFinite(Number(slope)) ? `${esc(slope)}° (${slopePct(Number(slope)).toFixed(1)}%)` : '확인 예정'} ·
                   문폭 ${door !== '' ? `${esc(door)}cm` : '확인 예정'}
                 </p>
-                <div style="margin-top:8px">
-                  <a href="../survey/#place=${esc(p.place_id)}" style="font-size:0.85em;font-weight:800;color:${NAVY}">이 장소 현장조사 열기 →</a>
-                </div>
                 ${mv ? `<p style="margin-top:8px;font-size:0.9em;font-weight:800;color:${NAVY}">다음 이동: ${esc(normalizeTerm(mv.label))}</p>` : ''}
               </article>
             `;
@@ -1161,7 +1158,7 @@
     document.getElementById('app').innerHTML = `
       <main class="reader-wrap">
         <div class="reader-hero">
-          <div style="font-size:0.85em;font-weight:700;color:#ffe14d">${esc(CONFIG.HOST_ORG_NAME || '전남광주통합특별시 장애인재활협회')} × ${esc(CONFIG.TEAM_NAME || '전남대학교 ‘내일’ 팀')} · ${esc(sourceLabel)}</div>
+          <div style="font-size:0.85em;font-weight:700;color:#ffe14d">${esc(CONFIG.HOST_ORG_NAME || '전남광주통합특별시 장애인재활협회')} × ${esc(CONFIG.TEAM_NAME || '모두의 내일')} · ${esc(sourceLabel)}</div>
           <h1>배로 건너는 기타큐슈 무장애코스</h1>
           <p style="margin-top:6px">부산 → 시모노세키 · 기타큐슈 · 3박 4일 (큰 글씨·음성 안내판)</p>
         </div>

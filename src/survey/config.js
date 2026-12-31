@@ -5,5 +5,5 @@ window.BF2026_CONFIG = {
   DEFAULT_AUTHORS: ['신중민', '강성빈', '권민호', '서지원'],
   APP_VERSION: '2026.12.20-v6',
   HOST_ORG_NAME: '전남광주통합특별시 장애인재활협회',
-  TEAM_NAME: '전남대학교 ‘내일’ 팀'
+  TEAM_NAME: '모두의 내일'
 };
