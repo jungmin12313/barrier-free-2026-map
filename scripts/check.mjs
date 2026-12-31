@@ -139,11 +139,23 @@ if (fs.existsSync(srcAboutPath)) {
   validateInlineScripts(srcAboutPath, 'src/about/index.html');
 }
 
-// Ensure /survey/ has noindex and is never linked in public pages; /guidebook/ not linked publicly
+// Ensure /survey/ and /guidebook/ have noindex and are never linked in public pages
 const surveyIndexPath = path.join(rootDir, 'src', 'survey', 'index.html');
 if (fs.existsSync(surveyIndexPath)) {
   const surveyHtml = fs.readFileSync(surveyIndexPath, 'utf8');
   assert(/name=["']robots["']\s+content=["']noindex["']/i.test(surveyHtml), 'Missing <meta name="robots" content="noindex"> in src/survey/index.html');
+}
+const guidebookIndexPath = path.join(rootDir, 'src', 'guidebook', 'index.html');
+if (fs.existsSync(guidebookIndexPath)) {
+  const gbHtml = fs.readFileSync(guidebookIndexPath, 'utf8');
+  assert(/name=["']robots["']\s+content=["']noindex["']/i.test(gbHtml), 'Missing <meta name="robots" content="noindex"> in src/guidebook/index.html');
+}
+const expectedOgImage = 'https://jungmin12313.github.io/barrier-free-2026-map/assets/og-image.png';
+for (const ogRel of ['src/index.html', 'src/about/index.html', 'src/leaflet/index.html']) {
+  const ogFull = path.join(rootDir, ogRel);
+  if (!fs.existsSync(ogFull)) continue;
+  const ogTxt = fs.readFileSync(ogFull, 'utf8');
+  assert(ogTxt.includes(`content="${expectedOgImage}"`), `Expected absolute og:image URL in ${ogRel}`);
 }
 for (const pubRel of ['src/index.html', 'src/about/index.html', 'src/leaflet/index.html', 'src/guidebook/index.html', 'src/guidebook/app.js']) {
   const pubFull = path.join(rootDir, pubRel);
