@@ -2771,7 +2771,7 @@
 
     let seedPlacesMap = {};
     let seedItemsMap = {};
-    let photoSlotsData = { places: {} };
+    let photoGalleryData = { places: {} };
     let liveBundleData = null;
     let lastModalTrigger = null;
     let activeCarouselPhotos = [];
@@ -2848,42 +2848,12 @@
       toilet_door_width_cm: 'cm'
     };
 
-    function extractDriveFileId(url) {
-      if (!url) return '';
-      const m = String(url).match(/[?&]id=([^&]+)/) || String(url).match(/\/d\/([^/]+)/);
-      return m ? m[1] : '';
-    }
-
-    function getPlacePhotos(placeId, fallbackTitle) {
-      const list = [];
-      const seenUrls = new Set();
-      const seenIds = new Set();
-      const excludeSet = new Set(
-        Array.isArray(photoSlotsData && photoSlotsData.exclude)
-          ? photoSlotsData.exclude.map(String)
-          : []
-      );
-      const slot = photoSlotsData && photoSlotsData.places && photoSlotsData.places[placeId];
-      if (slot && slot.url) {
-        const sId = extractDriveFileId(slot.url);
-        if (!sId || !excludeSet.has(sId)) {
-          seenUrls.add(slot.url);
-          if (sId) seenIds.add(sId);
-          list.push({ url: slot.url, alt: slot.alt || fallbackTitle });
-        }
-      }
-      if (liveBundleData && Array.isArray(liveBundleData.photos)) {
-        liveBundleData.photos.forEach((ph) => {
-          if (list.length >= 6) return;
-          if (!ph || ph.place_id !== placeId || !ph.url) return;
-          const dId = extractDriveFileId(ph.url);
-          if ((dId && excludeSet.has(dId)) || seenUrls.has(ph.url) || (dId && seenIds.has(dId))) return;
-          seenUrls.add(ph.url);
-          if (dId) seenIds.add(dId);
-          list.push({ url: ph.url, alt: ph.caption || `${fallbackTitle} 사진` });
-        });
-      }
-      return list.slice(0, 6);
+    function getPlacePhotos(placeId) {
+      const entries = photoGalleryData && photoGalleryData.places && photoGalleryData.places[placeId];
+      if (!Array.isArray(entries)) return [];
+      return entries
+        .filter((ph) => ph && ph.url)
+        .map((ph) => ({ url: String(ph.url), alt: String(ph.alt || '') }));
     }
 
     function formatMeasuredValue(val, unit) {
@@ -2915,23 +2885,24 @@
     }
 
     function buildCarouselHTML(place, photos) {
-      if (place.no_survey_record) {
-        return `<div class="modal-carousel-empty">현장조사 자료 준비 중</div>`;
-      }
       if (!photos.length) {
-        return `<div class="modal-carousel-empty">등록된 현장 사진이 없습니다</div>`;
+        return `<div class="modal-carousel-empty">현장 사진 준비 중</div>`;
       }
       const cur = photos[activeCarouselIndex] || photos[0];
-      const navBtns = photos.length > 1
+      const hasMultiple = photos.length > 1;
+      const navBtns = hasMultiple
         ? `<button type="button" class="carousel-nav-btn prev" id="carouselPrev" aria-label="이전 사진">‹</button>
            <button type="button" class="carousel-nav-btn next" id="carouselNext" aria-label="다음 사진">›</button>`
+        : '';
+      const counter = hasMultiple
+        ? `<span aria-live="polite">${activeCarouselIndex + 1} / ${photos.length}</span>`
         : '';
       return `<div class="modal-carousel" id="modalCarousel">
         <img src="${escapeHTML(cur.url)}" alt="${escapeHTML(cur.alt)}" referrerpolicy="no-referrer" />
         ${navBtns}
         <div class="carousel-caption">
           <span>${escapeHTML(cur.alt)}</span>
-          <span aria-live="polite">${activeCarouselIndex + 1} / ${photos.length}</span>
+          ${counter}
         </div>
       </div>`;
     }
@@ -2939,11 +2910,9 @@
     function buildModalInnerSections(place, photos, readerMode) {
       // 2. Photos
       const photoHtml = readerMode
-        ? (place.no_survey_record
-            ? `<p class="reader-photo-alt">현장조사 자료 준비 중</p>`
-            : (photos.length
-                ? photos.map((ph, i) => `<p class="reader-photo-alt"><strong>[사진 ${i + 1} 설명]</strong> ${escapeHTML(ph.alt)}</p>`).join('')
-                : `<p class="reader-photo-alt">등록된 현장 사진이 없습니다.</p>`))
+        ? (!photos.length
+            ? `<p class="reader-photo-alt">현장 사진 준비 중</p>`
+            : photos.map((ph, i) => `<p class="reader-photo-alt"><strong>[사진 ${i + 1} 설명]</strong> ${escapeHTML(ph.alt)}</p>`).join(''))
         : buildCarouselHTML(place, photos);
 
       // 3. 6 Pictograms (place_extra.json ONLY)
@@ -3229,10 +3198,10 @@
       initNavigation();
       initModalControls();
       try {
-        const [heroRes, extraRes, slotsRes, snapshotRes, placesRes, itemsRes] = await Promise.all([
+        const [heroRes, extraRes, galleryRes, snapshotRes, placesRes, itemsRes] = await Promise.all([
           fetch('./data/hero.json').then((r) => r.ok ? r.json() : null).catch(() => null),
           fetch('./data/place_extra.json').then((r) => r.ok ? r.json() : null).catch(() => null),
-          fetch('./guidebook/data/photo_slots.json').then((r) => r.ok ? r.json() : null).catch(() => null),
+          fetch('./data/photo_gallery.json').then((r) => r.ok ? r.json() : null).catch(() => null),
           fetch('./data/public_snapshot.json').then((r) => r.ok ? r.json() : null).catch(() => null),
           fetch('./survey/seed/places.json').then((r) => r.ok ? r.json() : null).catch(() => null),
           fetch('./survey/seed/items.json').then((r) => r.ok ? r.json() : null).catch(() => null)
@@ -3242,7 +3211,7 @@
           placeExtraData = extraRes;
           renderFerryGuide(extraRes);
         }
-        if (slotsRes) photoSlotsData = slotsRes;
+        if (galleryRes) photoGalleryData = galleryRes;
         if (snapshotRes) liveBundleData = snapshotRes;
         if (Array.isArray(placesRes)) {
           placesRes.forEach((p) => { if (p && p.place_id) seedPlacesMap[p.place_id] = p; });

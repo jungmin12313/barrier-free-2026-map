@@ -1,0 +1,165 @@
+{
+ "_note": "웹 장소 모달 사진 목록(큐레이션 확정본). 이 순서대로만 보여 줄 것. 순서: 입구 → 이동 → 화장실 → 주의할 점. 목록에 없는 사진은 표시하지 않음.",
+ "places": {
+  "P04": [
+   {
+    "file_id": "1Fymo3eU-X7pdIWUDrCxWCITEFluN-Ptc",
+    "url": "https://drive.google.com/thumbnail?id=1Fymo3eU-X7pdIWUDrCxWCITEFluN-Ptc&sz=w1600",
+    "alt": "시모노세키항 국제터미널 하선 통로"
+   },
+   {
+    "file_id": "1OgS8yltkbHNsuEoUrprE9ekBrSdMtqsF",
+    "url": "https://drive.google.com/thumbnail?id=1OgS8yltkbHNsuEoUrprE9ekBrSdMtqsF&sz=w1600",
+    "alt": "시모노세키항 국제터미널 엘리베이터"
+   },
+   {
+    "file_id": "1gtWGsLj5XqfmWCNFESSNqTeacZFGY-hw",
+    "url": "https://drive.google.com/thumbnail?id=1gtWGsLj5XqfmWCNFESSNqTeacZFGY-hw&sz=w1600",
+    "alt": "시모노세키항 국제터미널 장애인 화장실"
+   },
+   {
+    "file_id": "1i3sOJn7nMKC0aSDseh6uS8iTzhc9lr1w",
+    "url": "https://drive.google.com/thumbnail?id=1i3sOJn7nMKC0aSDseh6uS8iTzhc9lr1w&sz=w1600",
+    "alt": "시모노세키항 국제터미널 노선버스 휠체어 승차(기사 지원)"
+   }
+  ],
+  "P05": [
+   {
+    "file_id": "1P4y1CkR5pr8exvFSlogSRKBT4Btn08Ts",
+    "url": "https://drive.google.com/thumbnail?id=1P4y1CkR5pr8exvFSlogSRKBT4Btn08Ts&sz=w1600",
+    "alt": "카이쿄칸 수족관 진입 경사로(야외)"
+   },
+   {
+    "file_id": "1rzeeFODz1TSMxPHHAyEMQ40Oa7yB0ij2",
+    "url": "https://drive.google.com/thumbnail?id=1rzeeFODz1TSMxPHHAyEMQ40Oa7yB0ij2&sz=w1600",
+    "alt": "카이쿄칸 수족관 출입구"
+   },
+   {
+    "file_id": "1vgDukyB8ClZ1MY6q4dB9OpwzXf44q0uJ",
+    "url": "https://drive.google.com/thumbnail?id=1vgDukyB8ClZ1MY6q4dB9OpwzXf44q0uJ&sz=w1600",
+    "alt": "카이쿄칸 수족관 장애인 화장실"
+   },
+   {
+    "file_id": "1aDYfl0wIjO6pTctq85f7RIvWKARP5ddH",
+    "url": "https://drive.google.com/thumbnail?id=1aDYfl0wIjO6pTctq85f7RIvWKARP5ddH&sz=w1600",
+    "alt": "카이쿄칸 수족관 돌고래쇼장 계단"
+   }
+  ],
+  "P08": [
+   {
+    "file_id": "1jdQAX1USl6lA9bwLg3af3LAOvyJY1ZBQ",
+    "url": "https://drive.google.com/thumbnail?id=1jdQAX1USl6lA9bwLg3af3LAOvyJY1ZBQ&sz=w1600",
+    "alt": "모지코 레트로 가는 길 연락선 승강장 통로"
+   }
+  ],
+  "P09": [
+   {
+    "file_id": "19Z_0Nern4B3CSDqr2Tk_9OdwQoyXk1tr",
+    "url": "https://drive.google.com/thumbnail?id=19Z_0Nern4B3CSDqr2Tk_9OdwQoyXk1tr&sz=w1600",
+    "alt": "카이쿄 유메타워 출입구 경사로"
+   },
+   {
+    "file_id": "1hCs3mCEBh5QWFCVXNfvpFWKmcWIihY2Z",
+    "url": "https://drive.google.com/thumbnail?id=1hCs3mCEBh5QWFCVXNfvpFWKmcWIihY2Z&sz=w1600",
+    "alt": "카이쿄 유메타워 전망대 엘리베이터(28·29층)"
+   },
+   {
+    "file_id": "1S9qUNdEZgRf-CfEGg7YeXw_c2xR0Ly41",
+    "url": "https://drive.google.com/thumbnail?id=1S9qUNdEZgRf-CfEGg7YeXw_c2xR0Ly41&sz=w1600",
+    "alt": "카이쿄 유메타워 장애인 화장실(해협메세 건물)"
+   },
+   {
+    "file_id": "1cVash1LpG-lxUxXwUCUs3Z8peBCmaJ7L",
+    "url": "https://drive.google.com/thumbnail?id=1cVash1LpG-lxUxXwUCUs3Z8peBCmaJ7L&sz=w1600",
+    "alt": "카이쿄 유메타워 휠체어 보관·대여"
+   }
+  ],
+  "P12": [
+   {
+    "file_id": "1jJpaFx9eL6h0EZL-NI6KPJ2jUQwhzjsl",
+    "url": "https://drive.google.com/thumbnail?id=1jJpaFx9eL6h0EZL-NI6KPJ2jUQwhzjsl&sz=w1600",
+    "alt": "고쿠라성 출입구 통과(휠체어 들어 올림)"
+   },
+   {
+    "file_id": "1bJHy2Mv_Vd7_7R_ctfBcmzoOXbcrQW7y",
+    "url": "https://drive.google.com/thumbnail?id=1bJHy2Mv_Vd7_7R_ctfBcmzoOXbcrQW7y&sz=w1600",
+    "alt": "고쿠라성 엘리베이터"
+   },
+   {
+    "file_id": "1VlYhr6MW8gj53DLZvHbxZUj0GUawOTnL",
+    "url": "https://drive.google.com/thumbnail?id=1VlYhr6MW8gj53DLZvHbxZUj0GUawOTnL&sz=w1600",
+    "alt": "고쿠라성 장애인 화장실 변기·손잡이"
+   },
+   {
+    "file_id": "1KYm_r1bmQw3mKUEu_k80tD2z8R9R_PdH",
+    "url": "https://drive.google.com/thumbnail?id=1KYm_r1bmQw3mKUEu_k80tD2z8R9R_PdH&sz=w1600",
+    "alt": "고쿠라성 계단 승강기(의자식)"
+   }
+  ],
+  "P13": [
+   {
+    "file_id": "1B3VVA31at_slsxQXfbX63YMpfL0P8B2l",
+    "url": "https://drive.google.com/thumbnail?id=1B3VVA31at_slsxQXfbX63YMpfL0P8B2l&sz=w1600",
+    "alt": "리버워크 기타큐슈 엘리베이터 앞"
+   },
+   {
+    "file_id": "1merdqutxYS-O_JpnNqIxDwnKLcybITh7",
+    "url": "https://drive.google.com/thumbnail?id=1merdqutxYS-O_JpnNqIxDwnKLcybITh7&sz=w1600",
+    "alt": "리버워크 기타큐슈 장애인 화장실 출입문"
+   },
+   {
+    "file_id": "1QzcxJE9QAlzp0ArtJNW0rNqu1b8-zFcj",
+    "url": "https://drive.google.com/thumbnail?id=1QzcxJE9QAlzp0ArtJNW0rNqu1b8-zFcj&sz=w1600",
+    "alt": "리버워크 기타큐슈 장애인 화장실 내부"
+   }
+  ],
+  "P03": [
+   {
+    "file_id": "1VctTi8Ompt6xk15haGj7DTCs7SmkdCJd",
+    "url": "https://drive.google.com/thumbnail?id=1VctTi8Ompt6xk15haGj7DTCs7SmkdCJd&sz=w1600",
+    "alt": "부관훼리 출국편 선내 출입문"
+   },
+   {
+    "file_id": "1Bf_uddhltICQV5lWhxc45JTAbQkSBcTa",
+    "url": "https://drive.google.com/thumbnail?id=1Bf_uddhltICQV5lWhxc45JTAbQkSBcTa&sz=w1600",
+    "alt": "부관훼리 출국편 선내 엘리베이터 버튼"
+   },
+   {
+    "file_id": "1LKLqOJv0Z7m5zLui3ULLi9SNilVJS-Qq",
+    "url": "https://drive.google.com/thumbnail?id=1LKLqOJv0Z7m5zLui3ULLi9SNilVJS-Qq&sz=w1600",
+    "alt": "부관훼리 출국편 선내 장애인 화장실"
+   },
+   {
+    "file_id": "1HdYuBOcE4uek-2RczKxBnEr8uiXVkdQx",
+    "url": "https://drive.google.com/thumbnail?id=1HdYuBOcE4uek-2RczKxBnEr8uiXVkdQx&sz=w1600",
+    "alt": "부관훼리 출국편 선내 복도"
+   }
+  ],
+  "P17": [
+   {
+    "file_id": "1zp6rZcxmOdu9mUuyHo7Qow6DhfeEfSu_",
+    "url": "https://drive.google.com/thumbnail?id=1zp6rZcxmOdu9mUuyHo7Qow6DhfeEfSu_&sz=w1600",
+    "alt": "부관훼리 귀국편 선내 엘리베이터(사용 중지 표시)"
+   },
+   {
+    "file_id": "1zsEu2uhDgBo6EfkV5gYFjvw6bBAAm_7-",
+    "url": "https://drive.google.com/thumbnail?id=1zsEu2uhDgBo6EfkV5gYFjvw6bBAAm_7-&sz=w1600",
+    "alt": "부관훼리 귀국편 선내 장애인 화장실 내부(휠체어 보관 중)"
+   },
+   {
+    "file_id": "1T4INMz5xkoYTN8pIMPOx782gXq2a91Cb",
+    "url": "https://drive.google.com/thumbnail?id=1T4INMz5xkoYTN8pIMPOx782gXq2a91Cb&sz=w1600",
+    "alt": "부관훼리 귀국편 선내 장애인 화장실 출입문"
+   },
+   {
+    "file_id": "1R09lAFuxhhF0dI-sWjmrqQNduiVTtCfN",
+    "url": "https://drive.google.com/thumbnail?id=1R09lAFuxhhF0dI-sWjmrqQNduiVTtCfN&sz=w1600",
+    "alt": "부관훼리 귀국편 화장실 자동문 스위치"
+   }
+  ],
+  "P11": []
+ },
+ "_empty": {
+  "P11": "현장 사진 없음. '현장 사진 준비 중' 표시. 인터넷 사진 사용 금지(저작권)."
+ }
+}

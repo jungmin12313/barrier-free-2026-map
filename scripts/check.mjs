@@ -38,6 +38,7 @@ const trackedFilesToCheck = [
   'src/tokens.css',
   'src/data/hero.json',
   'src/data/place_extra.json',
+  'src/data/photo_gallery.json',
   'scripts/build.mjs',
   'scripts/dev.mjs',
   'scripts/check.mjs',
@@ -338,6 +339,16 @@ for (const prefix of ['src', 'dist']) {
   assert(Boolean(hero && hero.title && hero.bgColor), `Invalid or missing ${prefix}/data/hero.json`);
   const extra = validateJsonFile(`${prefix}/data/place_extra.json`);
   assert(Boolean(extra && extra.places && Object.keys(extra.places).length === 9), `${prefix}/data/place_extra.json must contain 9 places`);
+  const gallery = validateJsonFile(`${prefix}/data/photo_gallery.json`);
+  assert(Boolean(gallery && gallery.places && Object.keys(gallery.places).length === 9), `${prefix}/data/photo_gallery.json must contain 9 place keys`);
+  if (gallery && gallery.places) {
+    Object.entries(gallery.places).forEach(([pid, arr]) => {
+      assert(Array.isArray(arr), `${prefix}/data/photo_gallery.json places.${pid} must be an array`);
+      (arr || []).forEach((ph, idx) => {
+        assert(Boolean(ph && ph.url && ph.alt), `${prefix}/data/photo_gallery.json places.${pid}[${idx}] must have url and alt`);
+      });
+    });
+  }
   for (const fac of v2Facilities) {
     for (const st of v2States) {
       assert(fs.existsSync(path.join(rootDir, prefix, 'icons', `${fac}--${st}.svg`)), `Missing ${prefix}/icons/${fac}--${st}.svg`);
