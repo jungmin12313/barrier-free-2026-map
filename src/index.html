@@ -634,6 +634,196 @@
       margin-left: auto;
     }
 
+    /* Leaflet-Style Map Markers (01-07) */
+    .map-marker-btn {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 999px;
+      border: 2px solid white;
+      color: white;
+      font-family: var(--font-ko);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      pointer-events: auto;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .map-marker-btn[data-day="2"] {
+      background-color: var(--info-day-2);
+    }
+
+    .map-marker-btn[data-day="3"] {
+      background-color: var(--info-day-3);
+    }
+
+    .map-marker-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .map-marker-btn.is-selected {
+      transform: scale(1.25);
+      box-shadow: 0 0 0 4px var(--brand-blue), var(--shadow-md);
+      z-index: 20;
+    }
+
+    .map-marker-btn:focus-visible {
+      outline: none;
+      transform: scale(1.25);
+      box-shadow: var(--focus-ring);
+      z-index: 25;
+    }
+
+    .map-marker-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    .map-marker-canvas-pos {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    /* Bottom-Left Map Legend Card */
+    .map-legend {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      z-index: 15;
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: var(--glass-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--info-text-primary);
+    }
+
+    .map-legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      border: 2px solid white;
+      box-shadow: var(--shadow-sm);
+      display: inline-block;
+    }
+
+    .legend-dot.day-2 {
+      background: var(--info-day-2);
+    }
+
+    .legend-dot.day-3 {
+      background: var(--info-day-3);
+    }
+
+    .legend-line-svg {
+      display: block;
+      width: 36px;
+      height: 10px;
+      color: var(--info-text-primary);
+    }
+
+    .legend-line-svg line {
+      stroke: currentColor;
+      stroke-width: 4.5;
+      stroke-linecap: round;
+    }
+
+    @media (max-width: 480px) {
+      .map-legend {
+        bottom: 10px;
+        left: 10px;
+        padding: 8px 10px;
+        font-size: 11px;
+      }
+      .map-legend-row {
+        gap: 8px;
+      }
+    }
+
+    /* Accessible Place Quick-Select Strip for Keyboard Browsing */
+    .place-index-bar {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .place-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: var(--glass-border);
+      box-shadow: var(--shadow-sm);
+      color: var(--info-text-primary);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .place-chip-btn:hover {
+      background: var(--brand-blue-bg);
+      color: var(--brand-blue-text);
+    }
+
+    .place-chip-no {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      color: white;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .place-chip-no[data-day="2"] {
+      background: var(--info-day-2);
+    }
+
+    .place-chip-no[data-day="3"] {
+      background: var(--info-day-3);
+    }
+
+    .maplibregl-ctrl-bottom-right {
+      right: 12px !important;
+      bottom: 12px !important;
+    }
+
     /* Pictogram Grid (shared by Ferry Guide & Modal) */
     .pictogram-grid {
       display: grid;
@@ -1021,7 +1211,37 @@
             <span id="engineText">3D 엔진 초기화</span>
           </div>
         </div>
+
+        <!-- Bottom-Left Map Legend Card -->
+        <div id="mapLegend" class="map-legend" aria-label="지도 범례">
+          <div class="map-legend-row">
+            <span class="legend-item"><span class="legend-dot day-2" aria-hidden="true"></span>DAY 2</span>
+            <span class="legend-item"><span class="legend-dot day-3" aria-hidden="true"></span>DAY 3</span>
+          </div>
+          <div class="map-legend-row">
+            <span class="legend-item">
+              <svg class="legend-line-svg" viewBox="0 0 36 10" aria-hidden="true">
+                <line x1="3" y1="5" x2="33" y2="5" />
+              </svg>
+              <span>이동</span>
+            </span>
+            <span class="legend-item">
+              <svg class="legend-line-svg" viewBox="0 0 36 10" aria-hidden="true">
+                <line x1="3" y1="5" x2="33" y2="5" stroke-dasharray="4 8" />
+              </svg>
+              <span>복귀</span>
+            </span>
+            <span class="legend-item">
+              <svg class="legend-line-svg" viewBox="0 0 36 10" aria-hidden="true">
+                <line x1="3" y1="5" x2="33" y2="5" stroke-dasharray="10 8" />
+              </svg>
+              <span>연락선</span>
+            </span>
+          </div>
+        </div>
       </div>
+
+      <div id="placeIndexBar" class="place-index-bar" aria-label="거점 목록 바로 열기"></div>
     </section>
 
     <!-- Kampu Ferry Guide Section (P03 & P17 cards) -->
@@ -1104,6 +1324,111 @@
     let currentDayFilter = 'ALL';
     let toastTimer = null;
     let placeExtraData = { places: {}, ferry_common: [] };
+    let selectedPlaceId = null;
+    let gMarkers = [];
+    let gPolylines = [];
+    let mlMarkers = [];
+
+    // Authoritative coordinates for the 7 map marker places (ferries P03/P17 are cards only)
+    const MAP_PLACES_BASE = [
+      { place_id: 'P04', leaflet_no: '01', day: 2, title: '시모노세키항 국제터미널', name_ja: '下関港国際ターミナル', lat: 33.9477, lng: 130.9254 },
+      { place_id: 'P05', leaflet_no: '02', day: 2, title: '카이쿄칸 수족관', name_ja: '海響館', lat: 33.9544, lng: 130.9424 },
+      { place_id: 'P08', leaflet_no: '03', day: 2, title: '모지코 레트로', name_ja: '門司港レトロ', lat: 33.9458, lng: 130.9621 },
+      { place_id: 'P09', leaflet_no: '04', day: 2, title: '카이쿄 유메타워', name_ja: '海峡ゆめタワー', lat: 33.9498, lng: 130.9297 },
+      { place_id: 'P11', leaflet_no: '05', day: 2, title: '니시테츠 인 고쿠라', name_ja: '西鉄イン小倉', lat: 33.8839, lng: 130.8841 },
+      { place_id: 'P12', leaflet_no: '06', day: 3, title: '고쿠라성 · 정원', name_ja: '小倉城・小倉城庭園', lat: 33.8845, lng: 130.8743 },
+      { place_id: 'P13', leaflet_no: '07', day: 3, title: '리버워크 기타큐슈', name_ja: 'リバーウォーク北九州', lat: 33.8853, lng: 130.8768 }
+    ];
+
+    const KARATO_PIER_OUT = [130.9423, 33.9558];
+    const KARATO_PIER_RET = [130.9430, 33.9565];
+
+    // 3 Route styles (no arrows): move = solid 4.5px, return = dash 4 8, ferry = dash 10 8
+    const ROUTE_SEGMENTS = [
+      { id: 'd2-p04-p05', day: 2, kind: 'move', coords: [[130.9254, 33.9477], [130.9315, 33.9498], [130.9424, 33.9544]] },
+      { id: 'd2-p05-p08-ferry', day: 2, kind: 'ferry', coords: [[130.9424, 33.9544], KARATO_PIER_OUT, [130.9621, 33.9458]] },
+      { id: 'd2-p08-karato-ret', day: 2, kind: 'ferry', coords: [[130.9626, 33.9465], [130.9535, 33.9522], KARATO_PIER_RET] },
+      { id: 'd2-karato-p09', day: 2, kind: 'move', coords: [KARATO_PIER_RET, [130.9362, 33.9535], [130.9297, 33.9498]] },
+      { id: 'd2-p09-p11', day: 2, kind: 'move', coords: [[130.9297, 33.9498], [130.9219, 33.9505], [130.8841, 33.8839]] },
+      { id: 'd3-p11-p12', day: 3, kind: 'move', coords: [[130.8841, 33.8839], [130.8790, 33.8842], [130.8743, 33.8845]] },
+      { id: 'd3-p12-p13', day: 3, kind: 'move', coords: [[130.8743, 33.8845], [130.8768, 33.8853]] },
+      { id: 'd3-p13-p11-ret', day: 3, kind: 'return', coords: [[130.8768, 33.8853], [130.8808, 33.8862], [130.8841, 33.8839]] }
+    ];
+
+    function getMapPlaces() {
+      const extraPlaces = (placeExtraData && placeExtraData.places) || {};
+      return MAP_PLACES_BASE.map((base) => {
+        const extra = extraPlaces[base.place_id] || {};
+        return Object.assign({}, base, {
+          leaflet_no: extra.leaflet_no || base.leaflet_no,
+          title: extra.title || base.title
+        });
+      });
+    }
+
+    function getFilteredMapPlaces() {
+      const list = getMapPlaces();
+      if (currentDayFilter === '2' || currentDayFilter === '3') {
+        return list.filter((p) => String(p.day) === currentDayFilter);
+      }
+      return list;
+    }
+
+    function getFilteredRoutes() {
+      if (currentDayFilter === '2' || currentDayFilter === '3') {
+        return ROUTE_SEGMENTS.filter((r) => String(r.day) === currentDayFilter);
+      }
+      return ROUTE_SEGMENTS;
+    }
+
+    function createMarkerButton(place) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'map-marker-btn' + (selectedPlaceId === place.place_id ? ' is-selected' : '');
+      btn.setAttribute('data-place-id', place.place_id);
+      btn.setAttribute('data-day', String(place.day));
+      btn.setAttribute('aria-label', `${place.leaflet_no} ${place.title}, DAY ${place.day}`);
+      btn.textContent = place.leaflet_no;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleMarkerActivate(place.place_id, btn);
+      });
+      return btn;
+    }
+
+    function renderPlaceIndexBar() {
+      const bar = document.getElementById('placeIndexBar');
+      if (!bar) return;
+      const items = getFilteredMapPlaces();
+      bar.innerHTML = items.map((p) => `
+        <button type="button" class="place-chip-btn" data-index-place="${p.place_id}" aria-label="${escapeHTML(p.leaflet_no)} ${escapeHTML(p.title)}, DAY ${p.day} 상세 보기">
+          <span class="place-chip-no" data-day="${p.day}" aria-hidden="true">${escapeHTML(p.leaflet_no)}</span>
+          <span>${escapeHTML(p.title)}</span>
+        </button>
+      `).join('');
+      bar.querySelectorAll('[data-index-place]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          handleMarkerActivate(btn.getAttribute('data-index-place'), btn);
+        });
+      });
+    }
+
+    function updateSelectedMarkerUI() {
+      document.querySelectorAll('.map-marker-btn').forEach((el) => {
+        el.classList.toggle('is-selected', el.getAttribute('data-place-id') === selectedPlaceId);
+      });
+    }
+
+    function handleMarkerActivate(placeId, triggerEl) {
+      selectedPlaceId = placeId;
+      updateSelectedMarkerUI();
+      if (typeof window.openPlaceModal === 'function') {
+        window.openPlaceModal(placeId, triggerEl);
+      } else {
+        const p = getMapPlaces().find((x) => x.place_id === placeId);
+        if (p) showToast(`${p.leaflet_no} ${p.title} 선택됨`);
+      }
+    }
 
     function escapeHTML(str) {
       if (str === null || str === undefined) return '';
@@ -1191,6 +1516,7 @@
         localStorage.setItem(CONTRAST_KEY, isHigh ? 'normal' : 'high');
       } catch (e) {}
       syncContrastButtons();
+      renderMapContent();
     }
 
     // Mobile hamburger menu
@@ -1315,7 +1641,33 @@
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
+      renderPlaceIndexBar();
+      renderMapContent();
       fitCurrentDayBounds();
+    }
+
+    function renderMapContent() {
+      if (isGoogleMapsActive && gMap) {
+        renderGoogleMarkersAndRoutes();
+      } else if (map && isMapReady) {
+        updateMapLibreRoutes();
+        renderMapLibreMarkers();
+      } else if (fallbackEngine) {
+        fallbackEngine.render();
+      }
+    }
+
+    function focusMapOnPlace(placeId) {
+      const p = getMapPlaces().find((x) => x.place_id === placeId);
+      if (!p) return;
+      if (isGoogleMapsActive && gMap) {
+        gMap.panTo({ lat: p.lat, lng: p.lng });
+        if ((gMap.getZoom() || 0) < 14) gMap.setZoom(15);
+      } else if (map && isMapReady) {
+        map.flyTo({ center: [p.lng, p.lat], zoom: Math.max(map.getZoom(), 14.5), duration: 550 });
+      } else if (fallbackEngine) {
+        fallbackEngine.animateTo({ lng: p.lng, lat: p.lat, zoom: Math.max(13.8, fallbackEngine.getZoom ? fallbackEngine.getZoom() : 13.8) });
+      }
     }
 
     function toggle3DPitch() {
@@ -1359,13 +1711,30 @@
     }
 
     function fitCurrentDayBounds() {
+      const items = getFilteredMapPlaces();
+      if (!items.length) return;
+      let minLng = Infinity, maxLng = -Infinity, minLat = Infinity, maxLat = -Infinity;
+      items.forEach((p) => {
+        minLng = Math.min(minLng, p.lng);
+        maxLng = Math.max(maxLng, p.lng);
+        minLat = Math.min(minLat, p.lat);
+        maxLat = Math.max(maxLat, p.lat);
+      });
+      const cLng = (minLng + maxLng) / 2;
+      const cLat = (minLat + maxLat) / 2;
       if (isGoogleMapsActive && gMap) {
-        gMap.panTo({ lat: 33.925, lng: 130.92 });
-        gMap.setZoom(currentDayFilter === '3' ? 14 : 12);
+        const bounds = new google.maps.LatLngBounds({ lat: minLat, lng: minLng }, { lat: maxLat, lng: maxLng });
+        gMap.fitBounds(bounds, 72);
       } else if (map && isMapReady) {
-        map.flyTo({ center: [130.92, 33.925], zoom: currentDayFilter === '3' ? 13.8 : 11.4, pitch: is3DMode ? 52 : 0, duration: 600 });
+        if (items.length > 1) {
+          map.fitBounds([[minLng, minLat], [maxLng, maxLat]], { padding: 72, pitch: is3DMode ? 48 : 0, duration: 550, maxZoom: 15.5 });
+        } else {
+          map.flyTo({ center: [cLng, cLat], zoom: 14.5, pitch: is3DMode ? 48 : 0, duration: 550 });
+        }
       } else if (fallbackEngine) {
-        fallbackEngine.animateTo({ lng: 130.92, lat: 33.925, zoom: currentDayFilter === '3' ? 13.5 : 11.5 });
+        const span = Math.max(maxLng - minLng, maxLat - minLat);
+        const z = span < 0.01 ? 15.2 : span < 0.05 ? 13.2 : 11.4;
+        fallbackEngine.animateTo({ lng: cLng, lat: cLat, zoom: z });
       }
     }
 
@@ -1435,14 +1804,144 @@
         }
         isGoogleMapsActive = true;
         updateEngineBadge('Google Maps 3D');
-        const hasAdv = Boolean(google.maps.marker && google.maps.marker.AdvancedMarkerElement);
-        void hasAdv;
+        renderGoogleMarkersAndRoutes();
+        fitCurrentDayBounds();
       } catch (err) {
         isGoogleMapsActive = false;
         gContainer.classList.add('is-hidden');
         mContainer.classList.remove('is-hidden');
         initMapLibreOrCanvasFallback();
       }
+    }
+
+    function renderGoogleMarkersAndRoutes() {
+      if (!gMap || !isGoogleMapsActive) return;
+      gMarkers.forEach((m) => { if (m.map !== undefined) m.map = null; else if (m.setMap) m.setMap(null); });
+      gMarkers = [];
+      gPolylines.forEach((p) => p.setMap(null));
+      gPolylines = [];
+
+      const day2Color = getToken('--info-day-2');
+      const day3Color = getToken('--info-day-3');
+
+      getFilteredRoutes().forEach((seg) => {
+        const strokeColor = seg.day === 2 ? day2Color : day3Color;
+        const path = seg.coords.map(([lng, lat]) => ({ lat, lng }));
+        const opts = { path, geodesic: true, strokeColor, strokeWeight: 4.5, map: gMap };
+        if (seg.kind === 'move') {
+          opts.strokeOpacity = 0.95;
+        } else {
+          opts.strokeOpacity = 0;
+          const repeatPx = seg.kind === 'return' ? '12px' : '18px';
+          const scaleVal = seg.kind === 'return' ? 2 : 3;
+          opts.icons = [{
+            icon: { path: 'M 0,-1 0,1', strokeOpacity: 0.95, strokeColor, strokeWeight: 4.5, scale: scaleVal },
+            offset: '0',
+            repeat: repeatPx
+          }];
+        }
+        gPolylines.push(new google.maps.Polyline(opts));
+      });
+
+      const hasAdv = Boolean(google.maps.marker && google.maps.marker.AdvancedMarkerElement);
+      getFilteredMapPlaces().forEach((place) => {
+        if (hasAdv) {
+          const btn = createMarkerButton(place);
+          const adv = new google.maps.marker.AdvancedMarkerElement({
+            position: { lat: place.lat, lng: place.lng },
+            map: gMap,
+            title: `${place.leaflet_no} ${place.title}`,
+            content: btn,
+            zIndex: selectedPlaceId === place.place_id ? 100 : 10
+          });
+          gMarkers.push(adv);
+        } else {
+          const m = new google.maps.Marker({
+            position: { lat: place.lat, lng: place.lng },
+            map: gMap,
+            title: `${place.leaflet_no} ${place.title}`,
+            label: { text: place.leaflet_no, color: 'white', fontWeight: '800', fontSize: '12px' },
+            icon: {
+              path: google.maps.SymbolPath.CIRCLE,
+              scale: selectedPlaceId === place.place_id ? 17 : 14,
+              fillColor: place.day === 2 ? day2Color : day3Color,
+              fillOpacity: 1,
+              strokeColor: 'white',
+              strokeWeight: 2
+            }
+          });
+          m.addListener('click', () => handleMarkerActivate(place.place_id, null));
+          gMarkers.push(m);
+        }
+      });
+    }
+
+    function buildRoutesGeoJSON() {
+      return {
+        type: 'FeatureCollection',
+        features: getFilteredRoutes().map((seg) => ({
+          type: 'Feature',
+          properties: {
+            id: seg.id,
+            day: seg.day,
+            kind: seg.kind,
+            color: seg.day === 2 ? getToken('--info-day-2') : getToken('--info-day-3')
+          },
+          geometry: { type: 'LineString', coordinates: seg.coords }
+        }))
+      };
+    }
+
+    function setupMapLibreLayers() {
+      if (!map || !isMapReady) return;
+      if (map.getSource('v2-routes')) {
+        updateMapLibreRoutes();
+        return;
+      }
+      map.addSource('v2-routes', { type: 'geojson', data: buildRoutesGeoJSON() });
+      map.addLayer({
+        id: 'v2-route-move',
+        type: 'line',
+        source: 'v2-routes',
+        filter: ['==', ['get', 'kind'], 'move'],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': ['get', 'color'], 'line-width': 4.5, 'line-opacity': 0.96 }
+      });
+      map.addLayer({
+        id: 'v2-route-return',
+        type: 'line',
+        source: 'v2-routes',
+        filter: ['==', ['get', 'kind'], 'return'],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': ['get', 'color'], 'line-width': 4.5, 'line-dasharray': [0.89, 1.78], 'line-opacity': 0.96 }
+      });
+      map.addLayer({
+        id: 'v2-route-ferry',
+        type: 'line',
+        source: 'v2-routes',
+        filter: ['==', ['get', 'kind'], 'ferry'],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': ['get', 'color'], 'line-width': 4.5, 'line-dasharray': [2.22, 1.78], 'line-opacity': 0.96 }
+      });
+    }
+
+    function updateMapLibreRoutes() {
+      if (!map || !isMapReady) return;
+      const src = map.getSource('v2-routes');
+      if (src) src.setData(buildRoutesGeoJSON());
+    }
+
+    function renderMapLibreMarkers() {
+      if (!map || !isMapReady) return;
+      mlMarkers.forEach((m) => m.remove());
+      mlMarkers = [];
+      getFilteredMapPlaces().forEach((place) => {
+        const btn = createMarkerButton(place);
+        const marker = new maplibregl.Marker({ element: btn, anchor: 'center' })
+          .setLngLat([place.lng, place.lat])
+          .addTo(map);
+        mlMarkers.push(marker);
+      });
     }
 
     function initMapLibreOrCanvasFallback() {
@@ -1474,6 +1973,9 @@
         map.on('load', () => {
           isMapReady = true;
           updateEngineBadge('MapLibre 3D');
+          setupMapLibreLayers();
+          renderMapLibreMarkers();
+          fitCurrentDayBounds();
         });
         map.on('mousedown', stopOrbit);
         map.on('touchstart', stopOrbit);
@@ -1494,16 +1996,25 @@
       canvas.style.display = 'block';
       container.appendChild(canvas);
 
+      const markerLayer = document.createElement('div');
+      markerLayer.className = 'map-marker-layer';
+      container.appendChild(markerLayer);
+
       const state = {
         centerLng: 130.92,
         centerLat: 33.925,
-        zoom: 11.5,
-        pitch: is3DMode ? 52 : 0,
+        zoom: 11.4,
+        pitch: is3DMode ? 48 : 0,
         bearing: -10,
         isDragging: false,
         lastX: 0,
         lastY: 0
       };
+
+      const landPolygons = [
+        [[130.88, 33.94], [130.915, 34.04], [131.05, 34.04], [131.04, 33.95], [130.96, 33.95]],
+        [[130.80, 33.80], [130.86, 33.91], [130.92, 33.91], [130.97, 33.95], [131.04, 33.91], [131.02, 33.78]]
+      ];
 
       function project(lng, lat) {
         const w = container.clientWidth || 800;
@@ -1531,7 +2042,56 @@
         ctx.scale(dpr, dpr);
         ctx.fillStyle = getToken('--info-map-water');
         ctx.fillRect(0, 0, w, h);
+
+        // Land masses
+        landPolygons.forEach((poly) => {
+          ctx.beginPath();
+          poly.forEach(([lng, lat], i) => {
+            const pt = project(lng, lat);
+            if (i === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          });
+          ctx.closePath();
+          ctx.fillStyle = getToken('--info-map-land');
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = getToken('--info-map-rail');
+          ctx.stroke();
+        });
+
+        // 3 Route styles (no arrows)
+        const day2Color = getToken('--info-day-2');
+        const day3Color = getToken('--info-day-3');
+        getFilteredRoutes().forEach((seg) => {
+          ctx.save();
+          ctx.beginPath();
+          seg.coords.forEach(([lng, lat], i) => {
+            const pt = project(lng, lat);
+            if (i === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          });
+          ctx.strokeStyle = seg.day === 2 ? day2Color : day3Color;
+          ctx.lineWidth = 4.5;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          if (seg.kind === 'return') ctx.setLineDash([4, 8]);
+          else if (seg.kind === 'ferry') ctx.setLineDash([10, 8]);
+          ctx.stroke();
+          ctx.restore();
+        });
         ctx.restore();
+
+        // Accessible marker buttons
+        markerLayer.innerHTML = '';
+        getFilteredMapPlaces().forEach((place) => {
+          const pt = project(place.lng, place.lat);
+          const wrap = document.createElement('div');
+          wrap.className = 'map-marker-canvas-pos';
+          wrap.style.left = `${pt.x}px`;
+          wrap.style.top = `${pt.y}px`;
+          wrap.appendChild(createMarkerButton(place));
+          markerLayer.appendChild(wrap);
+        });
       }
 
       function applyInverseDrag(dx, dy) {
@@ -1562,9 +2122,35 @@
       });
       window.addEventListener('mouseup', () => { state.isDragging = false; });
 
+      container.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1 || e.target.closest('button')) return;
+        stopOrbit();
+        state.isDragging = true;
+        state.lastX = e.touches[0].clientX;
+        state.lastY = e.touches[0].clientY;
+      }, { passive: true });
+      container.addEventListener('touchmove', (e) => {
+        if (!state.isDragging || e.touches.length !== 1) return;
+        e.preventDefault();
+        applyInverseDrag(e.touches[0].clientX - state.lastX, e.touches[0].clientY - state.lastY);
+        state.lastX = e.touches[0].clientX;
+        state.lastY = e.touches[0].clientY;
+      }, { passive: false });
+      container.addEventListener('touchend', () => { state.isDragging = false; });
+
+      container.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        stopOrbit();
+        state.zoom = Math.max(9.5, Math.min(17, state.zoom - e.deltaY * 0.002));
+        render();
+      }, { passive: false });
+
+      window.addEventListener('resize', render);
+
       fallbackEngine = {
         render,
         project,
+        getZoom() { return state.zoom; },
         setPitch(p) { state.pitch = p; render(); },
         stepBearing(d) { state.bearing = (state.bearing + d) % 360; render(); },
         animateTo(t) {
@@ -1606,6 +2192,7 @@
       } catch (e) {
         renderHero(DEFAULT_HERO);
       }
+      renderPlaceIndexBar();
       initMapEngine();
     }
 
