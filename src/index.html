@@ -618,6 +618,10 @@
       white-space: nowrap;
     }
 
+    .hud-btn[hidden] {
+      display: none;
+    }
+
     .hud-btn[aria-pressed="true"],
     .hud-btn.is-active {
       background: var(--brand-blue-text);
@@ -866,8 +870,12 @@
     .pictogram-status {
       font-size: 11px;
       font-weight: 700;
-      color: var(--gray-600);
+      color: var(--gray-700);
       line-height: 1.2;
+    }
+
+    .place-modal .pictogram-grid {
+      grid-template-columns: repeat(3, 1fr);
     }
 
     /* Warning Bar */
@@ -977,9 +985,10 @@
 
     .ferry-row-label {
       display: inline-block;
-      min-width: 78px;
+      min-width: 82px;
       font-weight: 800;
       color: var(--info-day-3);
+      margin-right: 6px;
     }
 
     .ferry-card-footer {
@@ -1262,6 +1271,10 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+    }
+
+    .place-modal-body > * {
+      flex-shrink: 0;
     }
 
     .modal-carousel {
@@ -2426,10 +2439,16 @@
       mlMarkers.forEach((m) => m.remove());
       mlMarkers = [];
       getFilteredMapPlaces().forEach((place) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'map-marker-wrap';
         const btn = createMarkerButton(place);
-        const marker = new maplibregl.Marker({ element: btn, anchor: 'center' })
+        wrap.appendChild(btn);
+        const marker = new maplibregl.Marker({ element: wrap, anchor: 'center' })
           .setLngLat([place.lng, place.lat])
           .addTo(map);
+        wrap.removeAttribute('tabindex');
+        wrap.removeAttribute('role');
+        wrap.removeAttribute('aria-label');
         mlMarkers.push(marker);
       });
     }
@@ -2995,9 +3014,11 @@
       const place = getUnifiedPlace(placeId);
       const readerEl = document.getElementById('readerModeView');
       const mainEl = document.getElementById('mainContent');
+      const footerEl = document.querySelector('.site-footer');
       if (!place || !readerEl || !mainEl) return false;
       const photos = getPlacePhotos(placeId, place.title);
       mainEl.hidden = true;
+      if (footerEl) footerEl.hidden = true;
       readerEl.hidden = false;
       readerEl.innerHTML = `<a class="reader-back-link" href="?place=${encodeURIComponent(placeId)}">일반 화면으로 보기</a>
         <p style="margin:0 0 6px;font-weight:800;color:var(--info-day-${place.day === 2 ? '2' : '3'});">DAY ${place.day} · ${escapeHTML(place.badgeText)}</p>
@@ -3060,11 +3081,13 @@
         const view = params.get('view');
         const readerEl = document.getElementById('readerModeView');
         const mainEl = document.getElementById('mainContent');
+        const footerEl = document.querySelector('.site-footer');
         if (pid && view === 'read') {
           renderReaderView(pid);
         } else {
           if (readerEl) readerEl.hidden = true;
           if (mainEl) mainEl.hidden = false;
+          if (footerEl) footerEl.hidden = false;
           if (pid && getUnifiedPlace(pid)) openPlaceModal(pid, null, { pushHistory: false });
           else closePlaceModal({ pushHistory: false });
         }
