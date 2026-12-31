@@ -1,24 +1,33 @@
 :root {
-  --navy: #1c3561;
-  --navy-dark: #0f172a;
-  --blue: #1f7fd1;
-  --blue-soft: #e8f2fb;
-  --green: #1e8a5a;
+  --navy: var(--info-day-3);
+  --navy-dark: var(--text-strong);
+  --blue: var(--brand-blue-text);
+  --blue-soft: var(--brand-blue-bg);
+  --green: var(--info-icon-elevator);
   --green-soft: #e7f5ee;
-  --orange: #d9730d;
+  --orange: var(--info-warning);
   --orange-soft: #fdf1e4;
   --red: #c23a54;
   --red-soft: #fcebef;
-  --slate: #475569;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --bg: #f1f5f9;
+  --slate: var(--gray-700);
+  --muted: var(--gray-600);
+  --border: var(--gray-300);
+  --bg: var(--gray-50);
   --card: #ffffff;
-  --ink: #0f172a;
+  --ink: var(--gray-900);
   --gold: #ffd84a;
-  --radius: 14px;
+  --radius: var(--radius-md);
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+:root[data-contrast="high"] {
+  --navy: var(--brand-blue-text);
+  --blue: var(--brand-blue-text);
+  --border: var(--text-strong);
+  --ink: var(--text-strong);
+  --slate: var(--text-strong);
+  --muted: var(--gray-800);
 }
 
 * {
@@ -29,12 +38,21 @@
 html, body {
   margin: 0;
   padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-family: var(--font-ko);
   font-size: 16px;
   line-height: 1.45;
   color: var(--ink);
   background: var(--bg);
   min-height: 100vh;
+}
+
+[lang="ja"] {
+  font-family: var(--font-ja);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 a {

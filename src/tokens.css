@@ -1,0 +1,75 @@
+/* 무장애 코스 웹 v2 디자인 변수
+   brand/* = 내일(naeilmap.com) 톤  |  info/* = 리플릿 leaflet_v2 (피그마 변수와 같은 값) */
+:root {
+  /* ---------- brand (내일) ---------- */
+  --brand-blue: #52A5FF;        /* 아이콘·밑줄·지도 강조·연한 면 전용. 글자 금지 (2.57:1) */
+  --brand-blue-dark: #3A8EE6;   /* 장식 전용 (3.39:1) */
+  --brand-blue-light: #80C4FF;
+  --brand-blue-bg: #F0F7FF;
+  --brand-blue-text: #1F6FCC;   /* 글자·링크·버튼 배경(흰 글자) 전용 (5.0:1) */
+  --brand-blue-text-hover: #1A64B8;
+
+  --gray-50: #F8F9FA;
+  --gray-100: #F1F3F5;
+  --gray-300: #DEE2E6;
+  --gray-600: #6C757D;          /* 보조 글자 최소값 (4.69:1). #868E96은 글자 금지 */
+  --gray-700: #495057;
+  --gray-800: #343A40;
+  --gray-900: #212529;
+  --text-strong: #111111;
+
+  --radius-sm: .5rem;
+  --radius-md: .75rem;
+  --radius-lg: 1.25rem;
+
+  --glass-bg: #FFFFFFD9;
+  --glass-blur: 16px;
+  --glass-border: 1px solid #0000001A;
+  --shadow-sm: 0 1px 3px #0000000F, 0 1px 2px #0000000A;
+  --shadow-md: 0 4px 12px #00000014;
+  --shadow-lg: 0 12px 32px #0000001F;
+
+  --font-ko: "Pretendard", "Pretendard Variable", -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --font-ja: "BIZ UDPGothic", sans-serif;
+  --focus-ring: 0 0 0 3px var(--brand-blue-light), 0 0 0 5px var(--brand-blue-text);
+
+  /* ---------- info (리플릿 leaflet_v2) ---------- */
+  --info-day-2: #225C50;
+  --info-day-3: #285E82;
+  --info-icon-step-free: #0A7FC2;
+  --info-icon-elevator: #14853F;
+  --info-icon-toilet: #33BFDC;
+  --info-icon-tactile: #EF8A1C;
+  --info-icon-wheelchair-rental: #0A7FC2;
+  --info-icon-discount: #E0569F;
+  --info-icon-none: #C4C9CF;
+  --info-text-primary: #1C2926;
+  --info-text-secondary: #46524F;
+  --info-warning: #9A3412;
+  --info-surface-panel: #F0EEE6;
+  --info-line-divider: #919896;
+  --info-map-land: #F7F6F2;
+  --info-map-water: #DCEAF0;
+  --info-map-building: #EBEAE4;
+  --info-map-rail: #B9BFBD;
+
+  /* 동선 (리플릿 RouteLine) */
+  --route-main-width: 4.5px;               /* 실선 = 이동 */
+  --route-return-dash: 4 8;                /* 점선 = 복귀, round cap */
+  --route-ferry-dash: 10 8;                /* 연락선, round cap */
+}
+
+/* 고대비 모드: <html data-contrast="high"> */
+:root[data-contrast="high"] {
+  --brand-blue: #1F6FCC;
+  --brand-blue-text: #0B4C99;
+  --brand-blue-text-hover: #083C7A;
+  --gray-600: #343A40;
+  --glass-bg: #FFFFFF;
+  --glass-border: 2px solid #111111;
+  --info-text-secondary: #1C2926;
+  --info-line-divider: #1C2926;
+  --info-icon-none: #6C757D;
+  --info-icon-toilet: #0E7C93;
+  --info-icon-tactile: #B45309;
+}

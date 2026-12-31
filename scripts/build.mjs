@@ -44,11 +44,17 @@ function escapeJsSingleQuoted(val) {
 loadDotEnv(path.join(rootDir, '.env'));
 
 const srcHtmlPath = path.join(rootDir, 'src', 'index.html');
+const srcTokensPath = path.join(rootDir, 'src', 'tokens.css');
+const srcIconsDir = path.join(rootDir, 'src', 'icons');
+const srcDataDir = path.join(rootDir, 'src', 'data');
 const srcAssetsDir = path.join(rootDir, 'src', 'assets');
 const srcSurveyDir = path.join(rootDir, 'src', 'survey');
 const srcGuidebookDir = path.join(rootDir, 'src', 'guidebook');
 const distDir = path.join(rootDir, 'dist');
 const distHtmlPath = path.join(distDir, 'index.html');
+const distTokensPath = path.join(distDir, 'tokens.css');
+const distIconsDir = path.join(distDir, 'icons');
+const distDataDir = path.join(distDir, 'data');
 const distAssetsDir = path.join(distDir, 'assets');
 const distSurveyDir = path.join(distDir, 'survey');
 const distGuidebookDir = path.join(distDir, 'guidebook');
@@ -73,6 +79,20 @@ html = html
 fs.mkdirSync(distDir, { recursive: true });
 fs.writeFileSync(distHtmlPath, html, 'utf8');
 fs.writeFileSync(nojekyllPath, '', 'utf8');
+if (fs.existsSync(srcTokensPath)) {
+  fs.copyFileSync(srcTokensPath, distTokensPath);
+  console.log('[build] Copied src/tokens.css -> dist/tokens.css.');
+}
+fs.rmSync(distIconsDir, { recursive: true, force: true });
+if (fs.existsSync(srcIconsDir)) {
+  fs.cpSync(srcIconsDir, distIconsDir, { recursive: true });
+  console.log('[build] Copied src/icons/ -> dist/icons/.');
+}
+fs.rmSync(distDataDir, { recursive: true, force: true });
+if (fs.existsSync(srcDataDir)) {
+  fs.cpSync(srcDataDir, distDataDir, { recursive: true });
+  console.log('[build] Copied src/data/ -> dist/data/.');
+}
 if (fs.existsSync(srcAssetsDir)) {
   fs.cpSync(srcAssetsDir, distAssetsDir, { recursive: true });
 }

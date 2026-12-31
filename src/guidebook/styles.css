@@ -10,16 +10,22 @@
 }
 
 body {
-  font-family: "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", sans-serif;
-  color: #1d2026;
-  background: #cfd3d9;
+  font-family: var(--font-ko);
+  color: var(--info-text-primary);
+  background: var(--gray-300);
   word-break: keep-all;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 
-.ja {
-  font-family: "Noto Sans CJK JP", "Noto Sans JP", "Yu Gothic", sans-serif;
+.ja,
+[lang="ja"] {
+  font-family: var(--font-ja);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 /* Screen Toolbar */
@@ -27,7 +33,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: #1c3561;
+  background: var(--info-day-3);
   color: #ffffff;
   padding: 10px 16px;
   display: flex;
@@ -35,7 +41,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  box-shadow: 0 2px 12px rgba(28, 53, 97, 0.28);
+  box-shadow: var(--shadow-md);
 }
 
 .toolbar-title {
@@ -47,8 +53,8 @@ body {
 }
 
 .toolbar-badge {
-  background: #ffe14d;
-  color: #1d2026;
+  background: var(--gray-50);
+  color: var(--info-day-3);
   font-size: 11px;
   font-weight: 900;
   padding: 2px 8px;
@@ -67,20 +73,36 @@ body {
   align-items: center;
   gap: 4px;
   padding: 6px 12px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.16);
   color: #ffffff;
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   cursor: pointer;
 }
 
 .tb-btn.primary {
-  background: #f08a00;
+  background: var(--brand-blue-text);
   color: #ffffff;
-  border-color: #f08a00;
+  border-color: var(--brand-blue-light);
+}
+
+.tb-btn[aria-pressed="true"] {
+  background: #ffffff;
+  color: var(--text-strong);
+  border-color: #ffffff;
+}
+
+@media print {
+  body {
+    font-family: "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  }
+  .ja,
+  [lang="ja"] {
+    font-family: "Noto Sans CJK JP", "Noto Sans JP", "Yu Gothic", sans-serif;
+  }
 }
 
 .print-guide-bar {
@@ -578,7 +600,7 @@ body.reader-mode {
 }
 
 .reader-hero {
-  background: #1c3561;
+  background: var(--info-day-3);
   color: #ffffff;
   padding: 24px 20px;
   border-radius: 18px;
@@ -602,9 +624,9 @@ body.reader-mode {
   min-height: 44px;
   padding: 8px 14px;
   border-radius: 10px;
-  border: 1.5px solid #1c3561;
+  border: 1.5px solid var(--brand-blue-text);
   background: #ffffff;
-  color: #1c3561;
+  color: var(--brand-blue-text);
   font-size: 15px;
   font-weight: 800;
   cursor: pointer;
@@ -612,20 +634,20 @@ body.reader-mode {
 
 .reader-btn.active,
 .reader-btn.primary {
-  background: #1c3561;
+  background: var(--brand-blue-text);
   color: #ffffff;
 }
 
 .reader-section {
   background: #ffffff;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--gray-300);
   border-radius: 16px;
   padding: 18px;
   margin-bottom: 18px;
 }
 
 .reader-place {
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--gray-300);
   padding-top: 14px;
   margin-top: 14px;
 }
@@ -636,7 +658,7 @@ body.reader-mode {
 }
 
 .reader-ja-card {
-  border: 2px dashed #64748b;
+  border: 2px dashed var(--gray-600);
   border-radius: 12px;
   padding: 12px 14px;
   margin-bottom: 10px;
